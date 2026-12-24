@@ -78,9 +78,10 @@ the block in `globals.css` (forces class-gated reveals to their end state) and
 
 ## Constraints
 
-- **Static host.** No backend. The contact form drafts a message, copies it, and
-  hands off to the visitor's mail client.
-- **Assets are heavy.** Several project GIFs exceed 3 MB. Anything that preloads
+- **Static host.** No backend. The contact section drafts a message and hands off to
+  the visitor's own email.
+- **Assets are heavy.** Screen recordings are muted MP4s shown by
+  `PreviewMedia`; do not add GIFs. Anything that preloads
   imagery must be gated on actually being visible.
 - **Two themes are not optional.** Every surface needs to work in both. Verify,
   don't assume.

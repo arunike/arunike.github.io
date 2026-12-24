@@ -23,17 +23,12 @@ const sections = [
 ];
 
 const COLLISION_TARGETS = [
-    {
-        selector: ".timeline-fade-left",
-        measure: "svg",
-        requiresClass: "visible",
-    },
-    { selector: ".contact-card-header-main h1" },
-    { selector: ".contact-card-header-main p" },
-    { selector: ".contact-info" },
-    { selector: ".skill-category" },
-    { selector: ".skills-heading" },
-    { selector: ".landing-footer-symbols" },
+    ".contact-card-header-main h1",
+    ".contact-card-header-main p",
+    ".contact-info",
+    ".skill-category",
+    ".skills-heading",
+    ".landing-footer-symbols",
 ];
 
 const SectionNav = ({ scrollTo, loaded, isMenuOpen }) => {
@@ -193,17 +188,8 @@ const SectionNav = ({ scrollTo, loaded, isMenuOpen }) => {
         }
 
         const resolveTargets = () =>
-            COLLISION_TARGETS.flatMap(({ selector, measure, requiresClass }) =>
+            COLLISION_TARGETS.flatMap((selector) =>
                 Array.from(document.querySelectorAll(selector))
-                    .filter(
-                        (element) =>
-                            !requiresClass ||
-                            element.classList.contains(requiresClass)
-                    )
-                    .map((element) =>
-                        measure ? element.querySelector(measure) : element
-                    )
-                    .filter(Boolean)
             );
 
         const intersects = (rect, navRect) =>
@@ -254,18 +240,6 @@ const SectionNav = ({ scrollTo, loaded, isMenuOpen }) => {
 
         updateCollision();
 
-        const timelineControl = document.querySelector(".timeline-fade-left");
-        const observer = timelineControl
-            ? new MutationObserver(scheduleUpdate)
-            : null;
-
-        if (observer && timelineControl) {
-            observer.observe(timelineControl, {
-                attributeFilter: ["class"],
-                attributes: true,
-            });
-        }
-
         window.addEventListener("resize", scheduleUpdate);
         window.addEventListener("scroll", scheduleUpdate, { passive: true });
 
@@ -273,7 +247,6 @@ const SectionNav = ({ scrollTo, loaded, isMenuOpen }) => {
             if (frameId !== null) {
                 window.cancelAnimationFrame(frameId);
             }
-            observer?.disconnect();
             window.removeEventListener("resize", scheduleUpdate);
             window.removeEventListener("scroll", scheduleUpdate);
         };

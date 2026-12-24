@@ -1,0 +1,440 @@
+/* Shared by the story animations: hidden until their moment in the cycle. */
+.ui-ripple,
+.ui-row-new,
+.svc-auth-ring,
+.svc-signal,
+.infra-packet {
+    opacity: 0;
+}
+
+.ui-ripple,
+.ui-row-new {
+    stroke: var(--coral);
+    stroke-width: 3;
+}
+
+.ui-caret {
+    stroke: var(--coral);
+    stroke-width: 2.5;
+}
+
+.ui-cursor {
+    fill: var(--ink);
+    stroke: var(--paper);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.svc-auth-ring {
+    stroke: var(--hot);
+    stroke-width: 3;
+}
+
+.infra-packet {
+    stroke: var(--packet);
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-dasharray: 5 200;
+    stroke-dashoffset: 6;
+}
+
+.infra-trace {
+    stroke-dasharray: 100;
+}
+
+.ui-ripple,
+.ui-press,
+.svc-total,
+.svc-cache-hit,
+.svc-auth-ring,
+.infra-target {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.ui-bar-live,
+.ui-bar-peak {
+    transform-box: fill-box;
+    transform-origin: bottom;
+}
+
+/* One order travels through all three layers in a single shared cycle: the
+   click lands at 26%, the services pass it on until 62%, and the pods scale up
+   from 46%. Changing --cycle keeps the layers in step. */
+.is-live .xray-layer {
+    --cycle: 6.4s;
+}
+
+.is-live .ui-cursor {
+    animation: ui-cursor var(--cycle) var(--motion-ease) infinite;
+}
+
+.is-live .ui-press {
+    animation: ui-press var(--cycle) ease-out infinite;
+}
+
+.is-live .ui-ripple {
+    animation: ui-ripple var(--cycle) ease-out infinite;
+}
+
+.is-live .ui-row-new {
+    animation: ui-row-new var(--cycle) ease-out infinite;
+}
+
+.is-live .ui-bar-peak {
+    animation: ui-bar-peak var(--cycle) var(--motion-ease) infinite;
+}
+
+.is-live .ui-bar-live {
+    animation: ui-bar-live 3.2s ease-in-out calc(var(--column) * -0.45s)
+        infinite;
+}
+
+.is-live .ui-caret {
+    animation: layer-blink 1.1s steps(1) infinite;
+}
+
+.is-live .svc-gateway {
+    animation: svc-gateway var(--cycle) ease-out infinite;
+}
+
+.is-live .svc-signal-order,
+.is-live .infra-packet-order {
+    animation: order-signal var(--cycle) linear infinite;
+}
+
+.is-live .svc-signal-cache,
+.is-live .infra-packet-cache {
+    animation: cache-signal var(--cycle) linear infinite;
+}
+
+.is-live .svc-signal-price {
+    animation: price-signal calc(var(--cycle) / 2) linear
+        calc(var(--step) * 0.22s) infinite;
+}
+
+.is-live .svc-total {
+    animation: svc-total calc(var(--cycle) / 2) ease-out 0.2s infinite;
+}
+
+.is-live .svc-auth-ring {
+    animation: svc-auth-ring var(--cycle) ease-out infinite;
+}
+
+.is-live .svc-event-new {
+    animation: svc-event-new var(--cycle) ease-out infinite;
+}
+
+.is-live .svc-event {
+    animation: layer-wave 3.2s ease-in-out calc(var(--step) * 0.18s) infinite;
+}
+
+.is-live .svc-cache-hit {
+    animation: svc-cache-hit var(--cycle) ease-out infinite;
+}
+
+.is-live .svc-thinking {
+    animation: layer-wave 1.2s ease-in-out calc(var(--step) * 0.16s) infinite;
+}
+
+.is-live .infra-light-1 {
+    animation: layer-blink 1.8s steps(1) infinite;
+}
+
+.is-live .infra-light-2 {
+    animation: layer-blink 2.6s steps(1) -0.9s infinite;
+}
+
+.is-live .infra-target {
+    animation: infra-target calc(var(--cycle) / 4) ease-out
+        calc(var(--step) * 0.53s) infinite;
+}
+
+.is-live .infra-pod {
+    animation: layer-wave 3.2s ease-in-out calc(var(--column) * 0.18s) infinite;
+}
+
+.is-live .infra-pod-new {
+    animation: infra-scale-up var(--cycle) ease-out calc(var(--step) * 70ms)
+        infinite;
+}
+
+.is-live .infra-trace {
+    animation: infra-trace var(--cycle) linear infinite;
+}
+
+@keyframes ui-cursor {
+    0%,
+    8% {
+        transform: translate(-150px, -150px);
+    }
+
+    24%,
+    62% {
+        transform: none;
+    }
+
+    84%,
+    100% {
+        transform: translate(-150px, -150px);
+    }
+}
+
+@keyframes ui-press {
+    0%,
+    24%,
+    32%,
+    100% {
+        transform: none;
+    }
+
+    26% {
+        transform: scale(0.96);
+    }
+}
+
+@keyframes ui-ripple {
+    0%,
+    26% {
+        opacity: 0;
+        transform: none;
+    }
+
+    27% {
+        opacity: 0.9;
+    }
+
+    42%,
+    100% {
+        opacity: 0;
+        transform: scale(1.09, 1.36);
+    }
+}
+
+@keyframes ui-row-new {
+    0%,
+    30%,
+    72%,
+    100% {
+        opacity: 0;
+    }
+
+    36%,
+    60% {
+        opacity: 1;
+    }
+}
+
+/* The bar grows by one event, matching the block that lands in the layer
+   below. */
+@keyframes ui-bar-peak {
+    0%,
+    30% {
+        transform: scaleY(0.9);
+    }
+
+    42%,
+    94% {
+        transform: none;
+    }
+
+    100% {
+        transform: scaleY(0.9);
+    }
+}
+
+@keyframes ui-bar-live {
+    50% {
+        transform: scaleY(0.94);
+    }
+}
+
+@keyframes svc-gateway {
+    0%,
+    25%,
+    44%,
+    100% {
+        opacity: 1;
+    }
+
+    29% {
+        opacity: 0.55;
+    }
+}
+
+@keyframes order-signal {
+    0%,
+    27% {
+        opacity: 0;
+        stroke-dashoffset: 6;
+    }
+
+    28% {
+        opacity: 1;
+    }
+
+    43% {
+        opacity: 1;
+        stroke-dashoffset: -95;
+    }
+
+    44%,
+    100% {
+        opacity: 0;
+        stroke-dashoffset: -95;
+    }
+}
+
+@keyframes cache-signal {
+    0%,
+    47% {
+        opacity: 0;
+        stroke-dashoffset: 6;
+    }
+
+    48% {
+        opacity: 1;
+    }
+
+    61% {
+        opacity: 1;
+        stroke-dashoffset: -95;
+    }
+
+    62%,
+    100% {
+        opacity: 0;
+        stroke-dashoffset: -95;
+    }
+}
+
+@keyframes price-signal {
+    0% {
+        opacity: 1;
+        stroke-dashoffset: 6;
+    }
+
+    45% {
+        opacity: 1;
+        stroke-dashoffset: -95;
+    }
+
+    46%,
+    100% {
+        opacity: 0;
+        stroke-dashoffset: -95;
+    }
+}
+
+@keyframes svc-total {
+    0%,
+    42%,
+    75%,
+    100% {
+        transform: none;
+    }
+
+    52% {
+        transform: scale(1.4);
+    }
+}
+
+@keyframes svc-auth-ring {
+    0%,
+    27% {
+        opacity: 0;
+        transform: none;
+    }
+
+    29% {
+        opacity: 1;
+    }
+
+    48%,
+    100% {
+        opacity: 0;
+        transform: scale(1.4);
+    }
+}
+
+@keyframes svc-event-new {
+    0%,
+    41% {
+        opacity: 0;
+        transform: translateY(-26px);
+    }
+
+    48%,
+    94% {
+        opacity: 1;
+        transform: none;
+    }
+
+    100% {
+        opacity: 0;
+        transform: none;
+    }
+}
+
+@keyframes svc-cache-hit {
+    0%,
+    60%,
+    78%,
+    100% {
+        transform: none;
+    }
+
+    65% {
+        transform: scale(2);
+    }
+}
+
+@keyframes infra-target {
+    0%,
+    100% {
+        transform: none;
+    }
+
+    30% {
+        transform: scale(1.7);
+    }
+}
+
+@keyframes infra-scale-up {
+    0%,
+    40% {
+        opacity: 0.18;
+    }
+
+    50%,
+    86% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.18;
+    }
+}
+
+@keyframes infra-trace {
+    0% {
+        stroke-dashoffset: 100;
+    }
+
+    70%,
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes layer-blink {
+    50% {
+        opacity: 0.2;
+    }
+}
+
+@keyframes layer-wave {
+    50% {
+        opacity: 0.55;
+    }
+}

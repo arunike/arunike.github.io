@@ -1,1043 +1,495 @@
-.timeline-section {
-    padding-top: 160px;
+/* Timeline: one line that draws a scene from each job on its way down. */
+.career {
+    --career-stroke: 5;
+    --career-teal: #4f938a;
+    --career-gold: #e0a012;
+    position: relative;
+    z-index: 10;
+    /* The side padding clears the floating section nav. */
+    padding: 10rem max(clamp(5.5rem, 6vw, 6rem), calc((100vw - 1560px) / 2))
+        6rem;
     background-color: var(--bg);
-    position: relative;
-    z-index: 10;
-    overflow: hidden;
+    overflow: clip;
 }
 
-.timeline-container {
-    width: 100%;
-    margin: 0 auto;
+[data-theme="dark"] .career {
+    --career-teal: #9bc1bc;
+    --career-gold: #f3b61f;
 }
 
-/* Header */
-.timeline-header {
-    text-align: center;
-    margin-bottom: 4rem;
-    padding: 0 2rem;
+.career-header {
+    margin-bottom: 3rem;
 }
 
-/* Timeline Scroll Container */
-.timeline-line-wrapper {
-    position: relative;
-    padding: 6rem 0;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-    /* Firefox */
-    -ms-overflow-style: none;
-    /* IE/Edge */
-    width: 100vw;
-    margin-left: calc(-50vw + 50%);
-    margin-right: calc(-50vw + 50%);
+.career-header .section-title {
+    font-size: clamp(2.6rem, 6vw, 6.4rem);
+    line-height: 0.9;
 }
 
-.timeline-line-wrapper::-webkit-scrollbar {
-    display: none;
-    /* Chrome/Safari */
+.career-stops {
+    list-style: none;
 }
 
-.timeline-scroll-wrapper {
-    position: relative;
-    width: 100vw;
-    margin-left: calc(-50vw + 50%);
-    margin-right: calc(-50vw + 50%);
-}
-
-/* Reset the line wrapper to just be height/scroll, inheriting width from new parent */
-.timeline-line-wrapper {
-    width: 100%;
-    margin-left: 0;
-    margin-right: 0;
-}
-
-/* Fade Overlays */
-.timeline-fade-left,
-.timeline-fade-right {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 100px;
-    z-index: 50;
-    pointer-events: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: opacity 0.3s ease;
-    opacity: 0;
-    background: none;
-    border: none;
-    padding: 0;
-}
-
-.timeline-fade-left.visible,
-.timeline-fade-right.visible {
-    opacity: 1;
-    pointer-events: auto;
-    cursor: pointer;
-}
-
-.timeline-fade-left {
-    left: 0;
-    background: linear-gradient(90deg, var(--bg) 0%, transparent 100%);
-    justify-content: flex-start;
-    padding-left: 1rem;
-}
-
-.timeline-fade-right {
-    right: 0;
-    background: linear-gradient(-90deg, var(--bg) 0%, transparent 100%);
-    justify-content: flex-end;
-    padding-right: 1rem;
-}
-
-.timeline-fade-left svg,
-.timeline-fade-right svg {
-    background: var(--mat);
-    border-radius: 50%;
-    padding: 6px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    color: var(--accent1);
-    width: 36px;
-    height: 36px;
-    transition: transform 0.2s ease;
-}
-
-.timeline-fade-left:hover svg {
-    transform: translateX(-2px) scale(1.1);
-}
-
-.timeline-fade-right:hover svg {
-    transform: translateX(2px) scale(1.1);
-}
-
-.timeline-track {
-    --timeline-progress: 1;
-    display: flex;
-    align-items: center;
-    position: relative;
-    min-width: 100%;
-    width: max-content;
-    padding: 0 4rem;
-    min-height: 850px;
-}
-
-/* Central Line */
-.timeline-line {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 50%;
-    height: 4px;
-    width: 100%;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(237, 106, 90, 0.16),
-        rgba(237, 106, 90, 0.16),
-        transparent
-    );
-    transform: translateY(-50%);
-    z-index: 0;
-}
-
-.timeline-line::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        var(--accent1) 8%,
-        var(--accent3) 72%,
-        transparent
-    );
-    transform: scaleX(var(--timeline-progress));
-    transform-origin: left center;
-    transition: transform 0.16s linear;
-}
-
-/* Timeline Items */
-.timeline-item {
-    position: relative;
-    width: 450px;
-    flex: 0 0 450px;
-    height: 100%;
-    margin: 0 1rem;
-    z-index: 10;
-    opacity: 0.2;
-    transition:
-        opacity var(--motion-duration-base) var(--motion-ease),
-        transform var(--motion-duration-base) var(--motion-ease),
-        filter var(--motion-duration-base) var(--motion-ease);
-    scroll-snap-align: center;
-}
-
-/* Directional entry animations */
-.timeline-item.timeline-top {
-    transform: scale(0.94) translateY(calc(var(--motion-reveal-distance) * -1));
-}
-
-.timeline-item.timeline-bottom {
-    transform: scale(0.94) translateY(var(--motion-reveal-distance));
-}
-
-.timeline-item.timeline-animated {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-}
-
-/* Common Content Styles */
-.timeline-content {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    padding: 0 1rem;
-    z-index: 10;
-}
-
-/* Top Items */
-.timeline-top .timeline-content {
-    bottom: 50%;
-    padding-bottom: 3rem;
-}
-
-/* Bottom Items */
-.timeline-bottom .timeline-content {
-    top: 50%;
-    padding-top: 3rem;
-}
-
-/* Connectors */
-.timeline-top .timeline-content::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    width: 2px;
-    height: 3rem;
-    background: var(--accent1);
-    transform: translateX(-50%);
-    opacity: 0.5;
-}
-
-.timeline-bottom .timeline-content::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 2px;
-    height: 3rem;
-    background: var(--accent1);
-    transform: translateX(-50%);
-    opacity: 0.5;
-}
-
-/* Timeline Dot */
-.timeline-dot {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    border: 3px solid;
-    background-color: var(--mat);
-    z-index: 20;
-    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.8);
-}
-
-.timeline-dot-inner {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-
-.timeline-dot-label {
-    position: absolute;
-    left: 50%;
-    bottom: calc(100% + 0.65rem);
-    transform: translateX(-50%);
-    color: var(--mat-accent);
-    background: var(--mat);
-    border: 1px solid rgba(237, 106, 90, 0.2);
-    border-radius: 999px;
-    padding: 0.28rem 0.55rem;
-    font-family: "supply-mono";
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
-}
-
-/* Remove old positioning styles */
-.timeline-top {
-    transform: none;
-    justify-content: unset;
-    margin-bottom: 0;
-}
-
-.timeline-bottom {
-    margin-top: 0;
-    justify-content: unset;
-}
-
-/* Timeline Card */
-.timeline-card {
-    width: 100%;
-    transition: transform 0.3s ease;
-    position: relative;
-    text-align: left;
-    perspective: 1500px;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    overflow: visible !important;
-}
-
-[data-theme="dark"] .timeline-card {
-    background-color: transparent !important;
-    border-color: transparent !important;
-    box-shadow: none !important;
-}
-
-.timeline-card::before {
-    display: none !important; /* hide top gradient line on desktop card wrapper */
-}
-
-.timeline-card:hover {
-    transform: translateY(-5px);
-}
-
-.timeline-card:hover .timeline-card-face {
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
-}
-
-.timeline-card-most-recent:hover .timeline-card-face {
-    box-shadow:
-        0 20px 48px rgba(0, 0, 0, 0.16),
-        0 0 0 1px rgba(104, 128, 138, 0.12);
-}
-
-.timeline-card-most-recent {
-    border-color: transparent !important;
-    box-shadow: none !important;
-}
-
-.timeline-card-flip {
+/* Scenes touch, with no gap, so the line never breaks between jobs. */
+.career-stop {
     display: grid;
-    width: 100%;
-    height: 100%;
-    border: none;
-    background: transparent;
-    padding: 0;
-    text-align: left;
-    cursor: pointer;
-    transform-style: preserve-3d;
-    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+    column-gap: 2rem;
+    align-items: center;
 }
 
-.timeline-card-flip.flipped {
-    transform: rotateY(180deg);
-}
-
-.timeline-card-face {
-    grid-area: 1 / 1;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    padding: 2rem;
+.career-drawing {
+    align-self: stretch;
     display: flex;
     flex-direction: column;
-    background-color: var(--card);
-    border-radius: 1.5rem;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    border: 2px solid color-mix(in srgb, var(--exp-color), transparent 74%);
-    background-image: var(--exp-bg-gradient);
-    overflow: hidden;
+}
+
+.career-scene {
+    grid-column: 2;
+    flex: none;
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.career-copy {
     position: relative;
+    padding-block: 1.5rem;
+}
+
+.career-filler {
+    display: block;
     width: 100%;
-    height: 100%;
-    transition:
-        box-shadow 0.3s ease,
-        border-color 0.3s ease,
-        background-color 0.3s ease;
+    pointer-events: none;
 }
 
-/* Dark Mode Desktop face overrides */
-[data-theme="dark"] .timeline-card-face {
-    background-color: var(--bg2) !important;
-    border-color: color-mix(
-        in srgb,
-        var(--exp-color),
-        transparent 66%
-    ) !important;
-}
-
-[data-theme="dark"] .timeline-card-most-recent .timeline-card-face {
-    border-color: color-mix(
-        in srgb,
-        var(--exp-color),
-        transparent 42%
-    ) !important;
-}
-
-[data-theme="dark"] .timeline-card:hover .timeline-card-face {
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4) !important;
-}
-
-[data-theme="dark"] .timeline-card-most-recent:hover .timeline-card-face {
-    box-shadow:
-        0 20px 48px rgba(0, 0, 0, 0.48),
-        0 0 0 1px rgba(104, 128, 138, 0.25) !important;
-}
-
-.timeline-card-most-recent .timeline-card-face {
-    border-color: color-mix(in srgb, var(--exp-color), transparent 50%);
-    box-shadow:
-        0 14px 36px rgba(0, 0, 0, 0.1),
-        0 0 0 1px rgba(104, 128, 138, 0.08);
-}
-
-.timeline-card-back {
-    transform: rotateY(180deg);
-}
-
-.timeline-card-back-inner {
-    display: flex;
-    flex-direction: column;
+.career-filler-scene {
     flex: 1;
+    height: 0;
 }
 
-/* Internal Card Styles */
-.timeline-company-header {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1rem;
-    position: relative;
+.career-filler-copy {
+    display: none;
 }
 
-.timeline-company-logo {
-    width: 50px;
-    height: 50px;
-    border-radius: 12px;
+.career-meta {
     display: flex;
     align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    background-color: var(--mat);
-    padding: 8px;
+    gap: 1.1rem;
+    margin-bottom: 1.25rem;
+    color: var(--muted);
+    font-family: "supply-mono";
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+}
+
+.career-logo {
+    flex: none;
+    display: block;
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 0.6rem;
+    background: var(--mat);
     overflow: hidden;
 }
 
-.timeline-company-logo img {
-    width: 100%;
-    height: 100%;
+.career-logo img {
     object-fit: contain;
 }
 
-.timeline-company-logo span {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: var(--mat-ink);
+.career-company {
+    font-size: clamp(2rem, 3.2vw, 3.6rem);
+    line-height: 0.9;
 }
 
-.timeline-company-info {
-    flex: 1;
+.career-role {
+    margin-top: 0.9rem;
+    font-size: 1.3rem;
+    line-height: 1.3;
 }
 
-.timeline-role {
-    font-size: 1.25rem;
-    font-weight: 600;
-    margin: 0 0 0.25rem 0;
-    color: var(--fg);
-    transition: color 0.3s ease;
+.career-role span {
+    display: block;
+    color: var(--muted);
+    font-size: 1.05rem;
 }
 
-.timeline-company {
-    font-family: "formula-narrow";
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--accent1);
-    margin: 0;
+.career-metric {
+    margin-top: 1.6rem;
+    line-height: 1.2;
 }
 
-.timeline-active-badge {
-    position: absolute;
-    top: -0.5rem;
-    right: -0.5rem;
-    background: var(--accent3);
-    color: var(--on-accent);
-    padding: 0.25rem 0.6rem;
-    border-radius: 9999px;
-    font-family: "supply-mono";
-    font-size: 0.7rem;
-    font-weight: 600;
-    box-shadow: 0 2px 8px rgba(155, 193, 188, 0.45);
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-    0%,
-    100% {
-        box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
-    }
-
-    50% {
-        box-shadow: 0 2px 12px rgba(34, 197, 94, 0.5);
-    }
-}
-
-.timeline-department {
-    font-size: 0.9rem;
-    color: color-mix(in srgb, var(--fg), transparent 32%);
+.career-metric strong {
+    display: block;
+    color: var(--accent1-ink);
+    font-family: "rader";
+    font-size: clamp(3.4rem, 5.8vw, 6.6rem);
     font-style: italic;
-    margin-bottom: 1rem;
-    padding: 0.3rem 0.6rem;
-    border-radius: 0.35rem;
-    width: max-content;
-    max-width: 100%;
-    background-color: color-mix(in srgb, var(--exp-color), transparent 88%);
-    transition: background-color 0.3s ease;
-}
-
-.timeline-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-bottom: 1rem;
-    font-family: "supply-mono";
-    font-size: 0.9rem;
-    color: var(--muted);
-}
-
-.timeline-location,
-.timeline-duration,
-.timeline-months-worked {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-}
-
-.timeline-location svg,
-.timeline-duration svg,
-.timeline-months-worked svg {
-    flex-shrink: 0;
-    width: 14px;
-    height: 14px;
-}
-
-.timeline-months-worked {
-    color: var(--fg);
-    background: rgba(237, 106, 90, 0.08);
-    border: 1px solid rgba(237, 106, 90, 0.18);
-    border-radius: 999px;
-    padding: 0.25rem 0.55rem;
-}
-
-.timeline-summary {
-    margin-bottom: 1rem;
-}
-
-.timeline-summary-label {
-    display: block;
-    margin-bottom: 0.4rem;
-    font-family: "supply-mono";
-    font-size: 0.7rem;
+    font-weight: normal;
+    letter-spacing: 0;
+    line-height: 0.9;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--muted);
 }
 
-.timeline-summary p {
-    font-size: 1rem;
+.career-metric span {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 1.2rem;
+}
+
+.career-summary {
+    max-width: 32rem;
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: 1.15rem;
     line-height: 1.5;
-    color: var(--fg);
-    margin: 0;
 }
 
-.timeline-tech-stack {
+.career-wins {
+    margin-top: 1rem;
+    list-style: none;
+    font-family: "formula-narrow";
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.career-wins li {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
 }
 
-.timeline-tech-tag {
-    padding: 0.2rem 0.6rem;
-    border-radius: 9999px;
+.career-wins li::before {
+    content: "";
+    flex: none;
+    width: 1rem;
+    height: 2px;
+    margin: 0.8em 0.65rem 0 0;
+    background: var(--accent1);
+}
+
+.career-tech {
+    margin-top: 1.1rem;
     font-family: "supply-mono";
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: var(--fg);
-    border: 1px solid;
-    transition: all 0.3s ease;
+    font-size: 0.78rem;
+    line-height: 1.6;
 }
 
-.timeline-tech-tag:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+/* The line */
+.career-track,
+.career-line {
+    stroke-width: var(--career-stroke);
+    stroke-linejoin: round;
 }
 
-/* Tap hint — hidden on desktop, shown on mobile */
-.timeline-tap-hint {
-    display: none;
+.career-track {
+    stroke: var(--fg);
+    stroke-opacity: 0.1;
 }
 
-/* Flip hint — desktop only, pinned to the bottom of each face */
-.timeline-flip-hint {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.4rem;
-    margin-top: auto;
-    padding-top: 0.75rem;
-    font-family: "supply-mono";
-    font-size: 0.7rem;
+/* The gap is longer than the line, which hides the seam at both ends. */
+.career-line {
+    stroke: var(--accent1);
+    stroke-dasharray: 1 2;
+}
+
+/* What the line leaves behind */
+.career-label {
+    fill: var(--muted);
+    font-family: "formula-narrow";
+    font-size: 24px;
+}
+
+.career-label-strong,
+.career-label-title {
+    fill: var(--fg);
+    font-size: 30px;
+}
+
+.career-ink-line {
+    stroke: var(--fg);
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+
+.career-bar {
+    fill: var(--fg);
+    fill-opacity: 0.22;
+}
+
+.career-tick {
+    stroke: var(--career-teal);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.career-big-tick .career-tick {
+    stroke-width: 9;
+}
+
+.career-scan {
+    stroke: var(--career-teal);
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.career-grid {
+    stroke: var(--fg);
+    stroke-opacity: 0.12;
+    stroke-dasharray: 4 8;
+}
+
+.career-area path {
+    fill: var(--accent1);
+    fill-opacity: 0.12;
+}
+
+.career-rise {
+    --candle: var(--career-teal);
+}
+
+.career-fall {
+    --candle: var(--career-gold);
+}
+
+.career-rise path,
+.career-fall path {
+    stroke: var(--candle);
+    stroke-width: 3;
+}
+
+.career-rise rect,
+.career-fall rect {
+    fill: var(--candle);
+}
+
+.career-dot {
+    fill: var(--accent1);
+}
+
+.career-ping,
+.career-end-ring {
+    stroke: var(--accent1);
+    stroke-width: 4;
+}
+
+.career-end-ring {
+    fill: var(--bg);
+}
+
+.career-next {
+    fill: var(--fg);
+    font-family: "rader";
+    font-size: 44px;
+    font-style: italic;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    opacity: 0.7;
+}
+
+.career-trace {
+    stroke-width: 4;
+}
+
+.career-trace-teal {
+    stroke: var(--career-teal);
+}
+
+.career-trace-gold {
+    stroke: var(--career-gold);
+}
+
+.career-trace-coral {
+    stroke: var(--accent1);
+}
+
+.career-slice {
+    stroke-width: 30;
+}
+
+.career-packets {
+    stroke: var(--career-teal);
+    stroke-width: 8;
+    stroke-dasharray: 14 28;
+}
+
+.career-threat-path {
+    stroke: var(--fg);
+    stroke-opacity: 0.35;
+    stroke-width: 2;
+    stroke-dasharray: 6 8;
+}
+
+.career-threat {
+    stroke: var(--career-gold);
+    stroke-width: 6;
+    stroke-linecap: round;
+}
+
+/* Hidden only while the hook is there to reveal them. */
+.is-drawing .career-detail,
+.is-drawing .career-copy > :not(.career-filler) {
+    opacity: 0;
     transition:
-        opacity 0.3s ease,
-        color 0.3s ease;
+        opacity var(--motion-duration-fast) var(--motion-ease),
+        transform var(--motion-duration-base) var(--motion-ease);
 }
 
-.timeline-flip-hint svg {
-    flex-shrink: 0;
-    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+.is-drawing .career-detail {
+    transform: translateY(10px);
 }
 
-.timeline-card:hover .timeline-flip-hint,
-.timeline-card-flip:focus-visible .timeline-flip-hint {
+.is-drawing .career-copy > :not(.career-filler) {
+    transform: translateY(var(--motion-reveal-distance));
+}
+
+.is-drawing .career-detail.is-drawn,
+.is-drawing .career-copy.is-drawn > :not(.career-filler) {
     opacity: 1;
-    color: var(--exp-color);
+    transform: none;
 }
 
-.timeline-card:hover .timeline-flip-hint svg,
-.timeline-card-flip:focus-visible .timeline-flip-hint svg {
-    transform: rotate(180deg);
+.career-copy > :nth-child(3) {
+    transition-delay: 60ms;
 }
 
-/* Stats Section */
-.timeline-stats {
-    display: flex;
-    justify-content: center;
-    gap: 4rem;
-    padding: 2rem;
-    background-color: rgba(255, 255, 255, 0.5);
-    border-radius: 1.5rem;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    max-width: 800px;
-    margin-left: auto;
-    margin-right: auto;
+.career-copy > :nth-child(4) {
+    transition-delay: 120ms;
 }
 
-.timeline-stat-item {
-    text-align: center;
+.career-copy > :nth-child(5) {
+    transition-delay: 180ms;
 }
 
-.timeline-stat-number {
-    display: block;
-    font-size: 3rem;
-    font-weight: bold;
-    color: var(--accent1);
-    line-height: 1;
-    margin-bottom: 0.5rem;
-    font-family: "Supply Mono", monospace;
+.career-copy > :nth-child(n + 6) {
+    transition-delay: 240ms;
 }
 
-.timeline-stat-label {
-    display: block;
-    font-size: 1rem;
-    color: var(--muted);
-    font-weight: 500;
+/* Loops */
+.career-ping {
+    transform-box: fill-box;
+    transform-origin: center;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .timeline-line-wrapper {
-        flex-direction: column;
-        overflow-x: hidden;
-        height: auto;
-        padding: 0 0 0 2rem;
+.is-live .career-ping {
+    animation: career-ping 2.4s ease-out infinite;
+}
+
+.is-live .career-scan {
+    animation: career-scan 4.8s ease-in-out infinite;
+}
+
+.is-live .career-packets {
+    animation: career-packets 1.4s linear infinite;
+}
+
+.is-live .career-threat {
+    animation: career-threat 2.7s ease-in calc(var(--threat) * 0.9s) infinite
+        backwards;
+}
+
+.is-live .career-pulse {
+    animation: career-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes career-ping {
+    from {
+        opacity: 0.8;
     }
 
-    .timeline-track {
-        flex-direction: column;
-        padding: 2rem 0;
-        min-height: auto;
-        min-width: 0;
-        width: 100%;
-        gap: 3rem;
-    }
-
-    .timeline-line {
-        width: 4px;
-        height: 100%;
-        left: 30px;
-        top: 0;
-        bottom: 0;
-        transform: none;
-        background: linear-gradient(
-            180deg,
-            var(--bg) 0%,
-            var(--accent1) 5%,
-            var(--accent1) 95%,
-            var(--bg) 100%
-        );
-    }
-
-    .timeline-line::after {
-        background: linear-gradient(
-            180deg,
-            var(--accent1),
-            var(--accent3),
-            var(--accent1)
-        );
-        transform: scaleY(var(--timeline-progress));
-        transform-origin: top center;
-    }
-
-    .timeline-item {
-        flex: 0 0 auto;
-        width: 100%;
-        margin: 0;
-        padding-left: 110px !important;
-        padding-right: 1.5rem !important;
-        display: flex;
-        align-items: flex-start;
-        height: auto;
-        box-sizing: border-box !important;
-    }
-
-    .timeline-top,
-    .timeline-bottom {
-        transform: none !important;
-        justify-content: flex-start;
-        padding: 0;
-        margin: 0;
-    }
-
-    .timeline-item.timeline-top,
-    .timeline-item.timeline-bottom {
-        transform: translateY(var(--motion-reveal-distance));
-    }
-
-    .timeline-item.timeline-animated {
-        transform: translateY(0);
-        opacity: 1;
-        filter: blur(0);
-    }
-
-    .timeline-content {
-        position: relative !important;
-        left: auto !important;
-        right: auto !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        width: 100%;
-        top: auto !important;
-        bottom: auto !important;
-    }
-
-    .timeline-card {
-        width: 100% !important;
-        background-color: var(--card) !important;
-        border-radius: 1.5rem !important;
-        border: 2px solid color-mix(in srgb, var(--exp-color), transparent 74%) !important;
-        background-image: var(--exp-bg-gradient) !important;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
-        overflow: hidden !important;
-        transform: none !important;
-        padding: 0 !important; /* Let faces fill the card space entirely */
-    }
-
-    .timeline-card-most-recent {
-        border-color: color-mix(
-            in srgb,
-            var(--exp-color),
-            transparent 50%
-        ) !important;
-        box-shadow:
-            0 14px 36px rgba(0, 0, 0, 0.1),
-            0 0 0 1px rgba(104, 128, 138, 0.08) !important;
-    }
-
-    /* Mobile Dark Mode override for card wrapper */
-    [data-theme="dark"] .timeline-card {
-        background-color: var(--bg2) !important;
-        border-color: color-mix(
-            in srgb,
-            var(--exp-color),
-            transparent 66%
-        ) !important;
-    }
-
-    /* Override all desktop specificity rules on mobile */
-    .timeline-card-face,
-    .timeline-card-most-recent .timeline-card-face {
-        background: transparent !important;
-        border: none !important;
-        box-shadow: none !important;
-        border-radius: 0 !important;
-        overflow: visible !important;
-        padding: 1.5rem !important;
-    }
-
-    /* Mobile Dark Mode override for card face */
-    [data-theme="dark"] .timeline-card-face,
-    [data-theme="dark"] .timeline-card-most-recent .timeline-card-face {
-        background: transparent !important;
-        border: none !important;
-        box-shadow: none !important;
-    }
-
-    .timeline-card-most-recent .timeline-card-face::before {
-        display: none !important;
-    }
-
-    .timeline-top .timeline-content,
-    .timeline-bottom .timeline-content {
-        padding: 0 !important;
-        top: auto !important;
-        bottom: auto !important;
-    }
-
-    /* Mobile Animation: Sequenced "Snapping" */
-    /* 1. Container: Just handles opacity/visibility */
-    .timeline-item {
+    to {
         opacity: 0;
-        transition: opacity var(--motion-duration-fast) var(--motion-ease);
+        transform: scale(2.6);
+    }
+}
+
+@keyframes career-scan {
+    50% {
+        transform: translateY(320px);
+    }
+}
+
+@keyframes career-packets {
+    to {
+        stroke-dashoffset: -42;
+    }
+}
+
+/* Flies in, hits the shield, and goes out there. */
+@keyframes career-threat {
+    0% {
+        opacity: 0;
+        transform: translateX(130px);
     }
 
-    .timeline-item.timeline-animated {
+    12% {
         opacity: 1;
     }
 
-    /* 2. Timeline Dot: Pops in first */
-    .timeline-dot {
-        left: 32px;
-        top: calc(2rem + 25px);
-        bottom: auto;
-        transform: translate(-50%, -50%) scale(0);
-        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    45%,
+    70% {
+        opacity: 1;
+        transform: none;
     }
 
-    .timeline-item.timeline-animated .timeline-dot {
-        transform: translate(-50%, -50%) scale(1);
+    85%,
+    100% {
+        opacity: 0;
+        transform: none;
+    }
+}
+
+@keyframes career-pulse {
+    50% {
+        opacity: 0.45;
+    }
+}
+
+@media (max-width: 1000px) {
+    .career {
+        --career-stroke: 10;
+        padding: 6rem 1.25rem 4rem;
     }
 
-    /* 3. Connector Line: Extends from dot to card */
-    .timeline-content::before,
-    .timeline-bottom .timeline-content::before {
-        display: block !important;
-        content: "";
+    .career-header {
+        margin-bottom: 2rem;
+    }
+
+    .career-stop {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .career-scene {
+        grid-column: 1;
+    }
+
+    .career-copy {
+        padding: 1.5rem 0 1rem 14%;
+    }
+
+    .career-filler-copy {
         position: absolute;
-        top: calc(2rem + 25px) !important;
-        left: -80px !important;
-        width: 0 !important;
-        height: 2px !important;
-        background: var(--accent1);
-        opacity: 0.5;
-        transform: translateY(-50%) !important;
-        z-index: -1;
-        transition: width 0.4s ease 0.2s;
-    }
-
-    .timeline-item.timeline-animated .timeline-content::before {
-        width: 80px !important;
-    }
-
-    /* Hide the vertical connectors from desktop */
-    .timeline-content::after,
-    .timeline-top .timeline-content::after {
-        display: none !important;
-    }
-
-    /* 4. Card: Slides in and fades active */
-    .timeline-card {
-        width: 100% !important;
-        padding: 0 !important;
-        opacity: 0;
-        transform: translateX(var(--motion-reveal-distance));
-        transition:
-            opacity var(--motion-duration-base) var(--motion-ease) 0.4s,
-            transform var(--motion-duration-base) var(--motion-ease) 0.4s;
-        /* Delay 0.4s after connector start */
-    }
-
-    .timeline-item.timeline-animated .timeline-card {
-        opacity: 1;
-        transform: translateX(0);
-    }
-
-    /* Override previous animation styles to avoid conflict */
-    .timeline-item.timeline-top,
-    .timeline-item.timeline-bottom {
-        transform: none;
-    }
-
-    .timeline-item.timeline-animated {
-        transform: none;
-        filter: none;
-    }
-
-    .timeline-department {
-        border-radius: 0.35rem;
-        border: none;
-        background-color: color-mix(in srgb, var(--exp-color), transparent 88%);
-    }
-
-    .timeline-stats {
-        flex-direction: column;
-        gap: 2rem;
-        padding: 2rem;
-    }
-
-    .timeline-flip-hint {
-        display: none;
-    }
-
-    /* Tap hint */
-    .timeline-tap-hint {
+        inset: 0;
         display: block;
-        font-size: 0.7rem;
-        color: var(--muted);
-        font-family: "supply-mono";
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        text-align: right;
-        padding: 0;
-        margin-top: 0.5rem;
-        position: relative;
-        height: 1rem;
-        overflow: hidden;
+        height: 100%;
     }
 
-    .timeline-tap-hint .hint-text {
-        position: absolute;
-        right: 0;
-        top: 0;
-        display: flex;
-        align-items: center;
-        gap: 0.3rem;
-        opacity: 0;
-        pointer-events: none;
-        transition:
-            transform 0.4s cubic-bezier(0.25, 1, 0.5, 1),
-            opacity 0.35s ease;
-    }
-
-    .timeline-tap-hint .hint-front {
-        opacity: 0.7;
-        transform: translateY(0);
-        pointer-events: auto;
-    }
-
-    .timeline-tap-hint .hint-front.hidden {
-        opacity: 0;
-        transform: translateY(-100%);
-        pointer-events: none;
-    }
-
-    .timeline-tap-hint .hint-back {
-        opacity: 0;
-        transform: translateY(100%);
-        pointer-events: none;
-    }
-
-    .timeline-tap-hint .hint-back.active {
-        opacity: 0.7;
-        transform: translateY(0);
-        pointer-events: auto;
-    }
-
-    .timeline-tap-hint .hint-text .arrow {
-        display: inline-block;
-        transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-    }
-
-    @keyframes arrow-bounce {
-        0%,
-        100% {
-            transform: translateX(0);
-        }
-        50% {
-            transform: translateX(4px);
-        }
-    }
-
-    .timeline-card-flip:not(.flipped) .timeline-tap-hint .hint-front .arrow {
-        animation: arrow-bounce 1.6s infinite ease-in-out;
-    }
-
-    /* Hide redundant company header in back face (front face already shows it) */
-    .timeline-card-back .timeline-company-header {
+    .career-filler-scene {
         display: none;
     }
 
-    /* Accordion: disable 3D flip, stack front + back vertically */
-    .timeline-card-flip {
-        transform-style: flat !important;
-        display: flex !important;
-        flex-direction: column !important;
-        transform: none !important;
-        height: auto !important;
+    .career-company {
+        font-size: clamp(2.1rem, 9vw, 4rem);
     }
 
-    .timeline-card-flip.flipped {
-        transform: none !important;
+    .career-label {
+        font-size: 30px;
     }
 
-    .timeline-card-face {
-        grid-area: unset !important;
-        backface-visibility: visible !important;
+    .career-label-strong {
+        font-size: 36px;
     }
 
-    .timeline-card-back,
-    .timeline-card-most-recent .timeline-card-back {
-        transform: none !important;
-        display: grid !important;
-        grid-template-rows: 0fr;
-        overflow: hidden !important;
-        padding: 0 2rem !important;
-        border-top: 1px solid transparent;
-        transition:
-            grid-template-rows 0.4s cubic-bezier(0.25, 1, 0.5, 1),
-            padding 0.4s cubic-bezier(0.25, 1, 0.5, 1),
-            border-color 0.3s ease;
-    }
-
-    .timeline-card-flip.flipped .timeline-card-back,
-    .timeline-card-most-recent .timeline-card-flip.flipped .timeline-card-back {
-        grid-template-rows: 1fr;
-        padding: 1.25rem 2rem 1.5rem !important;
-        border-top-color: rgba(0, 0, 0, 0.08);
-    }
-
-    .timeline-card-back-inner {
-        min-height: 0;
-        width: 100%;
-    }
-
-    [data-theme="dark"] .timeline-card-flip.flipped .timeline-card-back,
-    [data-theme="dark"]
-        .timeline-card-most-recent
-        .timeline-card-flip.flipped
-        .timeline-card-back {
-        border-top-color: rgba(255, 255, 255, 0.08) !important;
+    .career-next {
+        font-size: 60px;
     }
 }

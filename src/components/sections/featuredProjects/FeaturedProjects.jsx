@@ -3,214 +3,199 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { projects } from "../../../pages/projects/components/projectsData";
-import FeaturedProjectsSlider from "./components/FeaturedProjectsSlider";
+import FeaturedStations from "./components/FeaturedStations";
 import { MOTION } from "../../../utils/motion";
+import { prefersReducedMotion } from "../../../utils/prefersReducedMotion";
+import {
+    LAYER_DISTANCE,
+    clamp,
+    getCameraPosition,
+    getCharShift,
+    getCopyPresence,
+    getLayerPose,
+    getSceneOpacity,
+} from "./depthMotion";
+import { attachPointerParallax } from "./pointerParallax";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const clamp = (value, min = 0, max = 1) => Math.min(Math.max(value, min), max);
-const interpolate = (from, to, progress) => from + (to - from) * progress;
-const easeOut = (value) => 1 - Math.pow(1 - clamp(value), 3);
-const easeInOutSine = (value) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(value));
-const DEPTH_LIMIT = 4;
+const SCROLL_PER_STATION = 840;
+const INTRO_START = "top 65%";
+const POINTER_SHIFT_PX = { front: 16, middle: 8, back: -6 };
+// Present while a station can be seen, which is when its artwork plays.
+const LIVE_ATTRIBUTE = "data-live";
+const COPY_DETAIL_SELECTOR =
+    ".project-cat, .project-desc, .project-tags, .project-actions";
 
 const FeaturedProjects = () => {
-    const stackRef = useRef(null);
     const triggerRef = useRef(null);
-    const progressRef = useRef(0);
+    const dashRef = useRef(null);
 
     const featuredProjects = useMemo(
         () => projects.filter((p) => p.isFeatured),
         []
     );
 
-    const [progress, setProgress] = useState(0);
     const [activeIndex, setActiveIndex] = useState(0);
 
     useLayoutEffect(() => {
-        const totalCards = featuredProjects.length;
-        const scrollDistance = Math.max(3600, totalCards * 840);
-        const reducedMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        ).matches;
+        const totalStations = featuredProjects.length + 1;
+        const scrollDistance = totalStations * SCROLL_PER_STATION;
         const mm = gsap.matchMedia();
 
         mm.add("(min-width: 1001px)", () => {
-            const cards = gsap.utils.toArray(".fan-project-card");
-            const copyPanels = gsap.utils.toArray(".featured-copy-card");
-            const progressDash = document.querySelector(
-                ".featured-scroll-dash"
-            );
+            const section = triggerRef.current;
+            if (!section) return undefined;
 
-            if (!cards.length || !triggerRef.current) return undefined;
+            const reducedMotion = prefersReducedMotion();
+            const stations = gsap.utils
+                .toArray(".depth-station", section)
+                .map((station) => ({
+                    station,
+                    copy: station.querySelector(".depth-copy"),
+                    scene: station.querySelector(".depth-scene"),
+                    chars: station.querySelectorAll(".char"),
+                    details: station.querySelectorAll(COPY_DETAIL_SELECTOR),
+                    layers: gsap.utils
+                        .toArray(".depth-layer", station)
+                        .map((element) => ({
+                            element,
+                            float: element.querySelector(".depth-float"),
+                            plane: element.dataset.plane,
+                        })),
+                }));
 
-            gsap.set(cards, {
-                transformOrigin: "50% 82%",
-                force3D: true,
-            });
+            const renderScene = (
+                { station, scene, layers },
+                index,
+                position
+            ) => {
+                const opacity = getSceneOpacity(index, position);
+                station.toggleAttribute(LIVE_ATTRIBUTE, opacity > 0);
+                gsap.set(scene, { autoAlpha: opacity });
+                if (opacity === 0) return;
 
-            const renderCards = (nextProgress) => {
-                const fanProgress = easeOut(clamp(nextProgress / 0.22));
-                const exitWindow = 0.7;
-                const exitStartBase = 0.24;
-                const stepSize = exitWindow / Math.max(totalCards, 1);
-                // Only ~15% overlap, so one card leaves at a time instead of
-                // three easing out on top of each other.
-                const cardExitDuration = stepSize * 1.15;
-
-                // Continuous position through the deck. Each completed exit
-                // advances it by one, so the copy can crossfade in lockstep
-                // with the cards rather than switching on a threshold.
-                let activeFloat = 0;
-                for (let index = 0; index < totalCards - 1; index += 1) {
-                    const exitStart = exitStartBase + index * stepSize;
-                    activeFloat += easeInOutSine(
-                        clamp((nextProgress - exitStart) / cardExitDuration)
-                    );
-                }
-                const nextActiveIndex = Math.min(
-                    Math.round(activeFloat),
-                    totalCards - 1
-                );
-
-                cards.forEach((card, index) => {
-                    const centeredIndex = index - (totalCards - 1) / 2;
-                    const distance = Math.abs(centeredIndex);
-                    const fanRotate = centeredIndex * 8.5;
-                    const fanX = centeredIndex * 72;
-                    const fanY = distance * 18;
-                    const fanLift = -distance * 5;
-                    const exitStart = exitStartBase + index * stepSize;
-                    const isLastCard = index === totalCards - 1;
-                    const exitProgress = isLastCard
-                        ? 0
-                        : clamp((nextProgress - exitStart) / cardExitDuration);
-                    // Symmetric smoothing: no dead zone at the start, no
-                    // teleport at the end. Scrubbed motion wants a near-even
-                    // relationship to scroll.
-                    const exitEase = easeInOutSine(exitProgress);
-
-                    const flyY = interpolate(
-                        0,
-                        -window.innerHeight * 0.95,
-                        exitEase
-                    );
-                    const flyX = interpolate(0, 62, exitEase);
-                    const flyRotate = interpolate(
-                        0,
-                        -5 + centeredIndex * 1.6,
-                        exitEase
-                    );
-
-                    // Fade late enough that the card has cleared the stack
-                    // before it turns translucent, otherwise two cards' worth
-                    // of artwork blend into mud.
-                    const fade = clamp((exitProgress - 0.45) / 0.5);
-
-                    const frontness = clamp(1 - Math.abs(activeFloat - index));
-
-                    const stackDepth = Math.min(
-                        Math.max(index - nextActiveIndex, 0),
-                        DEPTH_LIMIT
-                    );
-
-                    gsap.set(card, {
-                        x: interpolate(0, fanX, fanProgress) + flyX,
-                        y: interpolate(0, fanY + fanLift, fanProgress) + flyY,
-                        rotate:
-                            interpolate(0, fanRotate, fanProgress) + flyRotate,
-                        scale:
-                            interpolate(0.94, 1, fanProgress) -
-                            exitEase * 0.06 +
-                            frontness * 0.025 -
-                            stackDepth * 0.018 * fanProgress,
-                        opacity: 1 - fade,
-                        zIndex: totalCards - index,
-                    });
-
-                    card.classList.toggle(
-                        "fan-project-card-active",
-                        index === nextActiveIndex && exitProgress < 0.5
-                    );
-                    card.style.setProperty("--card-focus", frontness);
-                    card.style.setProperty(
-                        "--card-depth",
-                        stackDepth * fanProgress
-                    );
-                    // Softens the departure without fighting the depth filter
-                    // already declared in CSS.
-                    card.style.setProperty(
-                        "--card-exit-blur",
-                        `${(exitEase * 3.4).toFixed(2)}px`
-                    );
-                });
-
-                copyPanels.forEach((panel, index) => {
-                    const isActive = index === nextActiveIndex;
-                    // A linear tent puts both panels at 50% mid-handoff, which
-                    // double-exposes two paragraphs of body copy. Hold full
-                    // opacity through the middle and fall off fast so the
-                    // overlap is brief and faint.
-                    const offset = Math.abs(activeFloat - index);
-                    const presence = 1 - clamp((offset - 0.1) / 0.45);
-                    const eased = easeInOutSine(presence);
-                    gsap.set(panel, {
-                        autoAlpha: eased,
-                        y: interpolate(18, 0, eased),
-                        filter: `blur(${((1 - eased) * 8).toFixed(2)}px)`,
-                        pointerEvents: presence > 0.5 ? "auto" : "none",
-                    });
-                    panel.classList.toggle(
-                        "featured-copy-card-active",
-                        isActive
-                    );
-                });
-
-                if (progressDash) {
-                    progressDash.style.setProperty(
-                        "--featured-progress",
-                        `${Math.round(nextProgress * 100)}%`
-                    );
-                }
-
-                const roundedProgress = Math.round(nextProgress * 100);
-                if (progressRef.current !== roundedProgress) {
-                    progressRef.current = roundedProgress;
-                    setProgress(roundedProgress);
-                }
-
-                setActiveIndex((current) =>
-                    current === nextActiveIndex ? current : nextActiveIndex
+                layers.forEach(({ element, plane }) =>
+                    gsap.set(
+                        element,
+                        getLayerPose(
+                            index,
+                            position,
+                            LAYER_DISTANCE[plane],
+                            window.innerWidth
+                        )
+                    )
                 );
             };
 
-            if (reducedMotion) {
-                renderCards(0.16);
-                return undefined;
-            }
+            const renderCopy = ({ copy, chars, details }, index, position) => {
+                const presence = getCopyPresence(index, position);
+                const isVisible = presence.enter > 0 && presence.leave < 1;
+                gsap.set(copy, { autoAlpha: isVisible ? 1 : 0 });
+                if (!isVisible) return;
 
-            renderCards(0);
+                chars.forEach((char, charIndex) =>
+                    gsap.set(char, {
+                        yPercent: getCharShift(
+                            charIndex,
+                            chars.length,
+                            presence
+                        ),
+                    })
+                );
+                gsap.set(details, {
+                    opacity: presence.enter * (1 - presence.leave),
+                    y: (1 - presence.enter) * 14 - presence.leave * 10,
+                });
+            };
 
-            const trigger = ScrollTrigger.create({
-                trigger: triggerRef.current,
+            const render = (rawPosition) => {
+                const position = reducedMotion
+                    ? Math.max(Math.round(rawPosition), 0)
+                    : rawPosition;
+                stations.forEach((station, index) => {
+                    renderScene(station, index, position);
+                    renderCopy(station, index, position);
+                });
+                setActiveIndex(
+                    clamp(Math.round(position), 0, totalStations - 1)
+                );
+            };
+
+            const renderScroll = (progress) => {
+                const position = getCameraPosition(progress, totalStations);
+                dashRef.current?.style.setProperty(
+                    "--featured-progress",
+                    position / (totalStations - 1)
+                );
+                render(position);
+            };
+
+            render(-1);
+
+            // The first project arrives on approach, so the section already
+            // shows it when it pins or when the nav jumps here.
+            const introTrigger = ScrollTrigger.create({
+                trigger: section,
+                start: INTRO_START,
+                end: "top top",
+                onUpdate: (self) => {
+                    if (self.progress < 1) render(self.progress - 1);
+                },
+            });
+
+            const pinTrigger = ScrollTrigger.create({
+                trigger: section,
                 start: "top top",
                 end: `+=${scrollDistance}`,
                 pin: ".featured-projects-pin",
                 anticipatePin: 1,
-                scrub: true,
                 invalidateOnRefresh: true,
                 onToggle: (self) =>
-                    triggerRef.current?.classList.toggle(
-                        "is-pinned",
-                        self.isActive
-                    ),
-                onUpdate: (self) => renderCards(self.progress),
-                onLeave: () => renderCards(1),
-                onLeaveBack: () => renderCards(0),
-                onRefresh: (self) => renderCards(self.progress),
+                    section.classList.toggle("is-pinned", self.isActive),
+                onUpdate: (self) => renderScroll(self.progress),
+                onRefresh: (self) => {
+                    if (introTrigger.progress < 1) {
+                        render(introTrigger.progress - 1);
+                    } else {
+                        renderScroll(self.progress);
+                    }
+                },
             });
 
-            return () => trigger.kill();
+            const detachParallax = reducedMotion
+                ? () => {}
+                : attachPointerParallax(
+                      section,
+                      stations.flatMap(({ layers }) =>
+                          layers.map(({ float, plane }) => ({
+                              element: float,
+                              shift: POINTER_SHIFT_PX[plane],
+                          }))
+                      )
+                  );
+
+            return () => {
+                detachParallax();
+                introTrigger.kill();
+                pinTrigger.kill();
+                section.classList.remove("is-pinned");
+                stations.forEach(({ station }) =>
+                    station.removeAttribute(LIVE_ATTRIBUTE)
+                );
+                gsap.set(
+                    stations.flatMap(
+                        ({ copy, scene, chars, details, layers }) => [
+                            copy,
+                            scene,
+                            ...chars,
+                            ...details,
+                            ...layers.map(({ element }) => element),
+                        ]
+                    ),
+                    { clearProps: "transform,opacity,visibility" }
+                );
+            };
         });
 
         mm.add("(max-width: 1000px)", () => {
@@ -234,8 +219,19 @@ const FeaturedProjects = () => {
             const slides = document.querySelectorAll(".project-slide");
             slides.forEach((slide) => observer.observe(slide));
 
+            const liveObserver = new IntersectionObserver((entries) =>
+                entries.forEach(({ target, isIntersecting }) =>
+                    target.toggleAttribute(LIVE_ATTRIBUTE, isIntersecting)
+                )
+            );
+            slides.forEach((slide) => liveObserver.observe(slide));
+
             return () => {
-                slides.forEach((slide) => observer.unobserve(slide));
+                slides.forEach((slide) => {
+                    observer.unobserve(slide);
+                    slide.removeAttribute(LIVE_ATTRIBUTE);
+                });
+                liveObserver.disconnect();
             };
         });
 
@@ -260,21 +256,28 @@ const FeaturedProjects = () => {
                     </p>
                 </div>
 
-                <FeaturedProjectsSlider
+                <FeaturedStations
                     projects={featuredProjects}
-                    stackRef={stackRef}
+                    projectCount={projects.length}
                     activeIndex={activeIndex}
                 />
 
-                <div className="featured-scroll-dash" aria-hidden="true">
-                    <span>{String(activeIndex + 1).padStart(2, "0")}</span>
+                <div
+                    className="featured-scroll-dash"
+                    aria-hidden="true"
+                    ref={dashRef}
+                >
+                    <span>
+                        {activeIndex < featuredProjects.length
+                            ? String(activeIndex + 1).padStart(2, "0")
+                            : "All"}
+                    </span>
                     <div className="featured-scroll-track">
                         <div className="featured-scroll-fill"></div>
                     </div>
                     <span>
                         {String(featuredProjects.length).padStart(2, "0")}
                     </span>
-                    <span className="featured-scroll-percent">{progress}%</span>
                 </div>
             </div>
         </section>

@@ -1,129 +1,152 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import ProofWires from "./components/ProofWires";
+import {
+    PLACES,
+    PROVEN_CATEGORIES,
+    UNPROVEN_SKILLS,
+    describeSelection,
+} from "./skillProof";
 
-import { skillCategories } from "./components/skillsData";
-import { MOTION } from "../../../utils/motion";
-
-const VISIBLE_SKILL_COUNT = 9;
+const REVEAL_THRESHOLD = 0.2;
+const FIRST_SELECTION = { type: "skill", id: "React" };
+const PLACE_GROUPS = [
+    { title: "At work", kind: "job" },
+    { title: "In projects", kind: "project" },
+];
 
 const Skills = () => {
-    const categoryRefs = useRef([]);
-    const [expandedCategories, setExpandedCategories] = useState({});
+    const boardRef = useRef(null);
+    const wallRef = useRef(null);
+    const [isShown, setIsShown] = useState(false);
+    // Kept after the pointer leaves, so the last answer stays on screen.
+    const [selection, setSelection] = useState(FIRST_SELECTION);
+    const { links, logo, summary, names } = useMemo(
+        () => describeSelection(selection),
+        [selection]
+    );
 
     useEffect(() => {
-        const categoryObserver = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("skills-animated");
-                        categoryObserver.unobserve(entry.target);
-                    }
-                });
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (!entry.isIntersecting) return;
+                setIsShown(true);
+                observer.disconnect();
             },
-            {
-                rootMargin: MOTION.reveal.rootMargin,
-                threshold: MOTION.reveal.threshold,
-            }
+            { threshold: REVEAL_THRESHOLD }
         );
-
-        const currentCategoryRefs = categoryRefs.current;
-        currentCategoryRefs.forEach((ref) => {
-            if (ref) categoryObserver.observe(ref);
-        });
-
-        return () => {
-            currentCategoryRefs.forEach((ref) => {
-                if (ref) categoryObserver.unobserve(ref);
-            });
-        };
+        observer.observe(boardRef.current);
+        return () => observer.disconnect();
     }, []);
 
-    const addToRefs = (el) => {
-        if (el && !categoryRefs.current.includes(el)) {
-            categoryRefs.current.push(el);
-        }
+    const getItemProps = (type, id) => {
+        const select = () =>
+            setSelection((current) =>
+                current.type === type && current.id === id
+                    ? current
+                    : { type, id }
+            );
+        const isPicked = selection.type === type && selection.id === id;
+        const isLinked = links.some((link) => link[type] === id);
+        return {
+            type: "button",
+            "aria-pressed": isPicked,
+            "data-lit": isPicked || isLinked || undefined,
+            onPointerEnter: select,
+            onFocus: select,
+            onClick: select,
+        };
     };
 
     return (
         <section id="skills" className="skills-section">
-            <div className="skills-container">
-                <h1 className="skills-heading">Skillset</h1>
-                <p className="skills-subheading">
-                    Within each category, skills are ordered by my proficiency.
-                </p>
-
-                <div className="skills-grid">
-                    {skillCategories.map((category, idx) => {
-                        const isExpanded = expandedCategories[category.title];
-                        const hasHiddenSkills =
-                            category.skills.length > VISIBLE_SKILL_COUNT;
-                        const visibleSkills = isExpanded
-                            ? category.skills
-                            : category.skills.slice(0, VISIBLE_SKILL_COUNT);
-                        const hiddenSkillCount =
-                            category.skills.length - VISIBLE_SKILL_COUNT;
-
-                        return (
-                            <div
-                                key={idx}
-                                ref={addToRefs}
-                                className="skill-category"
-                            >
-                                <h2 className="category-title">
-                                    {category.title}
-                                </h2>
-                                <div className="tech-icons-container">
-                                    {visibleSkills.map((skill, skillIdx) => (
-                                        <div
-                                            key={skillIdx}
-                                            className="tech-icon"
-                                            style={{ "--i": skillIdx }}
-                                        >
-                                            {typeof skill.icon === "string" &&
-                                            skill.icon.length < 5 ? (
-                                                <span className="tech-icon-emoji">
-                                                    {skill.icon}
-                                                </span>
-                                            ) : (
-                                                <img
-                                                    src={skill.icon}
-                                                    alt={skill.name}
-                                                    className="tech-icon-image"
-                                                    loading="lazy"
-                                                    decoding="async"
-                                                />
-                                            )}
-                                            <span className="tech-icon-name">
-                                                {skill.name}
-                                            </span>
-                                        </div>
-                                    ))}
-                                </div>
-                                {hasHiddenSkills && (
-                                    <button
-                                        type="button"
-                                        className="skills-toggle"
-                                        aria-expanded={Boolean(isExpanded)}
-                                        onClick={() =>
-                                            setExpandedCategories(
-                                                (current) => ({
-                                                    ...current,
-                                                    [category.title]:
-                                                        !current[
-                                                            category.title
-                                                        ],
-                                                })
-                                            )
-                                        }
-                                    >
-                                        {isExpanded
-                                            ? "Show less"
-                                            : `Show ${hiddenSkillCount} more`}
-                                    </button>
-                                )}
-                            </div>
-                        );
-                    })}
+            <div
+                className={`skills-board ${isShown ? "is-shown" : ""}`}
+                data-picked={selection.type}
+                ref={boardRef}
+            >
+                <div className="skills-header">
+                    <h1 className="section-title skills-heading">Skillset</h1>
+                    <p className="section-subtitle">
+                        Strongest first in every row. Pick one to see where I
+                        used it.
+                    </p>
                 </div>
+
+                <div className="proof-readout" aria-live="polite">
+                    {/* The key restarts the entrance on every new pick. */}
+                    <div className="proof-readout-content" key={selection.id}>
+                        {logo && (
+                            <span className="proof-logo">
+                                <img src={logo} alt="" decoding="async" />
+                            </span>
+                        )}
+                        <div>
+                            <p className="proof-name">{selection.id}</p>
+                            <p className="proof-summary">{summary}</p>
+                            <p className="proof-names">{names.join(", ")}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="skills-wall" ref={wallRef}>
+                    {PROVEN_CATEGORIES.map(({ title, skills }) => (
+                        <div key={title} className="skill-category">
+                            <h2 className="skills-label">{title}</h2>
+                            <ul className="skill-words">
+                                {skills.map(({ name }, rank) => (
+                                    <li
+                                        key={name}
+                                        data-skill={name}
+                                        style={{ "--rank": rank }}
+                                    >
+                                        <button
+                                            className="skill-word"
+                                            {...getItemProps("skill", name)}
+                                        >
+                                            {name}
+                                        </button>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </div>
+
+                <div className="proof-places">
+                    {PLACE_GROUPS.map(({ title, kind }) => (
+                        <div key={kind}>
+                            <h2 className="skills-label">{title}</h2>
+                            <ul>
+                                {PLACES.filter(
+                                    (place) => place.kind === kind
+                                ).map(({ id }) => (
+                                    <li key={id} data-place={id}>
+                                        <button
+                                            className="proof-place"
+                                            {...getItemProps("place", id)}
+                                        >
+                                            {id}
+                                        </button>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </div>
+
+                <div className="skills-also">
+                    <h2 className="skills-label">Also worked with</h2>
+                    <p>{UNPROVEN_SKILLS.join(", ")}</p>
+                </div>
+
+                {isShown && (
+                    <ProofWires
+                        boardRef={boardRef}
+                        wallRef={wallRef}
+                        links={links}
+                        selectionKey={selection.id}
+                    />
+                )}
             </div>
         </section>
     );

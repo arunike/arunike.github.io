@@ -96,7 +96,12 @@ export const experiences = [
         location: "New York, NY",
         duration: "May 2024 - August 2024",
         summary:
-            "Worked on network security automation, streaming telemetry through Kafka into anomaly detection and turning detected threats into firewall policies in real time.",
+            "Built a Kafka pipeline that streams high-volume network telemetry into anomaly detection, and turned detected threats into live firewall policies.",
+        metric: {
+            value: "Hours → Minutes",
+            label: "from detecting a threat to responding",
+        },
+        wins: ["40% less manual intervention", "35% faster threat response"],
         technologies: ["Groovy", "Java", "Kafka", "AWS"],
         isActive: true,
         logo: LumenLogo,
@@ -109,15 +114,10 @@ export const experiences = [
         location: "Chicago, IL",
         duration: "June 2023 - August 2023",
         summary:
-            "Worked on the goals-driven wealth platform, building Java portfolio recommendation logic and keeping Spring Boot portfolio reports fast and accurate.",
-        technologies: [
-            "Spring Boot",
-            "Java",
-            "C++",
-            "SQL",
-            "Azure",
-            "Snowflake",
-        ],
+            "Validated and reconciled holdings, transactions, and performance data across the services behind Spring Boot portfolio reports.",
+        metric: { value: "48%", label: "fewer reporting discrepancies" },
+        wins: ["18% more throughput at peak load"],
+        technologies: ["Spring Boot", "Java", "C++", "SQL", "Snowflake"],
         isActive: true,
         logo: NorthernTrustLogo,
     },
@@ -129,8 +129,20 @@ export const experiences = [
         location: "Chicago, IL",
         duration: "August 2022 - March 2023",
         summary:
-            "Worked on the backend behind real-time trading dashboards for 10K+ users, covering live market data streaming, session security, and Redis caching.",
-        technologies: ["React", "TypeScript", "Node.js", "Firebase", "AWS"],
+            "Scaled the Node.js REST and WebSocket services behind real-time trading dashboards, from live market data to order execution.",
+        metric: { value: "10K+", label: "active users on live trading data" },
+        wins: [
+            "85% fewer token sign-in failures",
+            "Data retrieval cut from 240ms to 120ms",
+        ],
+        technologies: [
+            "React",
+            "TypeScript",
+            "Node.js",
+            "Redis",
+            "Firebase",
+            "AWS",
+        ],
         isActive: true,
         logo: RockitcoinLogo,
     },
@@ -142,10 +154,13 @@ export const experiences = [
         location: "New York, NY",
         duration: "June 2022 - August 2022",
         summary:
-            "Worked on member-facing banking tools, from a personalized savings recommendation engine and a Next.js onboarding rebuild to automated loan document review.",
+            "Automated loan document processing in Python, using OCR and NLP to extract and validate key financial fields before credit review.",
+        metric: { value: "70%", label: "less manual review time" },
+        wins: ["31% faster page loads on member sign-up"],
         technologies: [
             "JavaScript",
             "React",
+            "Next.js",
             "Node.js",
             "Python",
             "AWS",
@@ -155,27 +170,6 @@ export const experiences = [
         logo: UNFCULogo,
     },
 ];
-
-export const getMonthsWorkedLabel = (duration) => {
-    const { start, end } = parseDuration(duration);
-
-    if (!start || !end) return null;
-
-    const months = toMonthIndex(end) - toMonthIndex(start) + 1;
-    if (months <= 0) return null;
-
-    const plural = (n, unit) => `${n} ${unit}${n === 1 ? "" : "s"}`;
-    const monthsLabel = plural(months, "month");
-    if (months < 12) return monthsLabel;
-
-    const years = Math.floor(months / 12);
-    const remainder = months % 12;
-    const yearsLabel = remainder
-        ? `${plural(years, "year")} ${plural(remainder, "month")}`
-        : plural(years, "year");
-
-    return `${yearsLabel} (${monthsLabel})`;
-};
 
 export const getSortedExperiences = () => {
     return [...experiences]
@@ -193,8 +187,4 @@ export const getSortedExperiences = () => {
 
             return firstDuration.startTime - secondDuration.startTime;
         });
-};
-
-export const getLatestExperienceKey = (items) => {
-    return items[items.length - 1]?.timelineKey;
 };

@@ -1,10 +1,7 @@
 const REVEAL_TARGETS = [
-    [".timeline-item", "timeline-animated"],
-    [".skill-category", "skills-animated"],
     [".project-card", "project-card-animated"],
     [".course-card", "course-card-animated"],
     [".project-slide", "project-slide-animated"],
-    [".expertise-card-3d", "expertise-card-3d-animated"],
     ["footer", "footer-revealed"],
 ];
 

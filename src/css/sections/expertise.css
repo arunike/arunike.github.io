@@ -1,550 +1,414 @@
-/* Expertise Layout & Container */
+/* Expertise: an interface with a lens onto the layers underneath it. */
 .expertise-container {
+    --stage-ratio: 2.5;
     position: relative;
     width: 100%;
+    height: 440vh;
     background-color: var(--bg);
+}
+
+/* The side padding clears the floating section nav. */
+.expertise-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    min-height: 34rem;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: clamp(1.25rem, 3.4vh, 2.25rem);
+    padding: clamp(5.25rem, 10.5vh, 7rem)
+        max(clamp(5.5rem, 6vw, 6rem), calc((100vw - 1560px) / 2))
+        clamp(1.5rem, 4vh, 2.75rem);
     overflow: clip;
 }
 
-/* Desktop Pinned Layout */
-@media (min-width: 1001px) {
-    .expertise-pin {
-        display: flex;
-        flex-direction: column;
-        height: 100vh;
-        width: 100%;
-        padding: 3vh 5vw 2vh;
-        overflow: hidden;
-        justify-content: space-between;
-        align-items: center;
-        position: relative;
-    }
-
-    .expertise-header {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        margin-bottom: 1.5vh;
-        z-index: 20;
-    }
-
-    .expertise-header-logo-row {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 8px;
-    }
-
-    .expertise-profile-icon {
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        overflow: hidden;
-        border: 2px solid var(--fg);
-        background-color: var(--bg2);
-    }
-
-    .expertise-profile-icon img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-
-    .expertise-kicker {
-        font-family: "supply-mono", monospace;
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        color: var(--fg);
-        margin: 0;
-        font-weight: 600;
-    }
-
-    .expertise-header .section-title {
-        font-size: clamp(2rem, 3.8vh, 3.2rem);
-        margin-bottom: 0;
-        line-height: 1.1;
-        font-family: "rader", sans-serif;
-        font-style: normal;
-        text-transform: uppercase;
-        font-weight: 800;
-    }
-
-    .expertise-header .section-title.italic-title {
-        font-family: "rader", sans-serif;
-        font-style: italic;
-        text-transform: uppercase;
-        font-weight: normal;
-    }
-
-    /* 3D Stacking Deck Stage */
-    .expertise-deck-stage {
-        position: relative;
-        width: 100%;
-        max-width: 1100px;
-        margin: 0 auto;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-grow: 1;
-        min-height: 0;
-        overflow: visible;
-    }
-
-    .expertise-cards-stack {
-        position: relative;
-        width: 100%;
-        height: 520px;
-        perspective: 2000px;
-        perspective-origin: 50% 35%;
-        overflow: visible;
-    }
-
-    .expertise-card-3d {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        border-radius: 28px;
-        border: 3px solid var(--fg);
-        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
-        display: flex;
-        flex-direction: column;
-        color: #141414;
-        overflow: hidden;
-    }
-
-    /* Topbar inside cards */
-    .expertise-card-topbar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0 2.5rem;
-        border-bottom: 3px solid var(--fg);
-        height: 64px;
-    }
-
-    .expertise-card-kicker {
-        font-family: "supply-mono", monospace;
-        font-size: 0.95rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-    }
-
-    .expertise-card-index {
-        font-family: "supply-mono", monospace;
-        font-size: 0.95rem;
-        font-weight: 700;
-    }
-
-    /* Card Body & Layout */
-    .expertise-card-body {
-        display: flex;
-        flex-direction: row;
-        padding: 2.2rem 2.5rem;
-        gap: 3.5rem;
-        height: calc(100% - 64px);
-        align-items: stretch;
-    }
-
-    .expertise-card-left {
-        flex: 1.25;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        height: 100%;
-    }
-
-    .expertise-card-right {
-        flex: 0.85;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100%;
-        overflow: hidden;
-    }
-
-    .expertise-card-headline {
-        font-family: "rader", sans-serif;
-        font-size: clamp(1.4rem, 2.8vh, 2.2rem);
-        line-height: 1.15;
-        margin-bottom: 0.75rem;
-        font-style: normal;
-        text-transform: none;
-        font-weight: 700;
-        color: #141414;
-    }
-
-    .expertise-card-para {
-        font-family: "formula-narrow", sans-serif;
-        font-size: clamp(0.95rem, 1.8vh, 1.1rem);
-        line-height: 1.5;
-        color: #242424;
-        margin-bottom: 1rem;
-    }
-
-    /* Bullets only visible on mobile */
-    .expertise-card-bullets {
-        display: none;
-    }
-
-    /* Testimonial Quote */
-    .expertise-card-testimonial {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        border-top: 2px solid rgba(20, 20, 20, 0.12);
-        padding-top: 16px;
-        margin-top: auto;
-    }
-
-    .expertise-card-quote {
-        font-family: "formula-narrow", sans-serif;
-        font-style: italic;
-        font-size: clamp(0.85rem, 1.65vh, 1rem);
-        line-height: 1.45;
-        color: #2c2c2c;
-    }
-
-    /* Illustration styles inside card */
-    .expertise-card-illustration-container {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        overflow: hidden;
-        padding: 1.5rem; /* Prevent border clipping during transform scale */
-    }
-
-    .expertise-card-illustration {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        border-radius: 20px;
-        border: 3px solid var(--fg);
-        background-color: rgba(255, 255, 255, 0.45);
-        box-shadow:
-            0 8px 24px -12px rgba(20, 20, 20, 0.12),
-            0 4px 10px -8px rgba(20, 20, 20, 0.06);
-        transition:
-            transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-            box-shadow 0.6s ease;
-    }
-
-    .expertise-card-3d:hover .expertise-card-illustration {
-        transform: scale(1.03) translateY(-4px);
-        box-shadow:
-            0 24px 44px -20px rgba(20, 20, 20, 0.22),
-            0 10px 20px -12px rgba(20, 20, 20, 0.12);
-    }
-
-    /* Card background colors */
-    #expertise-card-1 {
-        background-color: var(--accent1);
-    }
-
-    #expertise-card-2 {
-        background-color: var(--accent2);
-    }
-
-    #expertise-card-3 {
-        background-color: var(--accent3);
-    }
-
-    /* Scroll progress indicator line */
-    .expertise-scroll-dash {
-        display: flex;
-        align-items: center;
-        gap: 1.5rem;
-        font-family: "supply-mono", monospace;
-        font-size: 0.95rem;
-        font-weight: 700;
-        margin-top: 2vh;
-        color: var(--fg);
-        z-index: 20;
-    }
-
-    .expertise-scroll-track {
-        width: 140px;
-        height: 2px;
-        background: color-mix(in srgb, var(--fg), transparent 80%);
-        position: relative;
-        border-radius: 2px;
-    }
-
-    .expertise-scroll-fill {
-        position: absolute;
-        top: 0;
-        left: 0;
-        height: 100%;
-        background: var(--fg);
-        width: var(--expertise-progress, 0%);
-        transition: width 0.05s linear;
-    }
-
-    .expertise-scroll-percent {
-        color: var(--fg);
-        min-width: 45px;
-        text-align: right;
-    }
+.expertise-headline {
+    color: var(--fg);
+    font-size: clamp(2.3rem, min(4.5vw, 7.4vh), 5.4rem);
+    line-height: 0.98;
+    text-wrap: balance;
 }
 
-/* Mobile Screen Layout */
+.expertise-phrase {
+    display: block;
+}
+
+.xray-frame {
+    min-height: 0;
+    container-type: size;
+}
+
+.xray-stage {
+    position: relative;
+    width: min(100cqw, 100cqh * var(--stage-ratio));
+    aspect-ratio: var(--stage-ratio);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.xray-layer,
+.xray-layer svg,
+.lens-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Each layer has its own hue in both themes, so the lens always shows a clear
+   change of level: neutral on top, teal below it, coral at the bottom. */
+.xray-layer {
+    --ink: #171817;
+    --paper: #edf1e8;
+    --coral: #ed6a5a;
+    background: var(--ground);
+    font-family: "supply-mono";
+}
+
+.xray-layer[data-layer="interface"] {
+    --ground: #dfe4d9;
+    --panel: #fff;
+    --text: var(--ink);
+    --text-muted: #62665e;
+    --bar: #d3dacb;
+    font-family: "formula-narrow";
+}
+
+.xray-layer[data-layer="services"] {
+    --ground: #9bc1bc;
+    --node: #b9d5d1;
+    --line: var(--ink);
+    --event: #6f9c96;
+    --hot: #e2503d;
+}
+
+.xray-layer[data-layer="infrastructure"] {
+    --ground: var(--coral);
+    --line: var(--ink);
+    --packet: var(--paper);
+}
+
+[data-theme="dark"] .xray-layer[data-layer="interface"] {
+    --ground: #1c1f24;
+    --panel: #2a2f36;
+    --text: var(--paper);
+    --text-muted: #a9aba6;
+    --bar: #4a525c;
+}
+
+[data-theme="dark"] .xray-layer[data-layer="services"] {
+    --ground: #1d3f3d;
+    --node: #295250;
+    --line: var(--paper);
+    --event: #5d8a85;
+    --hot: var(--coral);
+}
+
+[data-theme="dark"] .xray-layer[data-layer="infrastructure"] {
+    --ground: #a83f30;
+    --line: var(--paper);
+    --packet: var(--ink);
+}
+
+.lens-ring {
+    pointer-events: none;
+}
+
+.lens-ring-edge {
+    stroke: rgba(20, 20, 20, 0.28);
+    stroke-width: 12;
+    fill: none;
+}
+
+.lens-ring-glass {
+    stroke: #fff;
+    stroke-width: 5;
+    fill: none;
+}
+
+/* Interface layer */
+.ui-panel,
+.ui-field,
+.ui-panel-fill {
+    fill: var(--panel);
+}
+
+.ui-text {
+    fill: var(--text);
+    font-size: 21px;
+}
+
+.ui-title {
+    fill: var(--text);
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.ui-label {
+    font-family: "supply-mono";
+    font-size: 14px;
+}
+
+.ui-strong {
+    font-weight: 600;
+}
+
+.ui-text.ui-muted,
+.ui-label.ui-muted {
+    fill: var(--text-muted);
+}
+
+.ui-on-accent {
+    fill: var(--ink);
+}
+
+.ui-icon {
+    stroke: var(--text-muted);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
+.ui-rule {
+    stroke: var(--bar);
+    stroke-width: 2;
+}
+
+.ui-bar {
+    fill: var(--bar);
+}
+
+.ui-ink {
+    fill: var(--text);
+}
+
+.ui-accent {
+    fill: var(--coral);
+}
+
+.ui-avatar,
+.ui-thumb-0 {
+    fill: #9bc1bc;
+}
+
+.ui-thumb-1 {
+    fill: #f3b61f;
+}
+
+.ui-thumb-2 {
+    fill: #f4a77a;
+}
+
+/* Services layer */
+.svc-node {
+    fill: var(--node);
+    stroke: var(--line);
+    stroke-opacity: 0.55;
+    stroke-width: 1.5;
+}
+
+.svc-label {
+    fill: var(--line);
+    font-size: 17px;
+}
+
+.svc-label-large {
+    font-size: 21px;
+}
+
+.svc-label-ink {
+    fill: var(--ink);
+    font-size: 21px;
+}
+
+.svc-wire {
+    stroke: var(--line);
+    stroke-opacity: 0.35;
+    stroke-width: 1.5;
+}
+
+.svc-route {
+    stroke: var(--hot);
+    stroke-width: 3;
+}
+
+.svc-signal {
+    stroke: var(--line);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 5 200;
+    stroke-dashoffset: 6;
+}
+
+.svc-dot,
+.svc-joint,
+.svc-event-hot,
+.svc-gateway {
+    fill: var(--hot);
+}
+
+.svc-dot-off {
+    stroke: var(--line);
+    stroke-opacity: 0.6;
+    stroke-width: 1.5;
+}
+
+.svc-event {
+    fill: var(--event);
+}
+
+.svc-key {
+    stroke: var(--line);
+    stroke-width: 2.5;
+}
+
+/* Infrastructure layer */
+.infra-solid,
+.infra-pod {
+    fill: var(--ink);
+}
+
+.infra-frame {
+    stroke: var(--line);
+    stroke-width: 3;
+}
+
+.infra-cable {
+    stroke: var(--line);
+    stroke-width: 3;
+}
+
+.infra-vent {
+    stroke: var(--coral);
+    stroke-opacity: 0.6;
+    stroke-width: 3;
+}
+
+.infra-light {
+    fill: var(--paper);
+}
+
+.infra-label {
+    fill: var(--line);
+    font-size: 17px;
+}
+
+.infra-label-large {
+    font-size: 21px;
+}
+
+.infra-label-light {
+    fill: var(--paper);
+}
+
+.infra-pod-new {
+    fill: var(--paper);
+}
+
+.infra-lock {
+    fill: var(--paper);
+}
+
+.infra-shackle {
+    stroke: var(--paper);
+    stroke-width: 3;
+}
+
+.infra-grid {
+    stroke: var(--line);
+    stroke-opacity: 0.22;
+    stroke-width: 1.5;
+}
+
+.infra-trace {
+    stroke: var(--line);
+    stroke-width: 4;
+    stroke-linejoin: round;
+}
+
+.infra-split {
+    stroke: var(--paper);
+    stroke-width: 2;
+}
+
+/* Captions share one cell, and the old one leaves before the new one enters. */
+.xray-captions {
+    display: grid;
+    align-items: end;
+    /* Keeps the stage above the floating back-to-top button. */
+    min-height: 2.9rem;
+    padding-right: 9rem;
+    list-style: none;
+}
+
+.xray-caption {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem 1.5rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition:
+        opacity 0.16s ease-out,
+        transform 0.16s ease-out,
+        visibility 0s 0.16s;
+}
+
+.xray-caption-active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+        opacity 0.32s ease-out 0.16s,
+        transform 0.32s var(--motion-ease) 0.16s,
+        visibility 0s 0.16s;
+}
+
+.xray-caption h3 {
+    font-size: clamp(1.4rem, 2vw, 2rem);
+    line-height: 1;
+}
+
+.xray-caption p {
+    color: var(--muted);
+    font-family: "supply-mono";
+    font-size: 0.86rem;
+    line-height: 1.5;
+}
+
 @media (max-width: 1000px) {
     .expertise-container {
-        padding: 6rem 1.5rem 4rem;
-        height: auto;
-        overflow: visible;
+        --stage-ratio: 1;
+        height: 380vh;
     }
 
     .expertise-pin {
-        height: auto;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
-        padding: 0;
-        overflow: visible;
+        gap: 1.25rem;
+        padding: 5.75rem 1.25rem 4.75rem;
     }
 
-    .expertise-header {
-        text-align: center;
-        margin-bottom: 3rem;
-        width: 100%;
+    .expertise-headline {
+        font-size: clamp(1.6rem, min(8vw, 4.6vh), 4rem);
+        text-wrap: wrap;
     }
 
-    .expertise-header-logo-row {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 12px;
+    .expertise-phrase {
+        display: inline;
     }
 
-    .expertise-profile-icon {
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        overflow: hidden;
-        border: 2px solid var(--fg);
-        background-color: var(--bg2);
-    }
-
-    .expertise-profile-icon img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-
-    .expertise-kicker {
-        font-family: "supply-mono", monospace;
-        font-size: 0.8rem;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: var(--fg);
-        margin: 0;
-        font-weight: 600;
-    }
-
-    .expertise-header .section-title {
-        font-size: clamp(2rem, 6vw, 3rem);
-        line-height: 1.1;
-        margin-bottom: 0.25rem;
-    }
-
-    .expertise-header .section-title.italic-title {
-        font-style: italic;
-    }
-
-    /* Stage becomes a static block flow container */
-    .expertise-deck-stage {
-        perspective: none;
-        display: block;
-        overflow: visible;
-        width: 100%;
-        min-height: auto;
-    }
-
-    .expertise-cards-stack {
-        display: flex;
-        flex-direction: column;
-        gap: 3rem;
-        height: auto;
-        transform-style: flat;
-        overflow: visible;
-    }
-
-    /* Cards stack one below the other on mobile */
-    .expertise-card-3d {
-        position: relative !important;
-        top: auto !important;
-        left: auto !important;
-        transform: translateY(28px) !important;
-        opacity: 0;
-        transition:
-            opacity var(--motion-duration-base) var(--motion-ease),
-            transform var(--motion-duration-base) var(--motion-ease);
-        width: 100% !important;
-        height: auto !important;
-        border-radius: 20px;
-        border: 3px solid var(--fg);
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
-        display: flex;
-        flex-direction: column;
-        color: #141414;
-        overflow: hidden;
-    }
-
-    /* Trigger reveal on scroll via intersection observer */
-    .expertise-card-3d.expertise-card-3d-animated {
-        opacity: 1 !important;
-        transform: translateY(0) !important;
-    }
-
-    /* Card Topbar */
-    .expertise-card-topbar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0 1.5rem;
-        border-bottom: 3px solid var(--fg);
-        height: 56px;
-    }
-
-    .expertise-card-kicker {
-        font-family: "supply-mono", monospace;
-        font-size: 0.85rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-    }
-
-    .expertise-card-index {
-        font-family: "supply-mono", monospace;
-        font-size: 0.85rem;
-        font-weight: 700;
-    }
-
-    /* Mobile vertical layout */
-    .expertise-card-body {
-        display: flex !important;
-        flex-direction: column !important;
-        padding: 2rem 1.5rem;
-        gap: 2rem;
-        height: auto !important;
-    }
-
-    .expertise-card-left {
-        width: 100% !important;
-        height: auto !important;
-        display: flex;
-        flex-direction: column;
-    }
-
-    .expertise-card-right {
-        width: 100% !important;
-        height: auto !important;
-        border-top: 2px dashed rgba(20, 20, 20, 0.15);
-        padding-top: 2rem;
-        display: flex;
-        justify-content: center;
+    .xray-frame {
+        display: grid;
         align-items: center;
     }
 
-    .expertise-card-headline {
-        font-family: "rader", sans-serif;
-        font-size: 1.5rem;
-        line-height: 1.25;
-        margin-bottom: 1rem;
-        font-style: normal;
-        text-transform: none;
-        font-weight: 700;
+    .xray-captions {
+        align-items: start;
+        padding-right: 0;
     }
 
-    .expertise-card-para {
-        font-family: "formula-narrow", sans-serif;
-        font-size: 0.95rem;
-        line-height: 1.6;
-        color: #242424;
-        margin-bottom: 1.5rem;
-    }
-
-    /* Bullets shown on mobile */
-    .expertise-card-bullets {
-        display: flex !important;
+    .xray-caption {
         flex-direction: column;
-        gap: 0.75rem;
-        padding-left: 1.25rem;
-        margin-bottom: 2rem;
-        color: #242424;
-    }
-
-    .expertise-card-bullets li {
-        font-family: "formula-narrow", sans-serif;
-        font-size: 0.95rem;
-        line-height: 1.5;
-        list-style-type: disc;
-    }
-
-    /* Testimonial Quote */
-    .expertise-card-testimonial {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        border-top: 2px solid rgba(20, 20, 20, 0.12);
-        padding-top: 1.25rem;
-        margin-top: 0.5rem;
-    }
-
-    .expertise-card-quote {
-        font-family: "formula-narrow", sans-serif;
-        font-style: italic;
-        font-size: 0.9rem;
-        line-height: 1.45;
-        color: #2c2c2c;
-    }
-
-    /* Illustration styles inside card on mobile */
-    .expertise-card-illustration-container {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        overflow: hidden;
-        padding: 1rem; /* Prevent border clipping on mobile */
-    }
-
-    .expertise-card-illustration {
-        width: 100%;
-        max-width: 450px;
-        height: auto;
-        aspect-ratio: 5/4;
-        object-fit: contain;
-        border-radius: 16px;
-        border: 3px solid var(--fg);
-        background-color: rgba(255, 255, 255, 0.45);
-        box-shadow:
-            0 10px 25px -15px rgba(20, 20, 20, 0.12),
-            0 4px 10px -8px rgba(20, 20, 20, 0.06);
-    }
-
-    #expertise-card-1 {
-        background-color: var(--accent1);
-    }
-
-    #expertise-card-2 {
-        background-color: var(--accent2);
-    }
-
-    #expertise-card-3 {
-        background-color: var(--accent3);
-    }
-
-    .expertise-scroll-dash {
-        display: none !important;
     }
 }

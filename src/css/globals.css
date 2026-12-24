@@ -257,17 +257,11 @@ p.mn {
 }
 
 /* Dark mode */
-[data-theme="dark"] .timeline-card {
-    background-color: var(--bg2) !important;
-    border-color: rgba(255, 255, 255, 0.06) !important;
-}
-
 [data-theme="dark"] .project-card-inner {
     background-color: rgba(255, 255, 255, 0.04) !important;
     border-color: rgba(255, 255, 255, 0.07) !important;
 }
 
-[data-theme="dark"] .timeline-stats,
 [data-theme="dark"] .github-cta {
     background-color: rgba(255, 255, 255, 0.03) !important;
     border-color: rgba(255, 255, 255, 0.06) !important;
@@ -291,16 +285,11 @@ p.mn {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .skill-category,
-    .tech-icon,
+    .skill-word,
     .courses-header,
     .course-card,
     .projects-header,
     .project-card,
-    .expertise-card-3d,
-    .fan-project-card,
-    .timeline-item,
-    .timeline-card,
     footer .footer-col,
     footer .copyright-info,
     footer .footer-header h1 .char,
@@ -311,8 +300,6 @@ p.mn {
         visibility: visible !important;
     }
 
-    .timeline-active-badge,
-    .timeline-tap-hint .hint-front .arrow,
     .submit-btn:disabled::after {
         animation: none !important;
     }
@@ -326,6 +313,13 @@ p.mn {
         transition-duration: 0.01ms !important;
         transition-delay: 0ms !important;
         scroll-behavior: auto !important;
+    }
+
+    /* The near-zero transition above makes ScrollTrigger measure its spacer
+       mid-change, which collapses the pinned scroll distance. */
+    .pin-spacer,
+    .featured-projects-pin {
+        transition: none !important;
     }
 }
 

@@ -25,6 +25,7 @@ import React_Native from "../../../../assets/images/techstack/frameworks/react_n
 import Django from "../../../../assets/images/techstack/frameworks/django.png";
 import Nextjs from "../../../../assets/images/techstack/frameworks/nextjs.png";
 import Threejs from "../../../../assets/images/techstack/tools/threejs.png";
+import TensorFlow from "../../../../assets/images/techstack/frameworks/tensorflow.png";
 
 // Databases
 import Snowflake from "../../../../assets/images/techstack/databases/snowflake.png";
@@ -51,7 +52,7 @@ import Elasticsearch from "../../../../assets/images/techstack/tools/elastic_sea
 import Linux from "../../../../assets/images/techstack/cloud_platforms/linux.png";
 import Android from "../../../../assets/images/techstack/cloud_platforms/android.png";
 import GCP from "../../../../assets/images/techstack/cloud_platforms/gcp.png";
-import Azure from "../../../../assets/images/techstack/cloud_platforms/azure.png";
+import AWS from "../../../../assets/images/techstack/cloud_platforms/aws.png";
 
 export const skillCategories = [
     {
@@ -89,6 +90,7 @@ export const skillCategories = [
             { name: "React Native", icon: React_Native },
             { name: "Next.js", icon: Nextjs },
             { name: "Three.js", icon: Threejs },
+            { name: "TensorFlow", icon: TensorFlow },
         ],
     },
     {
@@ -121,8 +123,8 @@ export const skillCategories = [
     {
         title: "Cloud & Platforms",
         skills: [
+            { name: "AWS", icon: AWS },
             { name: "GCP", icon: GCP },
-            { name: "Azure", icon: Azure },
             { name: "Linux", icon: Linux },
             { name: "Android", icon: Android },
         ],

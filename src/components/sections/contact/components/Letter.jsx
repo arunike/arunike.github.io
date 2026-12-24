@@ -2,7 +2,7 @@ import { useState } from "react";
 import { NEW_TAB } from "../../../../utils/profileLinks";
 import { getMailLinks } from "../mailLinks";
 
-const TOPICS = ["Full-time role", "Internship", "Project", "Something else"];
+const TOPICS = ["Full-time role", "Project", "Something else"];
 const GREETING = "Hi Richie,";
 
 const Letter = () => {

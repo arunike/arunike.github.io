@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import ReactGA from "react-ga4";
+import { FiFileText, FiGithub, FiLinkedin } from "react-icons/fi";
 import {
     EMAIL,
     GITHUB_URL,
@@ -14,16 +15,17 @@ import Letter from "./components/Letter";
 import Stamp from "./components/Stamp";
 import { useEnvelopeScene } from "./useEnvelopeScene";
 
-const HEADING = ["Let’s", "talk"];
+const HEADING = ["Let’s", "connect"];
 
 const trackResumeDownload = () =>
     ReactGA.event({ category: "Resume", action: "download", label: "Contact" });
 
 const LINKS = [
-    { name: "LinkedIn", href: LINKEDIN_URL, ...NEW_TAB },
-    { name: "GitHub", href: GITHUB_URL, ...NEW_TAB },
+    { name: "LinkedIn", Icon: FiLinkedin, href: LINKEDIN_URL, ...NEW_TAB },
+    { name: "GitHub", Icon: FiGithub, href: GITHUB_URL, ...NEW_TAB },
     {
         name: "Resume",
+        Icon: FiFileText,
         href: RESUME_URL,
         download: RESUME_FILE_NAME,
         onClick: trackResumeDownload,
@@ -49,10 +51,20 @@ const Contact = () => {
                     ))}
                 </h2>
                 <p>
-                    I’m open to software engineering roles, internships, and
-                    product-focused teams. Send me a note and I’ll get back to
-                    you.
+                    I’m open to full-time software engineering roles on teams
+                    that care about what they ship. Tell me what you’re
+                    building, and I’ll write back.
                 </p>
+                <ul className="contact-links">
+                    {LINKS.map(({ name, Icon, ...linkProps }) => (
+                        <li key={name}>
+                            <a {...linkProps}>
+                                <Icon aria-hidden="true" />
+                                <span>{name}</span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
             </div>
 
             <div className="envelope">
@@ -80,14 +92,6 @@ const Contact = () => {
                     <Stamp />
                 </div>
             </div>
-
-            <ul className="contact-links">
-                {LINKS.map(({ name, ...linkProps }) => (
-                    <li key={name}>
-                        <a {...linkProps}>{name}</a>
-                    </li>
-                ))}
-            </ul>
         </section>
     );
 };

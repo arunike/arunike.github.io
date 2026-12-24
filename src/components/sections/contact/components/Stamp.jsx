@@ -1,6 +1,6 @@
 import ProfilePicture from "../../../../assets/images/profile_picture.png";
 
-const POSTMARK_TEXT = "Richie Zhou • Let’s talk •";
+const POSTMARK_TEXT = "Richie Zhou • Let’s connect •";
 const today = new Date();
 const POSTMARK_DAY = today.toLocaleDateString("en-US", {
     month: "short",

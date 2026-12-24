@@ -1,11 +1,11 @@
 import { ArtFrame, RESULT_SECONDS, TRAVEL_SECONDS, at } from "./artParts";
 
-const LEAD = { x: 275, y: 40, width: 250, height: 104 };
+const LEAD = { x: 268, y: 40, width: 264, height: 104 };
 const REPORT = { y: 236, width: 212, height: 204 };
 const REPORTS = [
-    { name: "Leo", role: "Design", x: 48, start: 0.6 },
-    { name: "Nina", role: "Engineering", x: 294, start: 1.2 },
-    { name: "Omar", role: "Sales", x: 540, start: 1.8, isPraised: true },
+    { name: "Chris Wong", role: "Design", x: 48, start: 0.6 },
+    { name: "John Smith", role: "Engineering", x: 294, start: 1.2 },
+    { name: "Alex Kim", role: "Sales", x: 540, start: 1.8, isPraised: true },
 ];
 const BRANCH_Y = 190;
 const LEAD_CENTER_X = LEAD.x + LEAD.width / 2;
@@ -93,7 +93,7 @@ export const WorkOpsArt = () => {
                 x={LEAD.x + 110}
                 y={LEAD.y + 50}
             >
-                Maya
+                San Zhang
             </text>
             <text
                 className="art-text art-text-ink art-text-soft"

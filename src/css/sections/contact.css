@@ -8,7 +8,7 @@
     --paper: #fdfdf9;
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
+    align-items: center;
     gap: 2.5rem clamp(3rem, 8vw, 9rem);
     /* The side padding clears the floating section nav. */
     padding: clamp(6rem, 13vh, 9rem)
@@ -28,7 +28,7 @@
 
 .contact-heading {
     margin-bottom: 1.75rem;
-    font-size: clamp(4rem, min(10.5vw, 20vh), 12rem);
+    font-size: clamp(3.6rem, min(7.8vw, 17vh), 9.2rem);
     line-height: 0.88;
 }
 
@@ -49,9 +49,7 @@
 /* Envelope */
 .envelope {
     --tuck: 2rem;
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: start;
+    container-type: inline-size;
     display: grid;
 }
 
@@ -304,47 +302,65 @@
 
 /* Links */
 .contact-links {
-    align-self: end;
-    border-bottom: 1px solid var(--rule);
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
     list-style: none;
 }
 
 .contact-links a {
-    display: flex;
-    justify-content: space-between;
-    padding: 0.85rem 0;
-    border-top: 1px solid var(--rule);
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 1px solid var(--fg);
+    border-radius: 50%;
     font-size: 1.35rem;
-    line-height: 1.3;
+    transition:
+        transform 0.28s var(--motion-ease-soft),
+        background-color 0.28s var(--motion-ease-soft),
+        color 0.28s var(--motion-ease-soft);
 }
 
-.contact-links a::after {
-    content: "→";
+.contact-links span {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    color: var(--fg);
     font-family: "supply-mono", monospace;
-    font-size: 1rem;
-    transition: transform 0.28s var(--motion-ease-soft);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    opacity: 0;
+    transform: translate(-50%, -4px);
+    transition:
+        opacity 0.18s ease-out,
+        transform 0.18s ease-out;
+    pointer-events: none;
+}
+
+.contact-links a:focus-visible span {
+    opacity: 1;
+    transform: translate(-50%, 0);
 }
 
 @media (hover: hover) {
     .contact-links a:hover {
-        color: var(--accent1-ink);
+        background: var(--fg);
+        color: var(--bg);
+        transform: translateY(-2px);
     }
 
-    .contact-links a:hover::after {
-        transform: translateX(-0.5rem);
+    .contact-links a:hover span {
+        opacity: 1;
+        transform: translate(-50%, 0);
     }
 }
 
 @media (max-width: 1000px) {
     .contact {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: none;
         padding: 6rem 1.25rem 4rem;
-    }
-
-    .envelope {
-        grid-column: auto;
-        grid-row: auto;
     }
 }
 
@@ -352,7 +368,10 @@
     .letter-slot {
         margin: 0 3%;
     }
+}
 
+/* Below this width the postmark would run into the email address. */
+@container (max-width: 34rem) {
     .envelope-front {
         flex-direction: column-reverse;
         align-items: flex-start;

@@ -4,68 +4,44 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import ProfilePicture from "../../../assets/images/profile_picture.png";
 import { MOTION } from "../../../utils/motion";
-import splitChars from "../../../utils/splitChars";
 import { prefersReducedMotion } from "../../../utils/prefersReducedMotion";
+import splitChars from "../../../utils/splitChars";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const GREETING = ["Hi, I’m", "Richie"];
+const PORTRAIT_GROWTH = 1.06;
 
 const AboutMe = () => {
     const sectionRef = useRef(null);
     const portraitRef = useRef(null);
-    const portraitImageRef = useRef(null);
 
     useEffect(() => {
-        if (prefersReducedMotion() || !portraitRef.current) {
-            return;
-        }
+        if (prefersReducedMotion()) return;
 
-        const parallax = gsap.to(portraitRef.current, {
-            scale: 1.1,
-            rotation: -10,
-            ease: "none",
-            scrollTrigger: {
-                trigger: ".about-hero",
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 1,
-            },
-        });
+        const ctx = gsap.context((self) => {
+            const trigger = sectionRef.current;
 
-        return () => parallax.kill();
-    }, []);
-
-    useEffect(() => {
-        if (prefersReducedMotion()) {
-            return;
-        }
-
-        const ctx = gsap.context(() => {
-            const timeline = gsap.timeline({
+            gsap.to(portraitRef.current, {
+                scale: PORTRAIT_GROWTH,
+                ease: "none",
                 scrollTrigger: {
-                    trigger: ".about-hero",
-                    start: "top 72%",
-                    toggleActions: "play none none none",
+                    trigger,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: 1,
                 },
             });
 
-            timeline
-                .from(".about-hero-header .char", {
+            gsap.timeline({ scrollTrigger: { trigger, start: "top 72%" } })
+                .from(self.selector(".char"), {
                     yPercent: 110,
                     duration: MOTION.duration.slow,
                     ease: MOTION.ease,
                     stagger: MOTION.stagger.tight,
                 })
                 .from(
-                    portraitImageRef.current,
-                    {
-                        scale: 1.14,
-                        duration: MOTION.duration.slow,
-                        ease: MOTION.ease,
-                    },
-                    0
-                )
-                .from(
-                    ".about-hero-bio > *",
+                    self.selector(".about-rise"),
                     {
                         y: 18,
                         autoAlpha: 0,
@@ -73,7 +49,7 @@ const AboutMe = () => {
                         ease: MOTION.ease,
                         stagger: MOTION.stagger.base,
                     },
-                    0.28
+                    0.2
                 );
         }, sectionRef);
 
@@ -81,33 +57,36 @@ const AboutMe = () => {
     }, []);
 
     return (
-        <section id="about-hero" className="about-hero" ref={sectionRef}>
-            <div className="about-hero-header">
-                <h1 className="masked-line">{splitChars("Hi, I'm")}</h1>
-                <h1 className="masked-line">{splitChars("Richie")}</h1>
-            </div>
-            <div className="about-hero-portrait" ref={portraitRef}>
-                <img
-                    ref={portraitImageRef}
-                    src={ProfilePicture}
-                    alt="Portrait of Richie"
-                    loading="lazy"
-                    decoding="async"
-                />
-            </div>
-            <div className="about-hero-bio">
-                <p className="ss">
+        <section id="about-hero" className="about" ref={sectionRef}>
+            <div className="about-copy">
+                <h2 className="about-heading" aria-label={GREETING.join(" ")}>
+                    {GREETING.map((line) => (
+                        <span
+                            key={line}
+                            className="masked-line"
+                            aria-hidden="true"
+                        >
+                            {splitChars(line)}
+                        </span>
+                    ))}
+                </h2>
+                <p className="about-lead about-rise">
                     I bring a Day 1 mindset to every project: stay close to
                     users, move fast, and keep raising the bar.
                 </p>
-                <p className="ss">
-                    I've built across frontend, backend, web, mobile, and
-                    analytics, and I take full ownership from design to
-                    delivery, including reliability, edge cases, and long term
-                    maintainability. I want to build customer obsessed products
-                    that scale and create measurable impact.
+                <p className="about-body about-rise">
+                    I studied Computer Science and Data Science at UW–Madison.
                 </p>
-                <p className="mn">Code / Design / Craft / Repeat</p>
+            </div>
+
+            <div className="about-portrait">
+                <img
+                    ref={portraitRef}
+                    src={ProfilePicture}
+                    alt="Illustration of Richie coding on a laptop in a Wisconsin hoodie"
+                    loading="lazy"
+                    decoding="async"
+                />
             </div>
         </section>
     );

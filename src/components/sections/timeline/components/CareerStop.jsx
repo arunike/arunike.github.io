@@ -20,7 +20,7 @@ const CareerStop = ({ job }) => (
                     {job.location}
                 </span>
             </p>
-            <h2 className="career-company">{job.company}</h2>
+            <h3 className="career-company">{job.company}</h3>
             <p className="career-role">
                 {job.role}
                 <span>{job.department}</span>

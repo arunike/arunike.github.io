@@ -66,9 +66,12 @@
     pointer-events: none;
 }
 
-.transition-text h1 {
+.transition-word {
     font-family: "rader";
     font-size: 5rem;
+    font-weight: bold;
+    letter-spacing: 0;
+    line-height: 0.95;
     color: #141414;
     margin-bottom: 1rem;
     font-style: italic;
@@ -76,13 +79,6 @@
     /* Initial state matching GSAP to prevent FOUC */
     opacity: 0;
     transform: translateY(20px);
-}
-
-.transition-text p {
-    font-family: "formula-narrow";
-    font-size: 1rem;
-    color: #333;
-    opacity: 0.8;
 }
 
 .transition--route {

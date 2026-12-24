@@ -13,7 +13,7 @@ const Timeline = () => {
     return (
         <section id="timeline" className="career" ref={sectionRef}>
             <div className="career-header">
-                <h1 className="section-title">Professional Timeline</h1>
+                <h2 className="section-title">Professional Timeline</h2>
                 <p className="section-subtitle">
                     My software engineer journey, in one line
                 </p>

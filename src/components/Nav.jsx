@@ -2,8 +2,13 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import gsap from "gsap";
 import ReactGA from "react-ga4";
-import ResumePdf from "../assets/resume/Richies_Resume.pdf";
 import { MOTION } from "../utils/motion";
+import {
+    GITHUB_URL,
+    LINKEDIN_URL,
+    RESUME_FILE_NAME,
+    RESUME_URL,
+} from "../utils/profileLinks";
 
 const Nav = ({ isOpen, setIsOpen, scrollTo, start, stop }) => {
     const [isAnimating, setIsAnimating] = useState(false);
@@ -300,6 +305,8 @@ const Nav = ({ isOpen, setIsOpen, scrollTo, start, stop }) => {
                 }`}
                 ref={navOverlayRef}
                 aria-hidden={!isOpen}
+                // React 18 drops a boolean here, so pass the attribute as text.
+                inert={isOpen ? undefined : ""}
             >
                 <div className="nav-items">
                     <div
@@ -375,7 +382,7 @@ const Nav = ({ isOpen, setIsOpen, scrollTo, start, stop }) => {
                         >
                             <p className="mn">
                                 <a
-                                    href="https://github.com/arunike"
+                                    href={GITHUB_URL}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
@@ -384,7 +391,7 @@ const Nav = ({ isOpen, setIsOpen, scrollTo, start, stop }) => {
                             </p>
                             <p className="mn">
                                 <a
-                                    href="https://www.linkedin.com/in/richiezhou/"
+                                    href={LINKEDIN_URL}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
@@ -393,8 +400,8 @@ const Nav = ({ isOpen, setIsOpen, scrollTo, start, stop }) => {
                             </p>
                             <p className="mn">
                                 <a
-                                    href={ResumePdf}
-                                    download="Richie_Zhou_Resume.pdf"
+                                    href={RESUME_URL}
+                                    download={RESUME_FILE_NAME}
                                     onClick={() =>
                                         ReactGA.event({
                                             category: "Resume",

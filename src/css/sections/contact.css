@@ -1,450 +1,364 @@
+/* Contact: the form is a letter that rises out of an addressed envelope. */
 .contact {
-    position: relative;
-    padding-top: 100px;
-    padding-bottom: 100px;
-    padding-left: clamp(1.25rem, 4vw, 3rem);
-    padding-right: clamp(1.25rem, 4vw, 3rem);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--bg);
-    overflow: hidden;
-}
-
-.contact .contact-wrapper {
+    --rule: color-mix(in srgb, var(--fg) 16%, transparent);
+    --envelope: #fafaf5;
+    --envelope-ink: #171817;
+    --envelope-edge: #dfe2d8;
+    --lining: #9c1c26;
+    --paper: #fdfdf9;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2em;
-    align-items: center;
-    max-width: 1400px;
-    width: 100%;
-    position: relative;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 2.5rem clamp(3rem, 8vw, 9rem);
+    /* The side padding clears the floating section nav. */
+    padding: clamp(6rem, 13vh, 9rem)
+        max(clamp(5.5rem, 6vw, 6rem), calc((100vw - 1560px) / 2))
+        clamp(4rem, 9vh, 7rem);
+    background-color: var(--bg);
+    overflow: clip;
 }
 
-.contact-left,
-.contact-form-container {
-    max-width: 600px;
+[data-theme="dark"] .contact {
+    --envelope: #2e333a;
+    --envelope-ink: #edf1e8;
+    --envelope-edge: #3b414a;
+    --lining: #7c1d25;
+    --paper: #24282e;
 }
 
-.contact-left {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5em;
-    z-index: 2;
+.contact-heading {
+    margin-bottom: 1.75rem;
+    font-size: clamp(4rem, min(10.5vw, 20vh), 12rem);
+    line-height: 0.88;
 }
 
-.contact-card-header-main {
-    display: flex;
-    flex-direction: column;
-    gap: 1em;
+.contact-intro p {
+    max-width: 24em;
+    font-size: 1.35rem;
+    line-height: 1.45;
 }
 
-.contact-card-header-main h1 {
-    text-transform: uppercase;
-    font-family: "rader";
-    font-style: italic;
-    line-height: 0.95;
-    font-size: clamp(2.5rem, 6vw, 4rem);
-    color: var(--fg);
+.contact-label {
+    color: var(--muted);
+    font-family: "supply-mono", monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
 }
 
-.contact-card-header-main p {
-    color: var(--fg);
-    max-width: 90%;
-}
-
-.contact-info {
-    display: flex;
-    flex-direction: column;
-    gap: 1em;
-    margin-top: 1.5em;
-}
-
-.contact-info-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5em;
-}
-
-.contact-info-item .label {
-    text-transform: uppercase;
-    font-family: "supply-mono";
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.125;
-    padding: 0.2em 0.4em;
-    border-radius: 0.2em;
-    width: max-content;
-    background-color: var(--fg);
-    color: var(--bg);
-}
-
-.contact-info-item a {
-    font-family: "supply-mono";
-    font-size: 0.75rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    color: var(--fg);
-    text-decoration: none;
-    transition: all 0.3s ease;
-    position: relative;
-    display: inline-block;
-}
-
-.contact-info-item a:hover {
-    color: var(--accent1);
-    transform: translateX(8px);
-}
-
-.contact-form-container {
-    background-color: var(--bg2);
-    border: 2px solid var(--fg);
-    border-radius: 1.5em;
-    padding: 2em;
-    position: relative;
-    overflow: hidden;
-    z-index: 2;
-    box-shadow: 6px 6px 0px var(--fg);
-    max-width: 600px;
-}
-
-.contact-form-container::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: repeating-linear-gradient(
-        45deg,
-        transparent 0px,
-        transparent 8px,
-        rgba(20, 20, 20, 0.02) 8px,
-        rgba(20, 20, 20, 0.02) 16px
-    );
-    pointer-events: none;
-}
-
-.contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5em;
-    position: relative;
-    z-index: 1;
-}
-
-.form-header {
-    text-align: center;
-    margin-bottom: 0.75em;
-}
-
-.form-header h2 {
-    text-transform: uppercase;
-    font-family: "rader";
-    font-style: italic;
-    line-height: 0.95;
-    font-size: 3rem;
-    margin-bottom: 0.4em;
-    color: var(--fg);
-}
-
-.form-row {
+/* Envelope */
+.envelope {
+    --tuck: 2rem;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1em;
 }
 
-.form-group {
-    display: flex;
-    flex-direction: column-reverse;
-    gap: 0.5em;
-    position: relative;
+.envelope-flap,
+.letter-slot {
+    grid-area: 1 / 1;
 }
 
-.form-group.full-width {
-    grid-column: 1 / -1;
-}
-
-.form-group label {
-    text-transform: uppercase;
-    font-family: "supply-mono";
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.125;
-    color: var(--fg);
-    transition: all 0.3s ease;
-}
-
-.form-group label span {
-    color: var(--accent1);
-    font-weight: 700;
-}
-
-.form-group input,
-.form-group textarea,
-.form-group select {
-    background-color: var(--bg);
-    border: 2px solid var(--fg);
-    border-radius: 0.75em;
-    padding: 1em 1.25em;
-    color: var(--fg);
-    font-family: "formula-narrow";
-    font-size: 0.875rem;
-    font-weight: 600;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.form-group input:focus,
-.form-group textarea:focus,
-.form-group select:focus {
-    border-color: var(--accent1);
-    background-color: var(--bg);
-    transform: translateY(-2px);
-    box-shadow: 3px 3px 0px var(--accent1);
-}
-
-.form-group input:focus:not(:focus-visible),
-.form-group textarea:focus:not(:focus-visible),
-.form-group select:focus:not(:focus-visible) {
-    outline: none;
-}
-
-.form-group input:focus-visible,
-.form-group textarea:focus-visible,
-.form-group select:focus-visible {
-    outline: 3px solid var(--accent1);
-    outline-offset: 3px;
-}
-
-.form-group input:focus + label,
-.form-group textarea:focus + label,
-.form-group select:focus + label {
-    color: var(--accent1);
-    transform: translateY(-2px);
-}
-
-.form-group textarea {
-    resize: vertical;
-    min-height: 100px;
-    font-family: "formula-narrow";
-}
-
-.form-group select {
-    cursor: pointer;
-}
-
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-    color: var(--fg);
-    opacity: 0.65;
-}
-
-.submit-btn {
-    background-color: var(--accent1);
-    background-image: linear-gradient(
-        100deg,
-        var(--accent1) 0%,
-        var(--accent1) 42%,
-        var(--accent2) 50%,
-        var(--accent1) 58%,
-        var(--accent1) 100%
-    );
-    background-size: 300% 100%;
-    background-position: 100% 0;
-    color: var(--on-accent);
-    border: 2px solid var(--fg);
-    border-radius: 1.5em;
-    padding: 1em 2.5em;
-    font-family: "supply-mono";
-    font-size: 0.75rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition:
-        background-position 0.6s var(--motion-ease),
-        transform 0.25s var(--motion-ease),
-        box-shadow 0.25s var(--motion-ease),
-        opacity 0.2s var(--motion-ease);
-    position: relative;
-    overflow: hidden;
-    margin-top: 0.75em;
-    box-shadow: 4px 4px 0px var(--fg);
-}
-
-.submit-btn::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
+.envelope-flap {
+    align-self: end;
     width: 100%;
-    height: 100%;
-    background: repeating-linear-gradient(
-        45deg,
-        rgba(0, 0, 0, 0.05) 0px,
-        rgba(0, 0, 0, 0.05) 8px,
-        transparent 8px,
-        transparent 16px
-    );
-    pointer-events: none;
+    height: 14rem;
 }
 
-.submit-btn:hover,
-.submit-btn:focus-visible {
-    background-position: 0 0;
-    transform: translateY(-2px);
-    box-shadow: 6px 6px 0px var(--fg);
+.flap-paper {
+    fill: var(--envelope-edge);
 }
 
-.submit-btn:focus-visible {
-    outline: 3px solid var(--fg);
-    outline-offset: 3px;
+.flap-lining {
+    fill: var(--lining);
 }
 
-.submit-btn:disabled {
-    cursor: wait;
-    transform: none;
-    color: var(--on-accent);
+/* Cuts the letter off at the pocket while it is still tucked in, and leaves
+   room above and beside it for the shadow. */
+.letter-slot {
+    position: relative;
+    margin: 0 5%;
+    clip-path: inset(-3rem -3rem 0);
 }
 
-.submit-btn:disabled::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    height: 3px;
-    width: 100%;
-    transform-origin: left center;
-    background-color: var(--on-accent);
-    animation: submit-progress 1.1s var(--motion-ease) infinite;
+.letter {
+    display: grid;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 2.6vw, 2.5rem) clamp(1.25rem, 2.6vw, 2.5rem)
+        calc(var(--tuck) + 1.75rem);
+    border-radius: 0.35rem 0.35rem 0 0;
+    background: var(--paper);
+    box-shadow: 0 0.5rem 2rem rgba(20, 20, 20, 0.12);
 }
 
-@keyframes submit-progress {
-    0% {
-        transform: scaleX(0);
-        opacity: 0.85;
-    }
-
-    100% {
-        transform: scaleX(1);
-        opacity: 0.25;
-    }
+.letter-greeting {
+    font-family: "rader";
+    font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+    font-style: italic;
+    line-height: 1;
 }
 
-.submit-btn:active {
-    transform: translateY(-1px);
-    box-shadow: 2px 2px 0px var(--fg);
+.letter fieldset {
+    border: 0;
 }
 
-.form-status {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75em;
-    border: 2px solid var(--fg);
-    color: var(--fg);
-    padding: 0.75em 1.25em;
-    border-radius: 0.75em;
-    text-align: center;
-    font-family: "formula-narrow";
-    font-weight: 600;
-    margin-top: 0.75em;
-    box-shadow: 3px 3px 0px var(--fg);
-    animation: form-status-in var(--motion-duration-base) var(--motion-ease)
-        both;
-}
-
-@keyframes form-status-in {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-
-    to {
-        opacity: 1;
-        transform: none;
-    }
-}
-
-.form-status-sent {
-    background-color: var(--accent3);
-}
-
-.form-status-fallback {
-    background-color: var(--accent2);
-}
-
-.form-status-error {
-    background-color: var(--accent1);
-}
-
-.form-status-actions {
+.letter-topics,
+.letter-send {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75em;
+    gap: 0.5rem;
+    margin-top: 0.65rem;
 }
 
-.form-status button {
-    border: 2px solid var(--fg);
-    border-radius: 999px;
-    padding: 0.55em 1em;
-    background-color: var(--bg);
-    color: var(--fg);
+.letter-topics label {
+    position: relative;
     cursor: pointer;
-    font-family: "supply-mono";
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+}
+
+.letter-topics input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.letter-topics span {
+    display: block;
+    padding: 0.5rem 1rem 0.45rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-size: 1.1rem;
+    line-height: 1.3;
     transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
 }
 
-.form-status button:hover,
-.form-status button:focus-visible {
-    transform: translateY(-1px);
-    box-shadow: 2px 2px 0 var(--fg);
+.letter-topics label:hover span {
+    border-color: var(--fg);
 }
 
-.form-status button:focus-visible {
-    outline: 2px solid var(--accent1);
-    outline-offset: 2px;
+.letter-topics input:checked + span {
+    border-color: var(--accent1);
+    background-color: var(--accent1);
+    color: var(--on-accent);
+}
+
+.letter-topics input:focus-visible + span,
+.envelope-front a:focus-visible,
+.contact-copy:focus-visible,
+.contact-links a:focus-visible {
+    outline: 2px solid currentcolor;
+    outline-offset: 3px;
+}
+
+/* The ruled lines scroll with the text, so writing always sits on a line. */
+.letter-message {
+    --line-height: 2.3rem;
+    --line-color: var(--rule);
+    display: block;
+    width: 100%;
+    min-height: calc(var(--line-height) * 3);
+    border: 0;
+    border-radius: 0;
+    outline: none;
+    background: repeating-linear-gradient(
+            transparent 0 calc(var(--line-height) - 1px),
+            var(--line-color) calc(var(--line-height) - 1px) var(--line-height)
+        )
+        local;
+    color: var(--fg);
+    font-size: 1.3rem;
+    line-height: var(--line-height);
+    resize: vertical;
+}
+
+.letter-message::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+.letter-message:focus {
+    --line-color: var(--accent1);
+}
+
+.envelope-front {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 13rem;
+    margin-top: calc(var(--tuck) * -1);
+    padding: 1.75rem clamp(1.25rem, 3vw, 2.75rem);
+    border-radius: 0.2rem 0.2rem 0.75rem 0.75rem;
+    background: var(--envelope);
+    box-shadow:
+        0 -0.25rem 0.9rem rgba(20, 20, 20, 0.16),
+        0 1rem 2.5rem rgba(20, 20, 20, 0.1);
+    color: var(--envelope-ink);
+}
+
+.envelope-front address {
+    display: grid;
+    justify-items: start;
+    min-width: 0;
+    font-style: normal;
+}
+
+.envelope-front .contact-label {
+    color: inherit;
+}
+
+.envelope-front a {
+    font-size: clamp(1.25rem, 2.1vw, 2.1rem);
+    line-height: 1.3;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 0.2s ease;
+}
+
+.envelope-front a:hover {
+    text-decoration-color: currentcolor;
+}
+
+.contact-copy {
+    min-height: 2.75rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-family: "supply-mono", monospace;
+    font-size: 0.78rem;
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+    cursor: pointer;
+}
+
+/* Stamp */
+.stamp {
+    --hole: 10px;
+    position: relative;
+    flex: none;
+    align-self: flex-start;
+}
+
+/* A mask also cuts off its own element's shadow, so the wrapper casts it. */
+.stamp-edge {
+    filter: drop-shadow(0 1px 2px rgba(20, 20, 20, 0.35));
+}
+
+/* The size is a multiple of the hole spacing, so the corners stay even. */
+.stamp-paper {
+    width: calc(var(--hole) * 10);
+    height: calc(var(--hole) * 12);
+    padding: var(--hole);
+    background: #fdfdf9;
+    mask:
+        linear-gradient(#000 0 0) center / calc(100% - var(--hole))
+            calc(100% - var(--hole)) no-repeat,
+        radial-gradient(3px, transparent 96%, #000) calc(var(--hole) / -2)
+            calc(var(--hole) / -2) / var(--hole) var(--hole);
+}
+
+.stamp-paper img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--accent2);
+    object-fit: cover;
+    object-position: 45% 100%;
+}
+
+.postmark {
+    position: absolute;
+    top: 42%;
+    right: 38%;
+    width: 11rem;
+    fill: none;
+    stroke: var(--envelope-ink);
+    stroke-width: 1.6;
+    opacity: 0.75;
+    transform: rotate(-9deg);
+    pointer-events: none;
+}
+
+.postmark text {
+    fill: var(--envelope-ink);
+    stroke: none;
+    font-family: "supply-mono", monospace;
+    text-transform: uppercase;
+}
+
+.postmark-ring-text {
+    font-size: 9px;
+}
+
+.postmark-date {
+    font-size: 12px;
+    text-anchor: middle;
+}
+
+/* Links */
+.contact-links {
+    align-self: end;
+    border-bottom: 1px solid var(--rule);
+    list-style: none;
+}
+
+.contact-links a {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--rule);
+    font-size: 1.35rem;
+    line-height: 1.3;
+}
+
+.contact-links a::after {
+    content: "→";
+    font-family: "supply-mono", monospace;
+    font-size: 1rem;
+    transition: transform 0.28s var(--motion-ease-soft);
+}
+
+@media (hover: hover) {
+    .contact-links a:hover {
+        color: var(--accent1-ink);
+    }
+
+    .contact-links a:hover::after {
+        transform: translateX(-0.5rem);
+    }
 }
 
 @media (max-width: 1000px) {
     .contact {
-        padding: 6em 1.5em;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        padding: 6rem 1.25rem 4rem;
     }
 
-    .contact .contact-wrapper {
-        grid-template-columns: 1fr;
-        gap: 3em;
+    .envelope {
+        grid-column: auto;
+        grid-row: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .letter-slot {
+        margin: 0 3%;
     }
 
-    .contact-left,
-    .contact-form-container {
-        max-width: 100%;
+    .envelope-front {
+        flex-direction: column-reverse;
+        align-items: flex-start;
     }
 
-    .contact-card-header-main h1 {
-        font-size: clamp(2.5rem, 10vw, 4rem);
-    }
-
-    .contact-card-header-main p {
-        max-width: 100%;
-        font-size: clamp(0.875rem, 3vw, 1rem);
-    }
-
-    .form-header h2 {
-        font-size: clamp(2rem, 8vw, 3rem);
-    }
-
-    .form-header p {
-        font-size: clamp(0.875rem, 3vw, 1rem);
-    }
-
-    .form-row {
-        grid-template-columns: 1fr;
+    .stamp {
+        align-self: flex-end;
     }
 }

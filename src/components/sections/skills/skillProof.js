@@ -5,7 +5,6 @@ import { skillCategories } from "./components/skillsData";
 // Jobs and projects tag a few skills under a different name.
 const TAG_ALIASES = {
     Go: "Golang",
-    TypeScript: "Typescript",
     HTML5: "HTML",
     CSS3: "CSS",
 };

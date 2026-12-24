@@ -1,4 +1,5 @@
 import { forwardRef } from "react";
+import PreviewMedia from "../../../components/PreviewMedia";
 import StarRating from "./StarRating";
 
 const CourseCard = forwardRef(({ course }, ref) => {
@@ -12,12 +13,11 @@ const CourseCard = forwardRef(({ course }, ref) => {
                     >
                         {course.type}
                     </span>
-                    <img
+                    <PreviewMedia
                         src={course.image}
-                        alt={course.title}
+                        alt=""
                         className="course-image"
                         loading="lazy"
-                        decoding="async"
                     />
                 </div>
 

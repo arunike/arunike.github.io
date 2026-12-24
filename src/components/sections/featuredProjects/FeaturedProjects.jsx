@@ -249,7 +249,7 @@ const FeaturedProjects = () => {
             <div className="featured-projects-pin">
                 <div className="featured-header section-header">
                     <p className="featured-kicker">Portfolio Selection</p>
-                    <h1 className="section-title">Featured Projects</h1>
+                    <h2 className="section-title">Featured Projects</h2>
                     <p className="featured-subtitle section-subtitle">
                         Product platforms, data tools, and interactive web
                         experiences.

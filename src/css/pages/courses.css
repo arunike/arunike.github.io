@@ -275,6 +275,13 @@
         height: 16rem;
     }
 
+    /* The semester tag holds the right corner once the card stacks. */
+    .course-type-badge {
+        top: 1.5rem;
+        right: auto;
+        left: 1.5rem;
+    }
+
     .university-badge-container {
         flex-direction: column;
         text-align: center;

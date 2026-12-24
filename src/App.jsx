@@ -236,6 +236,9 @@ function RouteFallback() {
     );
 }
 
+// A link to "#main-content" would be read as a page address by HashRouter.
+const skipToContent = () => document.getElementById("main-content").focus();
+
 function App() {
     const { start, stop, scrollTo } = useSmoothScroll();
     const [loaded, setLoaded] = useState(false);
@@ -301,9 +304,9 @@ function App() {
 
     return (
         <Router>
-            <a className="skip-link" href="#main-content">
+            <button type="button" className="skip-link" onClick={skipToContent}>
                 Skip to content
-            </a>
+            </button>
             <ScrollToTop start={start} scrollTo={scrollTo} />
             <PinMeasurementGuard />
             <MissedRevealSweeper />

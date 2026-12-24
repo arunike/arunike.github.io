@@ -57,9 +57,18 @@
 }
 
 body {
+    font-family: "formula-narrow", sans-serif;
     background-color: var(--bg);
     color: var(--fg);
     overflow-x: hidden;
+}
+
+/* Browsers give form controls their own font. */
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
 }
 
 body::-webkit-scrollbar {
@@ -67,6 +76,7 @@ body::-webkit-scrollbar {
 }
 
 .skip-link {
+    border: 0;
     position: fixed;
     top: 1rem;
     left: 50%;
@@ -94,7 +104,8 @@ body::-webkit-scrollbar {
     outline: none;
 }
 
-img {
+img,
+video {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -142,17 +153,7 @@ p.mn {
     font-weight: 500;
     line-height: 1.125;
     letter-spacing: 0.15em;
-    opacity: 0.6;
-}
-
-/* Project card title */
-.project-title {
-    font-size: 1.5rem;
-    font-family: "Supply Mono", monospace;
-    font-style: normal;
-    text-transform: none;
-    line-height: normal;
-    font-weight: bold;
+    opacity: 0.75;
 }
 
 /* Shared Section Headers */
@@ -173,13 +174,59 @@ p.mn {
 .section-subtitle {
     color: var(--muted);
     margin: 0;
-    font-family: "Supply Mono", monospace;
+    font-family: "supply-mono", monospace;
 }
 
 @media (max-width: 1000px) {
     .section-title {
         font-size: 2.5rem;
     }
+}
+
+/* Pill links */
+.pill-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: start;
+    width: auto;
+    min-height: 2.85rem;
+    padding: 0.15rem 1.15rem 0;
+    border: 1px solid var(--fg);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--fg);
+    font-family: "supply-mono";
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+        transform 0.28s var(--motion-ease-soft),
+        background-color 0.28s var(--motion-ease-soft),
+        color 0.28s var(--motion-ease-soft);
+}
+
+.pill-link::after {
+    content: "→";
+    margin-left: 0.55rem;
+    transition: transform 0.28s var(--motion-ease-soft);
+}
+
+.pill-link:hover {
+    transform: translateY(-2px);
+    background: var(--fg);
+    color: var(--bg);
+}
+
+.pill-link:hover::after {
+    transform: translateX(4px);
+}
+
+.pill-link-accent {
+    border-color: var(--accent1);
+    background: var(--accent1);
+    color: var(--on-accent);
 }
 
 /* Back to top */
@@ -214,7 +261,8 @@ p.mn {
         background-color 0.2s ease;
 }
 
-.back-to-top--visible {
+.back-to-top--visible,
+.back-to-top:focus-visible {
     opacity: 1;
     transform: translateY(0);
     pointer-events: auto;
@@ -246,62 +294,16 @@ p.mn {
     }
 }
 
-/* Image fade-in on load */
-.img-fade {
-    opacity: 0;
-    transition: opacity 0.4s ease;
-}
-
-.img-fade.img-loaded {
-    opacity: 1;
-}
-
-/* Dark mode */
-[data-theme="dark"] .project-card-inner {
-    background-color: rgba(255, 255, 255, 0.04) !important;
-    border-color: rgba(255, 255, 255, 0.07) !important;
-}
-
-[data-theme="dark"] .github-cta {
-    background-color: rgba(255, 255, 255, 0.03) !important;
-    border-color: rgba(255, 255, 255, 0.06) !important;
-}
-
-[data-theme="dark"] .demo-links-list {
-    background-color: var(--bg2);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-[data-theme="dark"] .demo-link-item {
-    color: var(--fg);
-    border-bottom-color: rgba(255, 255, 255, 0.07);
-}
-
-[data-theme="dark"] .projects-tag-select,
-[data-theme="dark"] .projects-search {
-    background: rgba(255, 255, 255, 0.04);
-    border-color: rgba(255, 255, 255, 0.1);
-    color: var(--fg);
-}
-
 @media (prefers-reduced-motion: reduce) {
     .skill-word,
     .courses-header,
     .course-card,
-    .projects-header,
-    .project-card,
     footer .footer-col,
     footer .copyright-info,
-    footer .footer-header h1 .char,
-    .about-hero-header .char,
-    .about-hero-bio > * {
+    footer .footer-wordmark .char {
         opacity: 1 !important;
         transform: none !important;
         visibility: visible !important;
-    }
-
-    .submit-btn:disabled::after {
-        animation: none !important;
     }
 
     *,
@@ -324,9 +326,13 @@ p.mn {
 }
 
 /* Character-level reveals. splitChars() emits the spans; .masked-line clips
-   them so they travel in from outside the line box. */
+   them so they travel in from outside the line box. The padding keeps the
+   italic overhang inside the clip, and the negative margin gives the space
+   back to the layout. */
 .masked-line {
     display: flex;
+    margin: -0.06em -0.12em -0.1em;
+    padding: 0.06em 0.12em 0.1em;
     overflow: hidden;
 }
 

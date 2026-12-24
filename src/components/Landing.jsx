@@ -13,7 +13,7 @@ const Landing = ({ loaded }) => {
         let ctx = gsap.context(() => {
             const tl = gsap.timeline();
 
-            tl.from(".landing-header h1 .char", {
+            tl.from(".landing-name .char", {
                 y: "110%",
                 duration: MOTION.duration.slow,
                 ease: MOTION.ease,
@@ -27,22 +27,17 @@ const Landing = ({ loaded }) => {
 
     return (
         <section id="landing" className="landing" ref={landingRef}>
-            <div className="landing-header-wrapper">
-                <div className="landing-header landing-header-1">
-                    <h1 className="masked-line">{splitChars("Richie")}</h1>
-                </div>
-                <div className="landing-header landing-header-2">
-                    <h1 className="masked-line">{splitChars("Zhou")}</h1>
-                </div>
-            </div>
+            <h1 className="landing-name" aria-label="Richie Zhou">
+                <span className="landing-header landing-header-1">
+                    <span className="masked-line">{splitChars("Richie")}</span>
+                </span>
+                <span className="landing-header landing-header-2">
+                    <span className="masked-line">{splitChars("Zhou")}</span>
+                </span>
+            </h1>
             <div className="landing-footer">
                 <div className="landing-footer-symbols">
-                    <img
-                        src={Symbols}
-                        alt="symbols"
-                        loading="lazy"
-                        decoding="async"
-                    />
+                    <img src={Symbols} alt="" loading="lazy" decoding="async" />
                 </div>
                 <div className="landing-footer-tags">
                     <p className="mn">Showcase Mode: ON </p>

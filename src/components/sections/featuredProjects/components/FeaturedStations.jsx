@@ -1,14 +1,8 @@
+import PreviewMedia from "../../../PreviewMedia";
 import splitChars from "../../../../utils/splitChars";
+import { getStationColor } from "../stationColors";
 import { getProjectArt } from "./ProjectArt";
 
-const STATION_COLORS = [
-    "#ed6a5a",
-    "#f3b61f",
-    "#8ac4d0",
-    "#a1cda8",
-    "#f4a77a",
-    "#9bc1bc",
-];
 const PROJECTS_ROUTE = "#/projects";
 
 const getProjectLink = (project) =>
@@ -39,15 +33,15 @@ const Station = ({ index, isActive, title, category, scene, children }) => (
             isActive ? "depth-station-active" : ""
         }`}
         style={{
-            "--station-color": STATION_COLORS[index % STATION_COLORS.length],
+            "--station-color": getStationColor(index),
             "--station-index": index,
         }}
     >
         <div className="depth-copy">
             <p className="project-cat">{category}</p>
-            <h2 className="project-title" aria-label={title}>
+            <h3 className="project-title" aria-label={title}>
                 {splitTitle(title)}
-            </h2>
+            </h3>
             {children}
         </div>
         <div className="depth-scene">{scene}</div>
@@ -66,11 +60,10 @@ const ProjectPlate = ({ project, index }) => {
     }
     return (
         <div className="depth-plate depth-plate-image">
-            <img
+            <PreviewMedia
                 src={project.image}
                 alt={`${project.title} preview`}
                 loading={index === 0 ? "eager" : "lazy"}
-                decoding="async"
             />
         </div>
     );
@@ -112,7 +105,7 @@ const ProjectStation = ({ project, index, isActive }) => {
             </div>
             <div className="project-actions">
                 <a
-                    className="featured-project-link"
+                    className="pill-link"
                     href={projectLink}
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noreferrer" : undefined}
@@ -161,7 +154,7 @@ const ArchiveStation = ({ index, isActive, projectCount }) => (
             {`Browse all ${projectCount} projects, and search or filter them by technology.`}
         </p>
         <div className="project-actions">
-            <a className="featured-project-link" href={PROJECTS_ROUTE}>
+            <a className="pill-link" href={PROJECTS_ROUTE}>
                 View All Projects
             </a>
         </div>

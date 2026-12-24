@@ -1,82 +1,43 @@
+import { ALL_TECHNOLOGIES, technologies } from "../projectGroups";
+
 const ProjectsFilters = ({
-    tagOptions,
-    selectedTag,
-    onTagChange,
-    searchTerm,
+    search,
+    technology,
+    isFiltered,
     onSearchChange,
-    sortBy,
-    onSortChange,
+    onTechnologyChange,
     onClear,
-    isClearDisabled,
-}) => {
-    return (
-        <div className="projects-filters">
-            <div className="filter-select">
-                <label className="filter-label" htmlFor="projects-tag-filter">
-                    Filter by tech
-                </label>
-                <div className="projects-select-wrapper">
-                    <select
-                        id="projects-tag-filter"
-                        className="projects-tag-select"
-                        value={selectedTag}
-                        onChange={(event) => onTagChange(event.target.value)}
-                        aria-label="Filter projects by technology"
-                    >
-                        {tagOptions.map((tag) => (
-                            <option key={tag} value={tag}>
-                                {tag}
-                            </option>
-                        ))}
-                    </select>
-                </div>
-            </div>
-            <div className="filter-select">
-                <label className="filter-label" htmlFor="projects-sort">
-                    Sort by
-                </label>
-                <div className="projects-select-wrapper">
-                    <select
-                        id="projects-sort"
-                        className="projects-tag-select"
-                        value={sortBy}
-                        onChange={(event) => onSortChange(event.target.value)}
-                        aria-label="Sort projects"
-                    >
-                        <option value="newest">Newest first</option>
-                        <option value="oldest">Oldest first</option>
-                        <option value="az">A → Z</option>
-                        <option value="za">Z → A</option>
-                    </select>
-                </div>
-            </div>
-            <div className="filter-search">
-                <label className="filter-label" htmlFor="projects-search">
-                    Search projects
-                </label>
-                <div className="projects-search-row">
-                    <input
-                        id="projects-search"
-                        type="search"
-                        className="projects-search"
-                        placeholder="Search projects..."
-                        value={searchTerm}
-                        onChange={(event) => onSearchChange(event.target.value)}
-                        aria-label="Search projects"
-                    />
-                    {!isClearDisabled && (
-                        <button
-                            className="projects-clear-btn"
-                            onClick={onClear}
-                            aria-label="Clear filters"
-                        >
-                            Clear
-                        </button>
-                    )}
-                </div>
-            </div>
-        </div>
-    );
-};
+}) => (
+    <div className="archive-filters">
+        <label className="archive-field">
+            <span className="archive-label">Search</span>
+            <input
+                type="search"
+                placeholder="Name or topic"
+                value={search}
+                onChange={(event) => onSearchChange(event.target.value)}
+            />
+        </label>
+        <label className="archive-field archive-field-select">
+            <span className="archive-label">Technology</span>
+            <select
+                value={technology}
+                onChange={(event) => onTechnologyChange(event.target.value)}
+            >
+                {[ALL_TECHNOLOGIES, ...technologies].map((name) => (
+                    <option key={name}>{name}</option>
+                ))}
+            </select>
+        </label>
+        <button
+            type="button"
+            className="archive-clear"
+            disabled={!isFiltered}
+            onClick={onClear}
+        >
+            Clear
+        </button>
+    </div>
+);
 
 export default ProjectsFilters;

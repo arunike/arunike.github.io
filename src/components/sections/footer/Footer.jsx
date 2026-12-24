@@ -2,8 +2,20 @@ import { useEffect, useRef } from "react";
 import { useLocation, Link } from "react-router-dom";
 
 import SymbolSix from "../../../assets/images/symbols/s6.png";
+import { GITHUB_URL, LINKEDIN_URL } from "../../../utils/profileLinks";
 import splitChars from "../../../utils/splitChars";
 import { prefersReducedMotion } from "../../../utils/prefersReducedMotion";
+
+const PROJECT_IMAGES = Object.values(
+    import.meta.glob("/src/assets/images/projects/*.png", {
+        eager: true,
+        query: "?url",
+        import: "default",
+    })
+);
+const PARTICLE_COUNT = 10;
+// Early enough to load before the footer shows, without costing every visit.
+const PRELOAD_DISTANCE = "0px 0px 1200px 0px";
 
 const Footer = () => {
     const hasExplodedRef = useRef(false);
@@ -68,25 +80,28 @@ const Footer = () => {
             resetDelay: 500,
         };
 
-        const projectImages = import.meta.glob(
-            "/src/assets/images/projects/*.*",
-            { eager: true, as: "url" }
+        const imagePaths = [...PROJECT_IMAGES]
+            .sort(() => Math.random() - 0.5)
+            .slice(0, PARTICLE_COUNT);
+
+        const preloadObserver = new IntersectionObserver(
+            ([entry]) => {
+                if (!entry.isIntersecting) return;
+                imagePaths.forEach((path) => {
+                    new Image().src = path;
+                });
+                preloadObserver.disconnect();
+            },
+            { rootMargin: PRELOAD_DISTANCE }
         );
-        const allProjectImages = Object.values(projectImages);
-
-        const shuffled = [...allProjectImages].sort(() => Math.random() - 0.5);
-        const imagePaths = shuffled.slice(0, 10);
-
-        imagePaths.forEach((path) => {
-            const img = new Image();
-            img.src = path;
-        });
+        preloadObserver.observe(footer);
 
         const createParticles = () => {
             explosionContainer.innerHTML = "";
             imagePaths.forEach((path) => {
                 const particle = document.createElement("img");
                 particle.src = path;
+                particle.alt = "";
                 particle.classList.add("explosion-particle-img");
                 particle.loading = "lazy";
                 particle.decoding = "async";
@@ -164,6 +179,7 @@ const Footer = () => {
         observer.observe(footer);
 
         return () => {
+            preloadObserver.disconnect();
             observer.disconnect();
             if (frameRef.current !== null) {
                 cancelAnimationFrame(frameRef.current);
@@ -178,13 +194,13 @@ const Footer = () => {
                 <div className="footer-symbols footer-symbols-1">
                     <img
                         src={SymbolSix}
-                        alt="Symbol 6"
+                        alt=""
                         loading="lazy"
                         decoding="async"
                     />
                     <img
                         src={SymbolSix}
-                        alt="Symbol 6"
+                        alt=""
                         loading="lazy"
                         decoding="async"
                     />
@@ -192,19 +208,24 @@ const Footer = () => {
                 <div className="footer-symbols footer-symbols-2">
                     <img
                         src={SymbolSix}
-                        alt="Symbol 6"
+                        alt=""
                         loading="lazy"
                         decoding="async"
                     />
                     <img
                         src={SymbolSix}
-                        alt="Symbol 6"
+                        alt=""
                         loading="lazy"
                         decoding="async"
                     />
                 </div>
                 <div className="footer-header">
-                    <h1 className="masked-line">{splitChars("Richie Zhou")}</h1>
+                    <div
+                        className="footer-wordmark masked-line"
+                        aria-hidden="true"
+                    >
+                        {splitChars("Richie Zhou")}
+                    </div>
                 </div>
                 <div className="footer-row">
                     <div className="footer-col" style={{ "--i": 0 }}>
@@ -223,7 +244,7 @@ const Footer = () => {
                         <p>Connect</p>
                         <p>
                             <a
-                                href="https://www.linkedin.com/in/richiezhou"
+                                href={LINKEDIN_URL}
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
@@ -232,7 +253,7 @@ const Footer = () => {
                         </p>
                         <p>
                             <a
-                                href="https://github.com/arunike"
+                                href={GITHUB_URL}
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
@@ -258,7 +279,7 @@ const Footer = () => {
                         Copyright © - Richie Zhou // 2025 - {currentYear}
                     </p>
                 </div>
-                <div className="explosion-container"></div>
+                <div className="explosion-container" aria-hidden="true"></div>
             </div>
         </footer>
     );

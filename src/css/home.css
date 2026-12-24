@@ -10,9 +10,13 @@
     overflow-x: hidden;
 }
 
-.landing .landing-header h1 {
+.landing .landing-name {
     font-size: 18vw;
     line-height: 0.9;
+}
+
+.landing .landing-header {
+    display: block;
 }
 
 .landing .landing-header.landing-header-1 {
@@ -82,7 +86,7 @@
         padding: 1.5em;
     }
 
-    .landing .landing-header h1 {
+    .landing .landing-name {
         font-size: clamp(15vw, 20vw, 25vw);
     }
 

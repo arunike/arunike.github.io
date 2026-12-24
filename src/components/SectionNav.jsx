@@ -23,12 +23,10 @@ const sections = [
 ];
 
 const COLLISION_TARGETS = [
-    ".contact-card-header-main h1",
-    ".contact-card-header-main p",
-    ".contact-info",
     ".skill-category",
     ".skills-heading",
     ".landing-footer-symbols",
+    "footer",
 ];
 
 const SectionNav = ({ scrollTo, loaded, isMenuOpen }) => {

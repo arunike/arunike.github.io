@@ -15,7 +15,7 @@ import FeaturedProjects from "../components/sections/featuredProjects/FeaturedPr
 import Expertise from "../components/sections/expertise/Expertise";
 import Skills from "../components/sections/skills/Skills";
 import Timeline from "../components/sections/timeline/Timeline";
-import ContactForm from "../components/sections/contact/ContactForm";
+import Contact from "../components/sections/contact/Contact";
 import Footer from "../components/sections/footer/Footer";
 import ErrorBoundary from "../components/ErrorBoundary";
 
@@ -41,7 +41,7 @@ const Home = ({ loaded }) => {
                 <Skills />
             </ErrorBoundary>
             <ErrorBoundary>
-                <ContactForm />
+                <Contact />
             </ErrorBoundary>
             <ErrorBoundary>
                 <Footer />

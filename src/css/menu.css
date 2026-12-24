@@ -13,10 +13,14 @@ nav {
 
 nav .logo {
     padding: 0.5em 0.65em;
-    background-color: rgba(20, 20, 18, 0.55);
+    background-color: rgba(20, 20, 18, 0.72);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border: none;
+}
+
+nav .logo .mn {
+    opacity: 1;
 }
 
 nav .logo a {
@@ -55,7 +59,7 @@ nav .menu-toggle-btn .mn {
     font-weight: 500;
     line-height: 1.125;
     letter-spacing: 0.15em;
-    opacity: 0.6;
+    opacity: 0.75;
     user-select: none;
 }
 

@@ -1,12 +1,12 @@
-import BlackGoldPoker from "../../../assets/images/projects/black_gold_poker.gif";
-import PortfolioOld from "../../../assets/images/projects/portfolio_old.gif";
-import MiasPortfolio from "../../../assets/images/projects/mias_portfolio.gif";
-import Pacman from "../../../assets/images/projects/pacman.gif";
+import BlackGoldPoker from "../../../assets/images/projects/black_gold_poker.mp4";
+import PortfolioOld from "../../../assets/images/projects/portfolio_old.mp4";
+import MiasPortfolio from "../../../assets/images/projects/mias_portfolio.mp4";
+import Pacman from "../../../assets/images/projects/pacman.mp4";
 import GoGame from "../../../assets/images/projects/go_game.gif";
-import SnakeGame from "../../../assets/images/projects/snake_game.gif";
-import PianoTiles from "../../../assets/images/projects/piano_tiles.gif";
-import Game2048 from "../../../assets/images/projects/2048_game.gif";
-import BlinnPhong from "../../../assets/images/projects/blinn_phong.gif";
+import SnakeGame from "../../../assets/images/projects/snake_game.mp4";
+import PianoTiles from "../../../assets/images/projects/piano_tiles.mp4";
+import Game2048 from "../../../assets/images/projects/2048_game.mp4";
+import BlinnPhong from "../../../assets/images/projects/blinn_phong.mp4";
 import LoginPage from "../../../assets/images/projects/login_page.png";
 import HTMLPortfolio from "../../../assets/images/projects/html_portfolio.png";
 import SongOfTheWind from "../../../assets/images/projects/song_of_the_wind_piano.png";
@@ -17,10 +17,10 @@ import RealTimeFraudDetection from "../../../assets/images/projects/real_time_fr
 import CareerHub from "../../../assets/images/projects/careerhub.png";
 
 import CS407 from "../../../assets/images/courses/compsci407.png";
-import CS571 from "../../../assets/images/courses/compsci571.gif";
+import CS571 from "../../../assets/images/courses/compsci571.mp4";
 import CS506 from "../../../assets/images/courses/compsci506.png";
 import CS579 from "../../../assets/images/courses/compsci579.gif";
-import CS559 from "../../../assets/images/courses/compsci559.gif";
+import CS559 from "../../../assets/images/courses/compsci559.mp4";
 
 export const projects = [
     {
@@ -99,7 +99,7 @@ export const projects = [
             "An immersive 3D tarot card experience controlled by hand gestures through your webcam. Experience mystical card readings with intuitive gesture controls and stunning visual effects.",
         ghLink: "https://github.com/arunike/Black-Gold-Poker",
         demoLink: "https://richiez28.github.io/projects/poker",
-        tags: ["React", "Typescript", "Three.js", "MediaPipe", "WebGL", "GLSL"],
+        tags: ["React", "TypeScript", "Three.js", "MediaPipe", "WebGL", "GLSL"],
         isFeatured: false,
         dateAdded: "2025-12-14",
     },

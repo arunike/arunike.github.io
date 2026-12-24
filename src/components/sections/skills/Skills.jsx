@@ -65,7 +65,7 @@ const Skills = () => {
                 ref={boardRef}
             >
                 <div className="skills-header">
-                    <h1 className="section-title skills-heading">Skillset</h1>
+                    <h2 className="section-title skills-heading">Skillset</h2>
                     <p className="section-subtitle">
                         Strongest first in every row. Pick one to see where I
                         used it.
@@ -91,7 +91,7 @@ const Skills = () => {
                 <div className="skills-wall" ref={wallRef}>
                     {PROVEN_CATEGORIES.map(({ title, skills }) => (
                         <div key={title} className="skill-category">
-                            <h2 className="skills-label">{title}</h2>
+                            <h3 className="skills-label">{title}</h3>
                             <ul className="skill-words">
                                 {skills.map(({ name }, rank) => (
                                     <li
@@ -115,7 +115,7 @@ const Skills = () => {
                 <div className="proof-places">
                     {PLACE_GROUPS.map(({ title, kind }) => (
                         <div key={kind}>
-                            <h2 className="skills-label">{title}</h2>
+                            <h3 className="skills-label">{title}</h3>
                             <ul>
                                 {PLACES.filter(
                                     (place) => place.kind === kind
@@ -135,7 +135,7 @@ const Skills = () => {
                 </div>
 
                 <div className="skills-also">
-                    <h2 className="skills-label">Also worked with</h2>
+                    <h3 className="skills-label">Also worked with</h3>
                     <p>{UNPROVEN_SKILLS.join(", ")}</p>
                 </div>
 

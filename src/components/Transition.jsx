@@ -43,7 +43,7 @@ const Transition = ({ mode = "intro", onComplete }) => {
 
         const tl = gsap.timeline({ onComplete: finish });
 
-        gsap.set(".transition-text h1", { opacity: 0, y: 20 });
+        gsap.set(".transition-word", { opacity: 0, y: 20 });
         gsap.set(".transition-overlay", { clipPath: HIDDEN_CLIP });
 
         tl.to(".transition-overlay", {
@@ -54,7 +54,7 @@ const Transition = ({ mode = "intro", onComplete }) => {
         })
             // Text appears gracefully during the build-up
             .to(
-                ".transition-text h1",
+                ".transition-word",
                 {
                     opacity: 1,
                     y: 0,
@@ -91,7 +91,10 @@ const Transition = ({ mode = "intro", onComplete }) => {
     const overlayStyle = isRoute ? { clipPath: FULL_CLIP } : undefined;
 
     return (
-        <div className={`transition ${isRoute ? "transition--route" : ""}`}>
+        <div
+            className={`transition ${isRoute ? "transition--route" : ""}`}
+            aria-hidden="true"
+        >
             <div
                 className="transition-overlay overlay-1"
                 style={overlayStyle}
@@ -114,7 +117,7 @@ const Transition = ({ mode = "intro", onComplete }) => {
             ></div>
 
             <div className="transition-text">
-                <h1>RICHIE</h1>
+                <p className="transition-word">Richie</p>
             </div>
         </div>
     );

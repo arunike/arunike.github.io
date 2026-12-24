@@ -30,24 +30,26 @@ footer .footer-header {
     padding-top: 1em;
 }
 
-footer .footer-header h1 {
+footer .footer-wordmark {
+    font-family: "rader";
     font-size: 2.5rem;
-    margin: 0;
+    font-style: italic;
+    font-weight: bold;
+    line-height: 0.95;
+    text-transform: uppercase;
 }
 
-footer .footer-header h1.masked-line {
+footer .footer-wordmark.masked-line {
     justify-content: center;
-    padding: 0.06em 0.12em 0.1em 0;
-    margin: -0.06em 0 -0.1em 0;
 }
 
-footer .footer-header h1 .char {
+footer .footer-wordmark .char {
     transform: translateY(110%);
     transition: transform var(--motion-duration-slow) var(--motion-ease);
     transition-delay: calc(min(var(--i, 0) * 38ms, 420ms));
 }
 
-footer.footer-revealed .footer-header h1 .char {
+footer.footer-revealed .footer-wordmark .char {
     transform: none;
 }
 

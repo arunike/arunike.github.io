@@ -7,8 +7,21 @@
     background-color: var(--bg);
 }
 
-/* The side padding clears the floating section nav. */
+/* The side padding clears the floating section nav. The stage is limited by the
+   height left over, so the whole column takes its width and centers with it. */
 .expertise-pin {
+    --pin-height: max(100svh, 34rem);
+    --pad-top: clamp(5.25rem, 10.5vh, 7rem);
+    --pad-bottom: clamp(1.5rem, 4vh, 2.75rem);
+    --row-gap: clamp(1.25rem, 3.4vh, 2.25rem);
+    --headline-size: clamp(2.3rem, min(4.5vw, 6.7vh), 5.4rem);
+    --headline-line: 0.98;
+    --caption-height: 2.9rem;
+    --stage-height: calc(
+        var(--pin-height) - var(--pad-top) - var(--pad-bottom) - 2 *
+            var(--row-gap) - 3 * var(--headline-line) * var(--headline-size) -
+            var(--caption-height)
+    );
     position: sticky;
     top: 0;
     height: 100vh;
@@ -16,22 +29,24 @@
     min-height: 34rem;
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
-    gap: clamp(1.25rem, 3.4vh, 2.25rem);
-    padding: clamp(5.25rem, 10.5vh, 7rem)
+    grid-template-columns: min(100%, var(--stage-height) * var(--stage-ratio));
+    justify-content: center;
+    gap: var(--row-gap);
+    padding: var(--pad-top)
         max(clamp(5.5rem, 6vw, 6rem), calc((100vw - 1560px) / 2))
-        clamp(1.5rem, 4vh, 2.75rem);
+        var(--pad-bottom);
     overflow: clip;
 }
 
 .expertise-headline {
     color: var(--fg);
-    font-size: clamp(2.3rem, min(4.5vw, 7.4vh), 5.4rem);
-    line-height: 0.98;
-    text-wrap: balance;
+    font-size: var(--headline-size);
+    line-height: var(--headline-line);
 }
 
 .expertise-phrase {
     display: block;
+    white-space: nowrap;
 }
 
 .xray-frame {
@@ -385,22 +400,23 @@
     }
 
     .expertise-pin {
+        grid-template-columns: minmax(0, 1fr);
         gap: 1.25rem;
         padding: 5.75rem 1.25rem 4.75rem;
     }
 
     .expertise-headline {
         font-size: clamp(1.6rem, min(8vw, 4.6vh), 4rem);
-        text-wrap: wrap;
     }
 
     .expertise-phrase {
         display: inline;
+        white-space: normal;
     }
 
     .xray-frame {
         display: grid;
-        align-items: center;
+        place-items: center;
     }
 
     .xray-captions {

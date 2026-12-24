@@ -63,7 +63,8 @@ you inherit the italic and get a synthetic oblique of a monospace face.
 The vocabulary is **physical cards and scrubbed choreography**, not fades:
 
 - clip-path preloader → per-character wordmark reveal
-- pinned scrub decks (featured-projects fan, expertise stack)
+- pinned scrub sequences (featured-projects depth travel, expertise x-ray lens)
+- unpinned line drawing through the timeline, the calm stretch after both
 - parallax portrait, footer particle physics
 - short clip-path wipe on route change
 

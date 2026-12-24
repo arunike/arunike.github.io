@@ -35,14 +35,14 @@ A dynamic portfolio website built with modern web technologies to showcase profe
 
 - **Dynamic Home Section**: Eye-catching animated hero with video background
 - **About Me**: Personal introduction and profile with scroll animations
-- **Featured Projects**: Desktop sticky “scrollytelling” (vertical scroll → horizontal slider), mobile slide-in list
+- **Featured Projects**: Desktop scroll that travels from project to project, each with its own animated artwork, and a stacked list on mobile
 - **Contact Form**: Interactive form for project inquiries and collaboration
 
 ### 🎨 Interactive Components
 
 - **Section Navigator**: Floating navigation for quick section jumping
-- **Expertise Display**: Desktop stacking cards with click/keyboard/swipe navigation, mobile slide-in animations
-- **Skills Timeline**: Interactive timeline of professional experience with custom mobile animations
+- **Expertise Display**: X-ray lens that reveals the services and infrastructure beneath an interface as you scroll
+- **Career Line**: One continuous line that draws a scene from each job as you scroll
 - **Course Reviews**: Dedicated page for university courses with ratings and starry visualizers
 - **Gravity Footer**: Playful "gravity" effect on footer images
 
@@ -131,11 +131,11 @@ src/
 │   ├── SectionNav.jsx     # Floating section navigator
 │   └── sections/          # Feature-specific sections
 │       ├── aboutMe/       # About Me section
-│       ├── expertise/     # Expertise section with stacking cards
+│       ├── expertise/     # Expertise section with the x-ray lens
 │       ├── featuredWork/  # Projects showcase
 │       ├── footer/        # Footer with gravity effect
 │       ├── skills/        # Skills section with separated data
-│       └── timeline/      # Experience timeline with separated data
+│       └── timeline/      # Career line with one scene per job
 ├── pages/                 # Route components
 │   ├── Home.jsx           # Main landing page
 │   ├── Projects.jsx       # Projects gallery with separated data
@@ -151,10 +151,10 @@ src/
 
 1. **Home** - Landing section with video background and animated intro
 2. **About** - Personal introduction and profile
-3. **Featured Projects** - Desktop sticky horizontal showcase mapped from vertical scroll
-4. **Expertise** - Stacking card experience with consistent headers and navigation controls
-5. **Skills** - Categorized display of technical skills and tools
-6. **Timeline** - Chronological professional journey with company logos
+3. **Featured Projects** - Pinned depth travel through animated project artwork, ending at the full collection
+4. **Expertise** - One headline and an x-ray lens through three layers of a product
+5. **Skills** - An index of skills, strongest first, each wired to the jobs and projects that used it
+6. **Timeline** - One line through every job, each with its strongest result
 7. **Contact** - Direct messaging interface
 
 ## 🔧 Development

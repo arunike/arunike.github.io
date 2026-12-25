@@ -25,7 +25,7 @@ A dynamic portfolio website built with modern web technologies to showcase profe
 - 📱 **Adaptive Design**: Device-specific animation behaviors for optimal mobile and desktop experiences
 - 🎯 **Interactive Navigation**: Floating section navigator with smooth scrolling
 - 🌌 **Video Backgrounds**: Eye-catching animated hero section with video elements
-- 📊 **Course Reviews**: Dedicated page with detailed university course reviews and starry visualizers
+- 📊 **Course Reviews**: University courses as a transcript, with ratings, workload and related projects
 - ⚡ **Smooth Scrolling**: Lenis smooth scroll normalization for buttery-smooth navigation
 - 🎨 **Modern Interactions**: Stacking card animations, slide-in effects, and gravity-based footer
 
@@ -43,7 +43,7 @@ A dynamic portfolio website built with modern web technologies to showcase profe
 - **Section Navigator**: Floating navigation for quick section jumping
 - **Expertise Display**: X-ray lens that reveals the services and infrastructure beneath an interface as you scroll
 - **Career Line**: One continuous line that draws a scene from each job as you scroll
-- **Course Reviews**: Dedicated page for university courses with ratings and starry visualizers
+- **Course Reviews**: Transcript of university courses by semester, with a subject filter, ratings and workload
 - **Gravity Footer**: Playful "gravity" effect on footer images
 
 ### 🛠️ Advanced Features
@@ -138,7 +138,7 @@ src/
 │       └── timeline/      # Career line with one scene per job
 ├── pages/                 # Route components
 │   ├── Home.jsx           # Main landing page
-│   ├── Projects.jsx       # Project index with a detail panel
+│   ├── Projects.jsx       # Every project in one gallery of equal cards
 │   └── courses/           # Courses page with components and data
 ├── hooks/                 # Custom React hooks
 │   └── useSmoothScroll    # Lenis smooth scroll integration

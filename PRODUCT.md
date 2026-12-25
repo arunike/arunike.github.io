@@ -34,13 +34,13 @@ secondary accents. Committed rather than restrained: colour carries the brand.
 Raw palette lives in `:root` / `[data-theme="dark"]` in `src/css/globals.css`.
 On top of it sits a **semantic token layer** — use these, not the raw values:
 
-| Token                                                     | Purpose                                                                       |
-| --------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `--on-accent`                                             | Text on any `--accent1` fill. Fixed dark; coral never flips.                  |
-| `--accent1-ink` / `--accent4-ink`                         | Accent colours usable as _text_                                               |
-| `--mat` / `--mat-ink` / `--mat-accent`                    | Permanently-light plate for transparent-PNG logos, and the inks that go on it |
-| `--card` / `--card-border`                                | Themed card surface                                                           |
-| `--badge-required` / `--badge-elective` / `--badge-level` | Course badge semantics                                                        |
+| Token                                                        | Purpose                                                                       |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| `--on-accent`                                                | Text on any `--accent1` fill. Fixed dark; coral never flips.                  |
+| `--accent1-ink` / `--accent4-ink`                            | Accent colours usable as _text_                                               |
+| `--mat` / `--mat-ink` / `--mat-accent`                       | Permanently-light plate for transparent-PNG logos, and the inks that go on it |
+| `--card` / `--card-border`                                   | Themed card surface                                                           |
+| `--subject-foundations` / `-systems` / `-data` / `-software` | Course subject colors                                                         |
 
 The distinction that matters: `--accent1` and `--mat` are **the same value in
 both themes**, so anything drawn on them needs non-flipping ink. Using

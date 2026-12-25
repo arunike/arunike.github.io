@@ -125,6 +125,7 @@ A dynamic portfolio website built with modern web technologies to showcase profe
 ```
 src/
 ├── App.jsx                # Application root with routing
+├── siteConfig.js          # Shows or hides each page and homepage section
 ├── components/            # Reusable UI components
 │   ├── Main.jsx           # Landing Hero component
 │   ├── Nav.jsx            # Main Navigation

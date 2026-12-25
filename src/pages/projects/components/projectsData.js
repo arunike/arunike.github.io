@@ -11,23 +11,17 @@ import LoginPage from "../../../assets/images/projects/login_page.png";
 import HTMLPortfolio from "../../../assets/images/projects/html_portfolio.png";
 import SongOfTheWind from "../../../assets/images/projects/song_of_the_wind_piano.png";
 import ACMAlgorithms from "../../../assets/images/projects/acm_algorithms.png";
-import WorkOps from "../../../assets/images/projects/workops.png";
-import ResumeStack from "../../../assets/images/projects/resume_stack.png";
-import RealTimeFraudDetection from "../../../assets/images/projects/real_time_fraud_detection.png";
-import CareerHub from "../../../assets/images/projects/careerhub.png";
 
-import CS407 from "../../../assets/images/courses/compsci407.png";
 import CS571 from "../../../assets/images/courses/compsci571.mp4";
-import CS506 from "../../../assets/images/courses/compsci506.png";
 import CS579 from "../../../assets/images/courses/compsci579.gif";
 import CS559 from "../../../assets/images/courses/compsci559.mp4";
 
+// Featured projects have artwork in ProjectArt.jsx, so they need no image.
 export const projects = [
     {
         id: "careerhub",
         summary:
             "One place to run a job search, from applications to comparing offers after tax.",
-        image: CareerHub,
         title: "CareerHub",
         category: "AI Job Search Platform",
         description:
@@ -50,7 +44,6 @@ export const projects = [
         id: "real-time-fraud-detection",
         summary:
             "Spots payment fraud as it happens, using machine learning and geo-velocity checks.",
-        image: RealTimeFraudDetection,
         title: "Real-Time Fraud Detection",
         category: "Machine Learning Web Platform",
         description:
@@ -73,7 +66,6 @@ export const projects = [
         id: "resume-stack",
         summary:
             "A resume builder that runs in your browser, so your data never leaves your device.",
-        image: ResumeStack,
         title: "Resume Stack",
         category: "Resume Builder Web Platform",
         description:
@@ -88,7 +80,6 @@ export const projects = [
         id: "workops",
         summary:
             "HR software that pairs employee management with peer recognition and analytics.",
-        image: WorkOps,
         title: "WorkOps",
         category: "HR Management Web Platform",
         description:
@@ -117,7 +108,6 @@ export const projects = [
     {
         id: "blue-drop",
         summary: "File sharing for Android over Wi-Fi, as simple as AirDrop.",
-        image: CS407,
         title: "BlueDrop",
         category: "Android File Sharing Mobile App",
         description:
@@ -197,7 +187,6 @@ export const projects = [
         id: "five-course-bird-feeder",
         summary:
             "A backyard feeder that uses computer vision to identify and track visiting birds.",
-        image: CS506,
         title: "Five Course Bird Feeder",
         category: "AI Computer Vision Web App",
         description:

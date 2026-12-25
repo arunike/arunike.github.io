@@ -17,6 +17,12 @@
     --motion-reveal-distance: 28px;
     --motion-stagger: 75ms;
 
+    /* About and Contact open and close the page, so they are the largest. */
+    --heading-large: clamp(3.25rem, min(7.8vw, 16vh), 9.2rem);
+    --heading-section: clamp(2.6rem, min(0.95rem + 4.5vw, 9vh), 6rem);
+    /* Clears the floating section nav, and centers content on wide screens. */
+    --section-inset: max(clamp(5.5rem, 6vw, 6rem), calc((100vw - 1560px) / 2));
+
     --on-accent: #141414;
     --accent1-ink: #ab3a26;
     --accent4-ink: #4b4657;
@@ -26,9 +32,10 @@
     --mat-accent: #ab3a26;
     --card: #ffffff;
     --card-border: rgba(20, 20, 20, 0.1);
-    --badge-required: #ed6a5a;
-    --badge-elective: #9bc1bc;
-    --badge-level: #5d576b;
+    --subject-foundations: #9bc1bc;
+    --subject-systems: #ed6a5a;
+    --subject-data: #f3b61f;
+    --subject-software: #7d8fc4;
 }
 
 [data-theme="dark"] {
@@ -163,7 +170,8 @@ p.mn {
 }
 
 .section-title {
-    font-size: 4rem;
+    font-size: var(--heading-section);
+    line-height: 0.9;
     font-weight: bold;
     color: var(--fg);
     margin-bottom: 1rem;
@@ -175,12 +183,8 @@ p.mn {
     color: var(--muted);
     margin: 0;
     font-family: "supply-mono", monospace;
-}
-
-@media (max-width: 1000px) {
-    .section-title {
-        font-size: 2.5rem;
-    }
+    font-size: 1rem;
+    line-height: 1.5;
 }
 
 /* Pill links */

@@ -32,9 +32,7 @@
     grid-template-columns: min(100%, var(--stage-height) * var(--stage-ratio));
     justify-content: center;
     gap: var(--row-gap);
-    padding: var(--pad-top)
-        max(clamp(5.5rem, 6vw, 6rem), calc((100vw - 1560px) / 2))
-        var(--pad-bottom);
+    padding: var(--pad-top) var(--section-inset) var(--pad-bottom);
     overflow: clip;
 }
 

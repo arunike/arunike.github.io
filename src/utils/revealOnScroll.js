@@ -1,5 +1,4 @@
 const REVEAL_TARGETS = [
-    [".course-card", "course-card-animated"],
     [".project-slide", "project-slide-animated"],
     ["footer", "footer-revealed"],
 ];

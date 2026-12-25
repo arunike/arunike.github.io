@@ -7,12 +7,17 @@
 }
 
 .featured-projects-pin {
-    --stage-width: 1560px;
-    --stage-inset: max(
-        clamp(3rem, 5vw, 6rem),
-        calc((100vw - var(--stage-width)) / 2)
+    --header-top: clamp(4.75rem, 8vh, 6rem);
+    --subtitle-height: 3.6rem;
+    /* The label, two lines of title, then the subtitle. */
+    --header-height: calc(
+        1.65rem + 1.8 * var(--heading-section) + var(--subtitle-height)
     );
-    --copy-top: clamp(16.25rem, 36vh, 25rem);
+    /* The project text always starts below the header. */
+    --copy-top: max(
+        clamp(16.25rem, 36vh, 25rem),
+        var(--header-top) + var(--header-height) + 1.25rem
+    );
     width: 100vw;
     height: 100dvh;
     min-height: 40rem;
@@ -22,8 +27,8 @@
 
 .featured-header {
     position: absolute;
-    top: clamp(4.75rem, 8vh, 6rem);
-    left: var(--stage-inset);
+    top: var(--header-top);
+    left: var(--section-inset);
     z-index: 20;
     width: min(34rem, 34vw);
     text-align: left;
@@ -42,11 +47,6 @@
 
 .featured-header .section-title {
     margin: 0;
-    font-family: "rader";
-    font-size: clamp(3.45rem, 4.55vw, 5.2rem);
-    font-style: italic;
-    line-height: 0.88;
-    letter-spacing: 0;
 }
 
 .featured-subtitle {
@@ -70,7 +70,7 @@
     display: grid;
     grid-template-columns: minmax(340px, 0.82fr) minmax(0, 1.18fr);
     gap: clamp(3.5rem, 6vw, 7rem);
-    padding: 0 var(--stage-inset);
+    padding: 0 var(--section-inset);
     /* Earlier projects are nearer, so they pass in front of later ones. */
     z-index: calc(10 - var(--station-index));
     pointer-events: none;
@@ -257,7 +257,7 @@
 .featured-scroll-dash {
     --featured-progress: 0;
     position: absolute;
-    left: calc(var(--stage-inset) + 1.25rem);
+    left: calc(var(--section-inset) + 1.25rem);
     bottom: clamp(1.75rem, 4.5vh, 3.25rem);
     z-index: 20;
     display: flex;
@@ -297,9 +297,10 @@
     background: rgba(208, 205, 200, 0.22);
 }
 
-@media (min-width: 1001px) and (max-height: 780px) {
+@media (min-width: 1001px) and (max-height: 860px) {
     .featured-projects-pin {
-        --copy-top: 13.75rem;
+        --subtitle-height: 0rem;
+        --copy-top: calc(var(--header-top) + var(--header-height) + 1.25rem);
     }
 
     .featured-subtitle {
@@ -331,10 +332,6 @@
         width: 100%;
         margin-bottom: 2.5rem;
         padding-top: 0.9rem;
-    }
-
-    .featured-header .section-title {
-        font-size: clamp(3rem, 14vw, 5.2rem);
     }
 
     .featured-subtitle {

@@ -1,41 +1,30 @@
+import "../../css/pages/archive.css";
 import "../../css/pages/projects.css";
 import "../../css/sections/featured-projects-art.css";
 import "../../css/sections/featured-projects-art-motion.css";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import ArchiveHeader from "../../components/ArchiveHeader";
 import Footer from "../../components/sections/footer/Footer";
-import useMediaQuery from "../../hooks/useMediaQuery";
 import { GITHUB_URL } from "../../utils/profileLinks";
-import splitChars from "../../utils/splitChars";
-import ProjectDetails from "./components/ProjectDetails";
-import ProjectRow from "./components/ProjectRow";
+import Exhibit from "./components/Exhibit";
+import ProjectDialog from "./components/ProjectDialog";
 import ProjectsFilters from "./components/ProjectsFilters";
 import { projects } from "./components/projectsData";
-import {
-    ALL_TECHNOLOGIES,
-    findProjects,
-    groupProjects,
-    technologies,
-} from "./projectGroups";
-
-const WIDE_LAYOUT = "(min-width: 1001px)";
+import { ALL_TECHNOLOGIES, findProjects } from "./projectGallery";
 
 const Projects = () => {
+    const [searchParams] = useSearchParams();
+    const linkedId = searchParams.get("project");
     const [search, setSearch] = useState("");
     const [technology, setTechnology] = useState(ALL_TECHNOLOGIES);
-    const [pickedId, setPickedId] = useState(null);
-    const isWide = useMediaQuery(WIDE_LAYOUT);
+    const [opened, setOpened] = useState(null);
 
     const matches = useMemo(
         () => findProjects({ search, technology }),
         [search, technology]
     );
-    const groups = useMemo(() => groupProjects(matches), [matches]);
-
-    // The side panel is never empty. On phones every row starts closed.
-    const picked =
-        matches.find(({ id }) => id === pickedId) ??
-        (isWide ? groups[0]?.projects[0] : undefined);
 
     const isFiltered = search !== "" || technology !== ALL_TECHNOLOGIES;
     const clearFilters = () => {
@@ -43,79 +32,71 @@ const Projects = () => {
         setTechnology(ALL_TECHNOLOGIES);
     };
 
+    // Waits a frame, because a page change scrolls to the top first.
+    useEffect(() => {
+        if (!linkedId) return undefined;
+        const frame = requestAnimationFrame(() =>
+            document.getElementById(linkedId)?.scrollIntoView()
+        );
+        return () => cancelAnimationFrame(frame);
+    }, [linkedId]);
+
     return (
         <div className="page projects-page">
             <section className="archive">
-                <header className="archive-header">
-                    <h1 aria-label="My Projects">
-                        <span className="masked-line" aria-hidden="true">
-                            {splitChars("My Projects")}
-                        </span>
-                    </h1>
-                    <p className="archive-label" role="status">
-                        {isFiltered
-                            ? `${matches.length} of ${projects.length} projects`
-                            : `${projects.length} projects, ${technologies.length} technologies`}
-                    </p>
-                </header>
-
-                <ProjectsFilters
-                    search={search}
-                    technology={technology}
-                    isFiltered={isFiltered}
-                    onSearchChange={setSearch}
-                    onTechnologyChange={setTechnology}
-                    onClear={clearFilters}
+                <ArchiveHeader
+                    title="Projects"
+                    intro={`${projects.length} projects, from AI platforms to browser games.`}
+                    aside={
+                        <a
+                            className="pill-link"
+                            href={`${GITHUB_URL}?tab=repositories`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            More on GitHub
+                        </a>
+                    }
+                    filters={
+                        <ProjectsFilters
+                            search={search}
+                            technology={technology}
+                            isFiltered={isFiltered}
+                            onSearchChange={setSearch}
+                            onTechnologyChange={setTechnology}
+                            onClear={clearFilters}
+                        />
+                    }
+                    status={
+                        isFiltered &&
+                        `${matches.length} of ${projects.length} projects`
+                    }
                 />
 
-                <div className="archive-index">
-                    {groups.map((group) => (
-                        <div key={group.title} className="archive-group">
-                            <h2 className="archive-label">{group.title}</h2>
-                            <ul>
-                                {group.projects.map((project) => (
-                                    <ProjectRow
-                                        key={project.id}
-                                        project={project}
-                                        isPicked={project.id === picked?.id}
-                                        isWide={isWide}
-                                        onPick={() => setPickedId(project.id)}
-                                        onToggle={() =>
-                                            setPickedId((current) =>
-                                                current === project.id
-                                                    ? null
-                                                    : project.id
-                                            )
-                                        }
-                                    />
-                                ))}
-                            </ul>
-                        </div>
-                    ))}
-                    {matches.length === 0 && (
-                        <p className="archive-empty">
-                            Nothing matches that yet. Try another word, or clear
-                            the filters.
-                        </p>
-                    )}
-                    <a
-                        className="pill-link archive-more"
-                        href={`${GITHUB_URL}?tab=repositories`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        More on GitHub
-                    </a>
-                </div>
-
-                {isWide && picked && (
-                    <aside className="archive-panel" aria-label={picked.title}>
-                        {/* The key replays the entrance for each project. */}
-                        <ProjectDetails key={picked.id} project={picked} />
-                    </aside>
+                {matches.length > 0 ? (
+                    <ul className="gallery" aria-label="Projects">
+                        {matches.map((project) => (
+                            <Exhibit
+                                key={project.id}
+                                project={project}
+                                onOpen={setOpened}
+                            />
+                        ))}
+                    </ul>
+                ) : (
+                    <p className="archive-empty">
+                        Nothing matches that yet. Try another word, or clear the
+                        filters.
+                    </p>
                 )}
             </section>
             <Footer />
+            {opened && (
+                <ProjectDialog
+                    project={opened}
+                    onClose={() => setOpened(null)}
+                />
+            )}
         </div>
     );
 };

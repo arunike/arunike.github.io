@@ -10,10 +10,7 @@
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
     align-items: center;
     gap: 2.5rem clamp(3rem, 8vw, 9rem);
-    /* The side padding clears the floating section nav. */
-    padding: clamp(6rem, 13vh, 9rem)
-        max(clamp(5.5rem, 6vw, 6rem), calc((100vw - 1560px) / 2))
-        clamp(4rem, 9vh, 7rem);
+    padding: clamp(6rem, 13vh, 9rem) var(--section-inset) clamp(4rem, 9vh, 7rem);
     background-color: var(--bg);
     overflow: clip;
 }
@@ -28,8 +25,8 @@
 
 .contact-heading {
     margin-bottom: 1.75rem;
-    font-size: clamp(3.6rem, min(7.8vw, 17vh), 9.2rem);
-    line-height: 0.88;
+    font-size: var(--heading-large);
+    line-height: 0.92;
 }
 
 .contact-intro p {

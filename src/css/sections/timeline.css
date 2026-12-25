@@ -5,9 +5,7 @@
     --career-gold: #e0a012;
     position: relative;
     z-index: 10;
-    /* The side padding clears the floating section nav. */
-    padding: 10rem max(clamp(5.5rem, 6vw, 6rem), calc((100vw - 1560px) / 2))
-        6rem;
+    padding: 10rem var(--section-inset) 6rem;
     background-color: var(--bg);
     overflow: clip;
 }
@@ -19,11 +17,6 @@
 
 .career-header {
     margin-bottom: 3rem;
-}
-
-.career-header .section-title {
-    font-size: clamp(2.6rem, 6vw, 6.4rem);
-    line-height: 0.9;
 }
 
 .career-stops {

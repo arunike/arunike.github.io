@@ -1,297 +1,380 @@
+/* Courses: an academic transcript, with a chart of every semester on top. */
 .courses-page {
-    min-height: 100vh;
-    background-color: var(--bg);
-    padding-top: 12rem;
-    padding-bottom: 4rem;
-    position: relative;
-    width: 100%;
+    --score-columns: 6rem 5.5rem;
 }
 
-/* Header Section */
-.courses-header {
-    text-align: center;
-    margin-bottom: 3rem;
-    max-width: 1280px;
-    margin-left: auto;
-    margin-right: auto;
-    padding: 0 2rem;
-    opacity: 0;
-    transform: translateY(var(--motion-reveal-distance));
-    transition:
-        opacity var(--motion-duration-base) var(--motion-ease),
-        transform var(--motion-duration-base) var(--motion-ease);
+.courses-page [data-subject="foundations"] {
+    --subject: var(--subject-foundations);
 }
 
-.courses-header.courses-header-animated {
-    opacity: 1;
-    transform: translateY(0);
+.courses-page [data-subject="systems"] {
+    --subject: var(--subject-systems);
 }
 
-.courses-header h1 {
-    font-size: 3rem;
-    font-weight: bold;
-    color: var(--fg);
-    margin-bottom: 2rem;
+.courses-page [data-subject="data"] {
+    --subject: var(--subject-data);
 }
 
-.university-badge-container {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    background-color: var(--mat);
-    border-radius: 0.75rem;
-    padding: 2rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    border: 1px solid var(--card-border);
-    position: relative;
-    min-width: 300px;
+.courses-page [data-subject="software"] {
+    --subject: var(--subject-software);
 }
 
-.undergraduate-badge {
-    position: absolute;
-    top: -0.75rem;
-    right: -1rem;
-    padding: 0.25rem 0.75rem;
-    background-color: var(--badge-level);
-    color: #ffffff;
-    font-size: 0.75rem;
-    border-radius: 9999px;
-    font-weight: 500;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.university-info {
-    text-align: left;
-}
-
-.university-logo {
-    height: 6rem;
-    width: auto;
-    object-fit: contain;
-    display: block;
-}
-
-/* Courses List */
-.courses-container {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 2rem;
-}
-
-.courses-list {
+/* Chart */
+.term-chart {
     display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+    align-items: end;
+    gap: 0.6rem;
 }
 
-.course-card {
-    background-color: var(--card);
-    border-radius: 1rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    border: 1px solid var(--card-border);
-    overflow: hidden;
-    transition: box-shadow 0.3s;
-    opacity: 0;
-    transform: translateY(var(--motion-reveal-distance));
-    transition:
-        opacity var(--motion-duration-base) var(--motion-ease),
-        transform var(--motion-duration-base) var(--motion-ease),
-        box-shadow 0.3s ease;
-    position: relative;
-}
-
-.course-card.course-card-animated {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.courses-semester-tag {
-    position: absolute;
-    top: 1.5rem;
-    right: 1.5rem;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: color-mix(in srgb, var(--fg), transparent 25%);
-    background-color: color-mix(in srgb, var(--fg), transparent 92%);
-    padding: 0.35rem 0.85rem;
-    border-radius: 9999px;
-    z-index: 10;
-}
-
-.course-card-inner {
-    display: flex;
-    flex-direction: row;
-}
-
-/* Course Image Section */
-.course-image-section {
-    width: 16rem;
-    min-height: 16rem;
-    background-color: var(--mat);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem;
-    position: relative;
-}
-
-.course-type-badge {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    padding: 0.25rem 0.75rem;
-    color: var(--on-accent);
-    font-size: 0.75rem;
-    border-radius: 9999px;
-    font-weight: 500;
-}
-
-.course-type-badge.required {
-    background-color: var(--badge-required);
-}
-
-.course-type-badge.elective {
-    background-color: var(--badge-elective);
-}
-
-.course-image-placeholder {
-    width: 10rem;
-    height: 10rem;
-    border-radius: 50%;
-    background-color: color-mix(in srgb, var(--mat), transparent 50%);
-    backdrop-filter: blur(10px);
-    border: 2px solid var(--mat);
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.course-image-placeholder span {
-    font-size: 2.25rem;
-    font-weight: bold;
-    color: var(--accent4-ink);
-}
-
-.course-image {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-/* Course Details Section */
-.course-details-section {
+.term-column {
+    display: grid;
     flex: 1;
-    padding: 2rem;
+    gap: 0.3rem;
+    min-width: 0;
 }
 
-.course-title {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: var(--fg);
-    margin-bottom: 1rem;
-    line-height: 1.3;
+.term-column button {
+    height: clamp(1.4rem, 3.4vh, 2.1rem);
+    border: 0;
+    border-radius: 0.25rem;
+    background: var(--subject);
+    cursor: pointer;
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s var(--motion-ease);
+    animation: term-block-in 0.5s var(--motion-ease) calc(var(--i) * 32ms)
+        backwards;
 }
 
-.course-meta {
+@keyframes term-block-in {
+    from {
+        opacity: 0;
+        transform: translateY(-1.25rem);
+    }
+}
+
+.term-column button[data-dimmed] {
+    opacity: 0.18;
+}
+
+.term-column button[data-open] {
+    box-shadow:
+        0 0 0 2px var(--bg),
+        0 0 0 4px var(--fg);
+}
+
+.term-column .archive-label {
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Subject filter, which is also the key to the chart */
+.subject-filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem;
-    margin-bottom: 1rem;
-    font-size: 0.875rem;
+    gap: 0.5rem;
 }
 
-.meta-item {
+.subject-filters button {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.1rem 1.1rem 0;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: none;
+    color: var(--fg);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.subject-filters button[data-subject]::before {
+    content: "";
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 0.15rem;
+    background: var(--subject);
+}
+
+.subject-filters button[aria-pressed="true"] {
+    background: var(--fg);
+    color: var(--bg);
+}
+
+.subject-filters button[aria-pressed="true"] .archive-label {
+    color: inherit;
+}
+
+.subject-filters button:focus-visible,
+.course button:focus-visible {
+    outline: 2px solid var(--accent1);
+    outline-offset: 2px;
+}
+
+/* Program */
+.program + .program {
+    margin-top: clamp(3.5rem, 9vh, 6rem);
+}
+
+.program header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.75rem;
+    padding-bottom: 1.25rem;
+}
+
+.program h2 {
+    font-size: clamp(1.9rem, 3vw, 3.2rem);
+    line-height: 1;
+}
+
+.program header p:not(.archive-label) {
+    font-size: 1.25rem;
+}
+
+.program header .archive-label {
+    margin-left: auto;
+}
+
+.score-headings {
+    display: grid;
+    grid-template-columns: var(--score-columns);
+    column-gap: 1.5rem;
+    justify-content: end;
+    padding-bottom: 0.5rem;
+}
+
+/* Course */
+.course {
+    scroll-margin-top: 5.5rem;
+}
+
+.course + .course {
+    border-top: 1px solid var(--rule);
+}
+
+.course button {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr) var(--score-columns);
+    align-items: center;
+    column-gap: 1.5rem;
+    width: 100%;
+    padding: 0.85rem 0 0.75rem;
+    border: 0;
+    background: none;
+    color: var(--fg);
+    text-align: left;
+    cursor: pointer;
+}
+
+.course-code {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.course-code::before {
+    content: "";
+    flex: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 0.12rem;
+    background: var(--subject);
+}
+
+.course-name {
+    font-family: "rader";
+    font-size: clamp(1.2rem, 1.6vw, 1.7rem);
+    font-style: italic;
+    line-height: 1.12;
+    text-transform: uppercase;
+    transition:
+        color 0.2s ease,
+        transform 0.3s var(--motion-ease);
+}
+
+.course[data-open] .course-name {
+    color: var(--accent1-ink);
+}
+
+/* Stars for how good it was, bars for how much work it took. */
+.score {
     display: flex;
     align-items: center;
     gap: 0.5rem;
 }
 
-.meta-label {
-    color: var(--accent4-ink);
-    font-weight: 600;
+/* The headings name both scores until the rows stack. */
+@media (min-width: 1001px) {
+    .score-label {
+        display: none;
+    }
 }
 
-.meta-value {
-    color: var(--fg);
-}
-
-.rating-stars,
-.workload-stars {
+.score-marks {
     display: flex;
-    gap: 0.125rem;
+    align-items: end;
+    gap: 0.2rem;
 }
 
-.star {
-    color: var(--accent1-ink);
-    font-size: 1.125rem;
+.score i {
+    background: color-mix(in srgb, var(--fg) 18%, transparent);
 }
 
-.course-description {
-    color: color-mix(in srgb, var(--fg), transparent 18%);
-    font-size: 0.875rem;
-    line-height: 1.6;
+.score i[data-on] {
+    background: var(--accent1-ink);
 }
 
-/* Footer Stats */
-.courses-footer {
-    margin-top: 3rem;
-    text-align: center;
+.score-rating i {
+    width: 0.95rem;
+    height: 0.95rem;
+    clip-path: polygon(
+        50% 0,
+        62% 35%,
+        98% 35%,
+        69% 57%,
+        79% 91%,
+        50% 70%,
+        21% 91%,
+        31% 57%,
+        2% 35%,
+        38% 35%
+    );
 }
 
-.courses-stats {
-    display: inline-block;
-    padding: 1rem 2rem;
-    background-color: var(--card);
-    border-radius: 1rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    border: 1px solid var(--card-border);
+.score-workload i {
+    width: 0.85rem;
+    height: 0.5rem;
+    border-radius: 0.1rem;
 }
 
-.courses-stats p {
-    color: var(--fg);
-    font-weight: 500;
-    margin: 0;
+.score-workload i[data-on] {
+    background: var(--fg);
 }
 
-.courses-count {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: var(--accent1-ink);
+.course-details {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+        grid-template-rows 0.4s var(--motion-ease),
+        visibility 0s 0.4s;
 }
 
-@media (max-width: 768px) {
-    .courses-header h1 {
-        font-size: 2rem;
+.course[data-open] .course-details {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows 0.4s var(--motion-ease);
+}
+
+.course-details > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 25.5rem;
+    gap: 1.25rem 1.5rem;
+    padding-left: 10rem;
+    overflow: hidden;
+}
+
+.course-details > div > p {
+    max-width: 34em;
+    font-size: 1.15rem;
+    line-height: 1.5;
+}
+
+.course-details dl {
+    display: grid;
+    grid-row: span 2;
+    align-content: start;
+    gap: 0.35rem;
+}
+
+.course-details dl > div {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    align-items: baseline;
+}
+
+.course-details dd {
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+
+.course-details .pill-link {
+    align-self: start;
+}
+
+/* Inside the clipped area, so a closed row has no height left over. */
+.course-details > div::after {
+    content: "";
+    grid-column: 1 / -1;
+    height: 0.75rem;
+}
+
+@media (hover: hover) and (min-width: 1001px) {
+    .course button:hover .course-name {
+        transform: translateX(0.4rem);
     }
 
-    .course-card-inner {
-        flex-direction: column;
+    .term-column button:hover {
+        transform: scaleY(1.12);
+    }
+}
+
+@media (max-width: 1280px) {
+    .course-details > div {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .course-image-section {
-        width: 100%;
-        height: 16rem;
+    .course-details dl {
+        grid-row: auto;
+    }
+}
+
+@media (max-width: 1000px) {
+    .term-chart {
+        gap: 0.35rem;
     }
 
-    /* The semester tag holds the right corner once the card stacks. */
-    .course-type-badge {
-        top: 1.5rem;
-        right: auto;
-        left: 1.5rem;
+    .term-column .archive-label {
+        font-size: 0.7rem;
     }
 
-    .university-badge-container {
-        flex-direction: column;
-        text-align: center;
-        margin-top: 1rem;
-        margin-right: 0;
-        max-width: 80%;
-        min-width: auto;
+    .program header .archive-label {
+        margin-left: 0;
     }
 
-    .university-info {
-        text-align: center;
+    .course button {
+        grid-template-columns: max-content minmax(0, 1fr);
+        gap: 0.45rem 1.5rem;
+        padding: 1rem 0 0.9rem;
+    }
+
+    .course-code,
+    .course-name {
+        grid-column: 1 / -1;
+    }
+
+    .course-details > div {
+        padding-left: 0;
+    }
+
+    .score-headings {
+        display: none;
+    }
+
+    .score-rating i {
+        width: 0.8rem;
+        height: 0.8rem;
+    }
+
+    .score-workload i {
+        width: 0.65rem;
     }
 }

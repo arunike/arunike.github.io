@@ -1,58 +1,212 @@
-/* Projects: a ruled index with the picked project beside it. */
-.archive {
-    --rule: color-mix(in srgb, var(--fg) 16%, transparent);
+/* Projects: every project in one gallery, on cards of the same size. */
+.gallery {
+    --summary-lines: 2;
+    --tag-lines: 2;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(22rem, 36vw, 36rem);
-    column-gap: clamp(2.5rem, 5vw, 6rem);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: start;
-    min-height: 100vh;
-    padding: clamp(6rem, 13vh, 9rem)
-        max(clamp(1.25rem, 4vw, 4rem), calc((100vw - 1560px) / 2)) 5rem;
-    background-color: var(--bg);
+    gap: clamp(3rem, 7vh, 4.5rem) clamp(1.5rem, 2.5vw, 2.75rem);
+    margin-bottom: clamp(3rem, 7vh, 4.5rem);
+    list-style: none;
 }
 
-.archive-header h1 {
-    margin-bottom: 1rem;
-    font-size: clamp(2.8rem, min(7vw, 12vh), 7.5rem);
-    line-height: 0.9;
+.exhibit {
+    position: relative;
+    /* Clears the fixed page buttons when a link opens this project. */
+    scroll-margin-top: 7rem;
+    transition:
+        opacity var(--motion-duration-base) var(--motion-ease),
+        transform var(--motion-duration-base) var(--motion-ease);
 }
 
-.archive-header .char {
-    /* Keeps the space between the two words, which inline blocks collapse. */
-    white-space: pre;
-    animation: archive-char-in var(--motion-duration-slow) var(--motion-ease)
-        calc(var(--i) * 38ms) backwards;
+/* Waits below its place until it scrolls into view. */
+.exhibit[data-waiting] {
+    opacity: 0;
+    transform: translateY(var(--motion-reveal-distance));
 }
 
-@keyframes archive-char-in {
-    from {
-        transform: translateY(110%);
-    }
+/* Artwork */
+.project-plate {
+    --plate: #171817;
+    padding: 8%;
+    border-radius: 0.6rem;
+    background: var(--station-color);
 }
 
-.archive-label {
+/* Lifts the plate off the page in the dark theme, where both are near black. */
+[data-theme="dark"] .project-plate {
+    --plate: #23272d;
+}
+
+.project-plate > div {
+    aspect-ratio: 8 / 5;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background: var(--plate);
+    box-shadow: 0 24px 48px -24px rgba(20, 20, 20, 0.5);
+    transition: transform 0.6s var(--motion-ease);
+}
+
+.project-plate :is(img, video) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 4%;
+    object-fit: contain;
+}
+
+.project-plate [data-fills] > :is(img, video) {
+    padding: 0;
+    object-fit: cover;
+    object-position: top;
+}
+
+/* Card text */
+.exhibit-category {
+    margin-top: 1.25rem;
+}
+
+.exhibit h2 {
+    margin: 0.35rem 0 0.7rem;
+    font-size: clamp(1.5rem, 1.9vw, 2.1rem);
+    line-height: 1;
+}
+
+.exhibit h2 button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    text-transform: inherit;
+    cursor: pointer;
+}
+
+.exhibit h2 button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 0.6rem;
+}
+
+.exhibit h2 button:focus-visible {
+    outline: none;
+}
+
+.exhibit h2 button:focus-visible::before {
+    outline: 2px solid var(--accent1);
+    outline-offset: 6px;
+}
+
+/* A plus sign, which shows that the card opens. */
+.exhibit h2 button::after {
+    content: "";
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    background:
+        linear-gradient(currentColor, currentColor) center / 0.7rem 1.5px
+            no-repeat,
+        linear-gradient(currentColor, currentColor) center / 1.5px 0.7rem
+            no-repeat;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+/* The summary and tags keep room for their longest text, so every card is the
+   same height. */
+.exhibit-summary {
+    min-height: calc(var(--summary-lines) * 1lh);
+}
+
+.exhibit-summary,
+.project-dialog-description {
+    font-size: 1.1rem;
+    line-height: 1.45;
+}
+
+.exhibit .project-tags {
+    min-height: calc(var(--tag-lines) * 1lh);
+    margin: 0.8rem 0 1.1rem;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    gap: 0 1rem;
     color: var(--muted);
     font-family: "supply-mono", monospace;
     font-size: 0.78rem;
-    font-style: normal;
-    font-weight: normal;
-    letter-spacing: 0.02em;
-    line-height: 1.5;
-    text-transform: none;
+    line-height: 1.7;
+    list-style: none;
+}
+
+.project-links {
+    /* Above the click area of the card, whose gaps still open it. */
+    position: relative;
+    width: fit-content;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.project-demos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.project-demos .archive-label {
+    margin-right: 0.6rem;
+}
+
+.project-demos a {
+    display: grid;
+    place-items: center;
+    min-width: 2.1rem;
+    height: 2.1rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-family: "supply-mono", monospace;
+    font-size: 0.78rem;
+    transition: background-color 0.2s ease;
+}
+
+.project-demos a:hover {
+    background-color: var(--accent1);
+    color: var(--on-accent);
+}
+
+.archive-empty {
+    margin-bottom: 2rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--rule);
 }
 
 /* Filters */
 .archive-filters {
     display: flex;
-    align-items: end;
-    align-self: end;
-    gap: 1.5rem;
+    flex: 1;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 .archive-field {
-    display: grid;
-    flex: 1;
-    gap: 0.25rem;
+    position: relative;
+    width: 16rem;
     min-width: 0;
 }
 
@@ -60,13 +214,13 @@
 .archive-field select {
     width: 100%;
     height: 2.75rem;
-    padding: 0;
-    border: 0;
-    border-bottom: 1px solid var(--fg);
-    border-radius: 0;
+    padding: 0.1rem 1.1rem 0;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
     background: transparent;
     color: var(--fg);
-    font-size: 1.2rem;
+    font-size: 1.1rem;
+    text-overflow: ellipsis;
     appearance: none;
 }
 
@@ -81,7 +235,7 @@
 }
 
 .archive-field select {
-    padding-right: 1.5rem;
+    padding-right: 2.5rem;
     cursor: pointer;
 }
 
@@ -90,14 +244,10 @@
     background: var(--bg);
 }
 
-.archive-field-select {
-    position: relative;
-}
-
 .archive-field-select::after {
     content: "";
     position: absolute;
-    right: 0.3rem;
+    right: 1.25rem;
     bottom: 1.2rem;
     width: 0.5rem;
     height: 0.5rem;
@@ -109,14 +259,15 @@
 
 .archive-field :focus-visible,
 .archive-clear:focus-visible,
-.archive-demos a:focus-visible,
-.archive-row button:focus-visible {
+.project-demos a:focus-visible,
+.project-dialog-close:focus-visible {
     outline: 2px solid var(--accent1);
     outline-offset: 2px;
 }
 
 .archive-clear {
     height: 2.75rem;
+    padding: 0 0.75rem;
     border: 0;
     background: none;
     color: var(--accent1-ink);
@@ -125,235 +276,134 @@
     cursor: pointer;
 }
 
-.archive-clear:disabled {
-    color: var(--muted);
-    opacity: 0.55;
-    cursor: default;
-}
-
-/* The index */
-.archive-index {
-    margin-top: clamp(2rem, 5vh, 3.5rem);
-}
-
-.archive-group {
-    display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    column-gap: 1rem;
-    border-top: 1px solid var(--rule);
-}
-
-.archive-group > .archive-label {
-    padding-top: 1.15rem;
-}
-
-.archive-group ul {
-    list-style: none;
-}
-
-.archive-row {
-    position: relative;
-}
-
-.archive-row + .archive-row {
-    border-top: 1px solid var(--rule);
-}
-
-.archive-row button {
-    /* Clears the fixed page buttons when a row scrolls into view. */
-    scroll-margin-top: 5.5rem;
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    width: 100%;
-    padding: 0.8rem 0 0.7rem;
-    border: 0;
-    background: none;
-    color: var(--fg);
-    text-align: left;
-    cursor: pointer;
-}
-
-.archive-title {
-    font-family: "rader";
-    font-size: clamp(1.35rem, 1.75vw, 1.9rem);
-    font-style: italic;
-    line-height: 1.1;
-    text-transform: uppercase;
-    transition:
-        color 0.2s ease,
-        transform 0.3s var(--motion-ease);
-}
-
-.archive-row .archive-label {
-    flex: none;
-    max-width: 48%;
-    text-align: right;
-}
-
-.archive-row[data-picked] .archive-title {
-    color: var(--accent1-ink);
-}
-
-.archive-empty {
-    padding: 2rem 0;
-    border-top: 1px solid var(--rule);
-}
-
-.archive-more {
-    margin-top: 2rem;
-}
-
-/* The picked project */
-.archive-panel {
-    position: sticky;
-    top: 5.25rem;
-    margin-top: clamp(2rem, 5vh, 3.5rem);
-}
-
-.archive-details {
-    display: grid;
-    gap: 1.25rem;
-    animation: archive-details-in 0.4s var(--motion-ease);
-}
-
-@keyframes archive-details-in {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-}
-
-.archive-media {
-    display: grid;
-    height: clamp(11rem, min(22.5vw, 34vh), 23rem);
-    padding: 1.25rem;
-    border-radius: 0.6rem;
-    background: var(--bg2);
+/* Details, in a window over the page */
+html:has(.project-dialog[open]) {
     overflow: hidden;
 }
 
-.archive-media-art {
-    --plate: #171817;
+.project-dialog {
+    --rule: color-mix(in srgb, var(--fg) 16%, transparent);
+    width: min(68rem, 100vw - 2.5rem);
+    max-width: none;
+    max-height: calc(100dvh - 2.5rem);
+    margin: auto;
     padding: 0;
-    background: var(--plate);
+    border: 0;
+    border-radius: 1rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--bg);
+    color: var(--fg);
+    animation: project-dialog-in 0.4s var(--motion-ease);
 }
 
-/* Lifts the plate off the page in the dark theme, where both are near black. */
-[data-theme="dark"] .archive-media-art {
-    --plate: #23272d;
+.project-dialog::backdrop {
+    background: rgba(12, 13, 14, 0.6);
+    animation: project-backdrop-in 0.3s ease;
 }
 
-.archive-media img,
-.archive-media video {
-    min-height: 0;
-    object-fit: contain;
+@keyframes project-dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(1.5rem);
+    }
 }
 
-.archive-description {
-    font-size: clamp(1.05rem, 1.2vw, 1.15rem);
-    letter-spacing: 0.01em;
-    line-height: 1.5;
+@keyframes project-backdrop-in {
+    from {
+        opacity: 0;
+    }
 }
 
-.archive-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.1rem;
-    color: var(--muted);
-    font-family: "supply-mono", monospace;
-    font-size: 0.78rem;
-    line-height: 1.5;
-    list-style: none;
-}
-
-.archive-demos {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem;
-}
-
-.archive-demos .archive-label {
-    margin-right: 0.6rem;
-}
-
-.archive-demos a {
+.project-dialog-body {
     display: grid;
-    place-items: center;
-    min-width: 2.1rem;
-    height: 2.1rem;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.project-dialog .project-plate {
+    display: grid;
+    align-content: center;
+    padding: 2.5rem;
+    border-radius: 0;
+}
+
+.project-dialog-copy {
+    display: grid;
+    align-content: center;
+    gap: 1.1rem;
+    min-height: 26rem;
+    padding: 3.5rem 2.5rem 2.5rem;
+}
+
+.project-dialog-copy h2 {
+    font-size: clamp(1.9rem, 2.6vw, 2.75rem);
+    line-height: 0.98;
+}
+
+.project-dialog-close {
+    /* Stays in reach while a long description scrolls. */
+    position: sticky;
+    top: 1rem;
+    z-index: 1;
+    float: right;
+    margin: 1rem 1rem -3.75rem 0;
+    width: 2.75rem;
+    height: 2.75rem;
     border: 1px solid var(--rule);
-    border-radius: 999px;
-    font-family: "supply-mono", monospace;
-    font-size: 0.78rem;
-    transition: background-color 0.2s ease;
-}
-
-.archive-demos a:hover {
-    background-color: var(--accent1);
-    color: var(--on-accent);
-}
-
-.archive-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
+    border-radius: 50%;
+    background:
+        linear-gradient(currentColor, currentColor) center / 0.95rem 1.5px
+            no-repeat,
+        linear-gradient(currentColor, currentColor) center / 1.5px 0.95rem
+            no-repeat,
+        var(--bg);
+    color: var(--fg);
+    transform: rotate(45deg);
+    cursor: pointer;
 }
 
 @media (hover: hover) and (min-width: 1001px) {
-    .archive-row button:hover .archive-title {
-        transform: translateX(0.4rem);
+    .exhibit:hover .project-plate > div {
+        transform: translateY(-2.5%);
+    }
+
+    .exhibit:hover h2 button::after {
+        background-color: var(--accent1);
+        color: var(--on-accent);
     }
 }
 
-@media (max-width: 1280px) {
-    .archive-group {
+@media (max-width: 1200px) {
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .archive-filters {
+        flex: 1 0 100%;
+        flex-wrap: wrap;
+    }
+
+    .archive-field {
+        flex: 1;
+        width: auto;
+    }
+
+    .project-dialog-body {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .archive-group > .archive-label {
-        padding-bottom: 0.4rem;
-    }
-}
-
-@media (max-width: 1000px) {
-    .archive {
-        display: block;
-        padding: 6rem 1.25rem 3.5rem;
+    .project-dialog .project-plate {
+        padding: 1.5rem;
     }
 
-    .archive-filters {
-        gap: 1rem;
-        margin-top: 2rem;
+    .project-dialog-copy {
+        min-height: 0;
+        padding: 1.5rem;
     }
 
-    .archive-clear:disabled {
-        display: none;
-    }
-
-    .archive-row button {
-        flex-direction: column;
-        gap: 0.2rem;
-        padding: 0.85rem 0 0.75rem;
-    }
-
-    .archive-row .archive-label {
-        max-width: none;
-        text-align: left;
-    }
-
-    .archive-title {
-        font-size: 1.5rem;
-    }
-
-    .archive-details {
-        padding: 0.25rem 0 1.75rem;
-    }
-
-    .archive-media {
-        height: auto;
-        aspect-ratio: 16 / 10;
+    .gallery {
+        grid-template-columns: minmax(0, 1fr);
     }
 }

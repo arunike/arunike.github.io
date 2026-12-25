@@ -1,20 +1,6 @@
-import BlackGoldPoker from "../../../assets/images/projects/black_gold_poker.mp4";
 import PortfolioOld from "../../../assets/images/projects/portfolio_old.mp4";
 import MiasPortfolio from "../../../assets/images/projects/mias_portfolio.mp4";
-import Pacman from "../../../assets/images/projects/pacman.mp4";
-import GoGame from "../../../assets/images/projects/go_game.gif";
-import SnakeGame from "../../../assets/images/projects/snake_game.mp4";
-import PianoTiles from "../../../assets/images/projects/piano_tiles.mp4";
-import Game2048 from "../../../assets/images/projects/2048_game.mp4";
-import BlinnPhong from "../../../assets/images/projects/blinn_phong.mp4";
-import LoginPage from "../../../assets/images/projects/login_page.png";
 import HTMLPortfolio from "../../../assets/images/projects/html_portfolio.png";
-import SongOfTheWind from "../../../assets/images/projects/song_of_the_wind_piano.png";
-import ACMAlgorithms from "../../../assets/images/projects/acm_algorithms.png";
-
-import CS571 from "../../../assets/images/courses/compsci571.mp4";
-import CS579 from "../../../assets/images/courses/compsci579.gif";
-import CS559 from "../../../assets/images/courses/compsci559.mp4";
 
 import BadgerBakeryDemo from "../../../assets/video/cs571/badger_bakery_ios_demo.mp4";
 import BadgerNewsDemo from "../../../assets/video/cs571/badger_news_ios_demo.mp4";
@@ -22,7 +8,7 @@ import BadgerChatDemo from "../../../assets/video/cs571/badger_chat_ios_demo.mp4
 import BadgerChatVoiceDemo from "../../../assets/video/cs571/badger_chat_dialogflow_demo.mp4";
 import SongOfTheWindDemo from "../../../assets/video/projects/song_of_the_wind_demo.mp4";
 
-// Featured projects have artwork in ProjectArt.jsx, so they need no image.
+// Projects with artwork, in ProjectArt.jsx or galleryArt.js, need no image.
 export const projects = [
     {
         id: "careerhub",
@@ -99,8 +85,6 @@ export const projects = [
         id: "black-gold-poker",
         summary:
             "A 3D tarot card reading you control with hand gestures through your webcam.",
-        image: BlackGoldPoker,
-        fillsPlate: true,
         title: "Black Gold Poker",
         category: "Computer Vision Web Experience",
         description:
@@ -126,7 +110,6 @@ export const projects = [
         id: "acm-algorithms",
         summary:
             "Solve algorithm problems and watch the data change as your code runs.",
-        image: ACMAlgorithms,
         title: "ACM Algorithms",
         category: "Algorithm Visualization Web Platform",
         description:
@@ -152,8 +135,6 @@ export const projects = [
         id: "comp-sci-571",
         summary:
             "Web, mobile and voice interfaces from Building User Interfaces, in eleven demos.",
-        image: CS571,
-        fillsPlate: true,
         title: "COMP SCI 571",
         category: "Coursework",
         description:
@@ -179,8 +160,6 @@ export const projects = [
         id: "cyberpunk-vr",
         summary:
             "A VR racing game through a neon city, built with a team in Unity.",
-        image: CS579,
-        fillsPlate: true,
         title: "Cyberpunk VR",
         category: "VR Racing Game",
         description:
@@ -212,8 +191,6 @@ export const projects = [
         id: "comp-sci-559",
         summary:
             "Eight computer graphics projects built with WebGL and Three.js.",
-        image: CS559,
-        fillsPlate: true,
         title: "COMP SCI 559",
         category: "Coursework",
         description:
@@ -249,7 +226,6 @@ export const projects = [
         id: "piano-tiles",
         summary:
             "A rhythm game: tap the black tiles as they fall and avoid the white ones.",
-        image: PianoTiles,
         title: "Piano Tiles Game",
         category: "Browser Rhythm Game",
         description:
@@ -263,7 +239,6 @@ export const projects = [
         id: "pacman",
         summary:
             "The arcade classic in JavaScript. Clear the maze before a ghost catches you.",
-        image: Pacman,
         title: "Pacman Game",
         category: "Browser Arcade Game",
         description:
@@ -277,7 +252,6 @@ export const projects = [
         id: "login-page",
         summary:
             "A login and register page in plain HTML and CSS, with smooth transitions.",
-        image: LoginPage,
         title: "Login Page",
         category: "UI Component Demo",
         description:
@@ -291,7 +265,6 @@ export const projects = [
         id: "go-game",
         summary:
             "The ancient board game Go, with an AI opponent to play against.",
-        image: GoGame,
         title: "Go Game AI",
         category: "Game AI Game",
         description:
@@ -304,7 +277,6 @@ export const projects = [
         id: "snake-game",
         summary:
             "The classic snake game in Python. It gets harder as the snake grows.",
-        image: SnakeGame,
         title: "Snake Game",
         category: "Python Gui Game",
         description:
@@ -317,7 +289,6 @@ export const projects = [
         id: "blinn-phong",
         summary:
             "A WebGL animation of Blinn-Phong reflection and its specular highlights.",
-        image: BlinnPhong,
         title: "Blinn-Phong Shading",
         category: "WebGL Graphics Demo",
         description:
@@ -331,7 +302,6 @@ export const projects = [
         id: "game-2048",
         summary:
             "Slide and combine numbered tiles to reach 2048, then keep going for more.",
-        image: Game2048,
         title: "2048 Game",
         category: "Browser Puzzle Game",
         description:
@@ -344,7 +314,6 @@ export const projects = [
     {
         id: "song-of-the-wind",
         summary: "A piano written in Java that plays “Song of the Wind”.",
-        image: SongOfTheWind,
         title: "Song of the Wind Piano",
         category: "Java Music Program",
         description:

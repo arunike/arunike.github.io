@@ -2,6 +2,8 @@ import "../../css/pages/archive.css";
 import "../../css/pages/projects.css";
 import "../../css/sections/featured-projects-art.css";
 import "../../css/sections/featured-projects-art-motion.css";
+import "../../css/pages/gallery-art.css";
+import "../../css/pages/gallery-art-games.css";
 
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";

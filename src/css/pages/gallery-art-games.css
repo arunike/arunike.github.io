@@ -1,0 +1,313 @@
+/* Artwork of the browser and desktop games, on the same --cycle as the rest of
+   gallery-art.css. */
+
+/* Piano Tiles */
+.tiles-tapped {
+    fill: var(--station-color);
+}
+
+.tiles-grid {
+    stroke: var(--art-ink);
+    stroke-opacity: 0.2;
+    stroke-width: 1.5;
+}
+
+.tiles-tap {
+    stroke: var(--art-ink);
+    stroke-width: 3;
+}
+
+[data-live] .tiles-fall {
+    animation: tiles-fall var(--cycle) var(--motion-ease) infinite;
+}
+
+/* One row, 125 units, for each quarter of the loop. */
+@keyframes tiles-fall {
+    0% {
+        transform: none;
+    }
+
+    8%,
+    25% {
+        transform: translateY(125px);
+    }
+
+    33%,
+    50% {
+        transform: translateY(250px);
+    }
+
+    58%,
+    75% {
+        transform: translateY(375px);
+    }
+
+    83%,
+    100% {
+        transform: translateY(500px);
+    }
+}
+
+/* Pacman */
+.maze-wall {
+    stroke: var(--station-color);
+    stroke-width: 3;
+}
+
+.maze-chase {
+    transform: translateX(400px);
+}
+
+.maze-jaw-top,
+.maze-jaw-bottom {
+    transform-origin: 0 0;
+    transform: rotate(var(--open));
+}
+
+.maze-jaw-top {
+    --open: -32deg;
+}
+
+.maze-jaw-bottom {
+    --open: 32deg;
+}
+
+[data-live] .maze-chase {
+    animation: maze-chase var(--cycle) linear infinite;
+}
+
+[data-live] :is(.maze-jaw-top, .maze-jaw-bottom) {
+    animation: maze-chew 0.2s ease-in-out infinite alternate;
+}
+
+/* Ends once the ghost has left the screen too. */
+@keyframes maze-chase {
+    from {
+        transform: translateX(10px);
+    }
+
+    to {
+        transform: translateX(885px);
+    }
+}
+
+@keyframes maze-chew {
+    to {
+        transform: rotate(0);
+    }
+}
+
+/* Go Game AI */
+.go-grid {
+    stroke: var(--art-ink);
+    stroke-opacity: 0.6;
+    stroke-width: 1.5;
+}
+
+.go-white {
+    fill: #fff;
+    stroke: var(--art-ink);
+    stroke-width: 1.5;
+}
+
+.go-ripple {
+    stroke: var(--art-ink);
+    stroke-width: 3;
+}
+
+.go-captured {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+}
+
+[data-live] .go-captured {
+    animation: go-capture var(--cycle) ease-out infinite;
+}
+
+/* The winning stone lands at 55%. */
+@keyframes go-capture {
+    0% {
+        opacity: 0;
+    }
+
+    5%,
+    62% {
+        opacity: 1;
+        transform: none;
+    }
+
+    70%,
+    100% {
+        opacity: 0;
+        transform: translateY(-16px) scale(0.8);
+    }
+}
+
+/* 2048 */
+.tile-base {
+    fill: var(--art-paper);
+}
+
+.tile-slot {
+    fill: var(--art-paper);
+    fill-opacity: 0.12;
+}
+
+.tile-value {
+    font-size: 36px;
+}
+
+.tile-title {
+    font-size: 96px;
+}
+
+.tile-track {
+    stroke: var(--art-contrast);
+    stroke-opacity: 0.4;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tile-finger {
+    fill: var(--station-color);
+    stroke: var(--art-contrast);
+    stroke-width: 3;
+}
+
+.tile-slide {
+    opacity: 0;
+}
+
+[data-live] .tile-slide {
+    animation: tile-slide var(--cycle) infinite;
+}
+
+[data-live] .tile-finger {
+    animation: tile-swipe var(--cycle) var(--motion-ease) infinite;
+}
+
+/* The board columns are 97 units apart. */
+@keyframes tile-slide {
+    0% {
+        opacity: 0;
+        transform: none;
+    }
+
+    5%,
+    48% {
+        opacity: 1;
+        transform: none;
+        animation-timing-function: ease-in-out;
+    }
+
+    55% {
+        opacity: 1;
+        transform: translateX(-291px);
+    }
+
+    58%,
+    100% {
+        opacity: 0;
+        transform: translateX(-291px);
+    }
+}
+
+@keyframes tile-swipe {
+    0%,
+    40% {
+        transform: translateX(150px);
+    }
+
+    56%,
+    90% {
+        transform: none;
+    }
+
+    100% {
+        transform: translateX(150px);
+    }
+}
+
+/* Snake */
+.snake-border {
+    stroke: var(--station-color);
+    stroke-width: 3;
+}
+
+/* Dashes are counted in cells. */
+.snake-body {
+    stroke: var(--art-paper);
+    stroke-width: 40;
+    stroke-dasharray: 7 40;
+    stroke-dashoffset: -9;
+}
+
+.snake-grid {
+    stroke: var(--art-ink);
+    stroke-width: 5;
+}
+
+.snake-stem {
+    stroke: var(--art-paper);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.snake-after {
+    opacity: 0;
+}
+
+[data-live] .snake-body {
+    animation: snake-move var(--cycle) infinite;
+}
+
+[data-live] .snake-before {
+    animation: snake-before var(--cycle) step-end infinite;
+}
+
+[data-live] .snake-after {
+    animation: snake-after var(--cycle) step-end infinite;
+}
+
+/* One cell for each step. The tail waits for a step at 55%, to grow. */
+@keyframes snake-move {
+    0% {
+        stroke-dasharray: 7 40;
+        stroke-dashoffset: 0;
+        animation-timing-function: steps(13);
+    }
+
+    55% {
+        stroke-dasharray: 7 40;
+        stroke-dashoffset: -13;
+        animation-timing-function: step-end;
+    }
+
+    55.01% {
+        stroke-dasharray: 8 40;
+        stroke-dashoffset: -12;
+        animation-timing-function: steps(6);
+    }
+
+    81%,
+    100% {
+        stroke-dasharray: 8 40;
+        stroke-dashoffset: -18;
+    }
+}
+
+@keyframes snake-before {
+    55%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes snake-after {
+    55%,
+    100% {
+        opacity: 1;
+    }
+}

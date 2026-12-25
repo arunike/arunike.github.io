@@ -1,11 +1,11 @@
 import PreviewMedia from "../../../components/PreviewMedia";
-import { getProjectArt } from "../../../components/sections/featuredProjects/components/ProjectArt";
 import { getPlateColor } from "../projectGallery";
+import { getGalleryArt } from "./art/galleryArt";
 
 // A project's artwork, or its own recording, on a colored background.
 const ProjectPlate = ({ project, isLoaded = true }) => {
     const { id, title, image, fillsPlate } = project;
-    const Art = getProjectArt(id);
+    const Art = getGalleryArt(id);
 
     return (
         <div

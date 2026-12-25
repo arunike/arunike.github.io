@@ -29,7 +29,6 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
     margin: clamp(1.5rem, 3.5vh, 2.25rem) 0 clamp(2.25rem, 5vh, 3.25rem);
     padding: 1rem 0;
     border: solid var(--rule);
@@ -38,6 +37,88 @@
 
 .archive-toolbar > .archive-label {
     flex: none;
+}
+
+/* Takes no room until a filter is on. */
+.archive-toolbar > .archive-label:not(:empty) {
+    margin-left: 1.5rem;
+}
+
+/* Filter fields */
+.archive-field {
+    position: relative;
+    width: 16rem;
+    min-width: 0;
+}
+
+.archive-field input,
+.archive-field select {
+    width: 100%;
+    height: 2.75rem;
+    padding: 0.1rem 1.1rem 0;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--fg);
+    font-size: 1.1rem;
+    text-overflow: ellipsis;
+    appearance: none;
+}
+
+.archive-field input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+/* The Clear button already does this. */
+.archive-field input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.archive-field select {
+    padding-right: 2.5rem;
+    cursor: pointer;
+}
+
+/* The open list is drawn by the browser, on its own background. */
+.archive-field option {
+    background: var(--bg);
+}
+
+.archive-field-select::after {
+    content: "";
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.2rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 1.5px solid var(--fg);
+    border-bottom: 1.5px solid var(--fg);
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+
+.archive-field :focus-visible,
+.archive-clear:focus-visible {
+    outline: 2px solid var(--accent1);
+    outline-offset: 2px;
+}
+
+.archive-clear {
+    height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 0;
+    background: none;
+    color: var(--accent1-ink);
+    font-family: "supply-mono", monospace;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+.archive-empty {
+    margin-bottom: 2rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--rule);
 }
 
 .archive-header h1 {
@@ -112,10 +193,9 @@
 
     .archive-toolbar {
         flex-wrap: wrap;
-        row-gap: 0;
     }
 
     .archive-toolbar > .archive-label:not(:empty) {
-        margin-top: 1rem;
+        margin: 1rem 0 0;
     }
 }

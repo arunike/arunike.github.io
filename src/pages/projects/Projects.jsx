@@ -12,13 +12,13 @@ import Exhibit from "./components/Exhibit";
 import ProjectDialog from "./components/ProjectDialog";
 import ProjectsFilters from "./components/ProjectsFilters";
 import { projects } from "./components/projectsData";
-import { ALL_TECHNOLOGIES, findProjects } from "./projectGallery";
+import { findProjects } from "./projectGallery";
 
 const Projects = () => {
     const [searchParams] = useSearchParams();
     const linkedId = searchParams.get("project");
     const [search, setSearch] = useState("");
-    const [technology, setTechnology] = useState(ALL_TECHNOLOGIES);
+    const [technology, setTechnology] = useState("");
     const [opened, setOpened] = useState(null);
 
     const matches = useMemo(
@@ -26,10 +26,10 @@ const Projects = () => {
         [search, technology]
     );
 
-    const isFiltered = search !== "" || technology !== ALL_TECHNOLOGIES;
+    const isFiltered = search !== "" || technology !== "";
     const clearFilters = () => {
         setSearch("");
-        setTechnology(ALL_TECHNOLOGIES);
+        setTechnology("");
     };
 
     // Waits a frame, because a page change scrolls to the top first.

@@ -1,3 +1,5 @@
+import UwMadisonLogo from "../../../assets/images/uw-madison_cs.png";
+
 // To add a course, append it to its list. A program stays off the page until
 // it has one. "projectId" links a course to the project that came out of it.
 const graduateCourses = [];
@@ -81,7 +83,7 @@ const undergraduateCourses = [
         professor: "Bi Cheng Wu",
         rating: 3,
         workload: 2,
-        type: "Elective",
+        type: "Required",
         major: "Data Science",
         semester: "Fall 2021",
         description:
@@ -109,7 +111,7 @@ const undergraduateCourses = [
         professor: "Bi Cheng Wu",
         rating: 2,
         workload: 4,
-        type: "Elective",
+        type: "Required",
         major: "Data Science",
         semester: "Spring 2022",
         description:
@@ -166,7 +168,7 @@ const undergraduateCourses = [
         professor: "Meenakshi Syamkumar",
         rating: 3,
         workload: 3,
-        type: "Elective",
+        type: "Required",
         major: "Data Science",
         semester: "Spring 2023",
         description:
@@ -280,6 +282,9 @@ export const PROGRAMS = [
         id: "undergraduate",
         title: "Undergraduate",
         school: "University of Wisconsin–Madison",
+        logo: UwMadisonLogo,
+        // Its file has wide empty sides, so it fills the plate instead.
+        logoFillsPlate: true,
         courses: undergraduateCourses,
     },
 ];

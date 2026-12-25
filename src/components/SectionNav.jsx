@@ -9,18 +9,44 @@ import {
     FiUser,
 } from "react-icons/fi";
 import { useLocation } from "react-router-dom";
+import { SECTIONS } from "../siteConfig";
 
 const IDLE_HIDE_DELAY = 3000;
 
 const sections = [
-    { id: "landing", label: "Home", Icon: FiHome },
-    { id: "about-hero", label: "About", Icon: FiUser },
-    { id: "featured-projects", label: "Projects", Icon: FiBriefcase },
-    { id: "expertise", label: "Expertise", Icon: FiCpu },
-    { id: "timeline", label: "Timeline", Icon: FiClock },
-    { id: "skills", label: "Skills", Icon: FiCode },
-    { id: "contact", label: "Contact", Icon: FiMail },
-];
+    { id: "landing", label: "Home", Icon: FiHome, isVisible: true },
+    {
+        id: "about-hero",
+        label: "About",
+        Icon: FiUser,
+        isVisible: SECTIONS.about,
+    },
+    {
+        id: "featured-projects",
+        label: "Projects",
+        Icon: FiBriefcase,
+        isVisible: SECTIONS.featuredProjects,
+    },
+    {
+        id: "expertise",
+        label: "Expertise",
+        Icon: FiCpu,
+        isVisible: SECTIONS.expertise,
+    },
+    {
+        id: "timeline",
+        label: "Timeline",
+        Icon: FiClock,
+        isVisible: SECTIONS.timeline,
+    },
+    { id: "skills", label: "Skills", Icon: FiCode, isVisible: SECTIONS.skills },
+    {
+        id: "contact",
+        label: "Contact",
+        Icon: FiMail,
+        isVisible: SECTIONS.contact,
+    },
+].filter(({ isVisible }) => isVisible);
 
 const COLLISION_TARGETS = [
     ".skill-category",

@@ -1,4 +1,4 @@
-import { allTerms } from "../transcript";
+import { allTerms, matchesFilters } from "../transcript";
 import { SUBJECTS } from "./coursesData";
 
 const subjectOrder = SUBJECTS.map(({ id }) => id);
@@ -15,7 +15,7 @@ const shorten = (semester) =>
 
 // One block per course. The list below holds the same content, so screen
 // readers skip this.
-const TermChart = ({ subject, openId, onPick }) => {
+const TermChart = ({ filters, openId, onPick }) => {
     let order = 0;
     return (
         <div className="term-chart" aria-hidden="true">
@@ -29,8 +29,7 @@ const TermChart = ({ subject, openId, onPick }) => {
                             title={`${course.code}, ${course.name}`}
                             data-subject={course.subject}
                             data-dimmed={
-                                (subject && subject !== course.subject) ||
-                                undefined
+                                !matchesFilters(course, filters) || undefined
                             }
                             data-open={course.id === openId || undefined}
                             style={{ "--i": order++ }}

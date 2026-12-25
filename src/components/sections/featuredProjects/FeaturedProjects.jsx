@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { projects } from "../../../pages/projects/components/projectsData";
 import FeaturedStations from "./components/FeaturedStations";
+import { PAGES } from "../../../siteConfig";
 import { MOTION } from "../../../utils/motion";
 import { prefersReducedMotion } from "../../../utils/prefersReducedMotion";
 import {
@@ -39,7 +40,9 @@ const FeaturedProjects = () => {
     const [activeIndex, setActiveIndex] = useState(0);
 
     useLayoutEffect(() => {
-        const totalStations = featuredProjects.length + 1;
+        // The last stop leads to the Projects page.
+        const totalStations =
+            featuredProjects.length + (PAGES.projects ? 1 : 0);
         const scrollDistance = totalStations * SCROLL_PER_STATION;
         const mm = gsap.matchMedia();
 

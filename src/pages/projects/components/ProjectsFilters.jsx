@@ -1,4 +1,5 @@
-import { ALL_TECHNOLOGIES, technologies } from "../projectGallery";
+import FilterSelect from "../../../components/FilterSelect";
+import { technologies } from "../projectGallery";
 
 const ProjectsFilters = ({
     search,
@@ -18,19 +19,13 @@ const ProjectsFilters = ({
                 onChange={(event) => onSearchChange(event.target.value)}
             />
         </div>
-        <div className="archive-field archive-field-select">
-            <select
-                aria-label="Technology"
-                value={technology}
-                onChange={(event) => onTechnologyChange(event.target.value)}
-            >
-                {[ALL_TECHNOLOGIES, ...technologies].map((name) => (
-                    <option key={name} value={name}>
-                        {name === ALL_TECHNOLOGIES ? "All technologies" : name}
-                    </option>
-                ))}
-            </select>
-        </div>
+        <FilterSelect
+            label="Technology"
+            allLabel="All technologies"
+            options={technologies}
+            value={technology}
+            onChange={onTechnologyChange}
+        />
         {isFiltered && (
             <button type="button" className="archive-clear" onClick={onClear}>
                 Clear

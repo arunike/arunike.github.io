@@ -1,5 +1,6 @@
 import {
     HashRouter as Router,
+    Navigate,
     Routes,
     Route,
     useLocation,
@@ -21,13 +22,16 @@ import Nav from "./components/Nav";
 import SectionNav from "./components/SectionNav";
 import BackToTop from "./components/BackToTop";
 import ErrorBoundary from "./components/ErrorBoundary";
+import { PAGES } from "./siteConfig";
 import { MOTION } from "./utils/motion";
 import { prefersReducedMotion } from "./utils/prefersReducedMotion";
 import { sweepMissedReveals } from "./utils/revealOnScroll";
 
 const Home = lazy(() => import("./pages/Home"));
-const CourseTaken = lazy(() => import("./pages/courses/CourseTaken"));
-const Projects = lazy(() => import("./pages/projects/Projects"));
+const CourseTaken =
+    PAGES.courses && lazy(() => import("./pages/courses/CourseTaken"));
+const Projects =
+    PAGES.projects && lazy(() => import("./pages/projects/Projects"));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -342,8 +346,22 @@ function App() {
                                 path="/"
                                 element={<Home loaded={loaded} />}
                             />
-                            <Route path="/courses" element={<CourseTaken />} />
-                            <Route path="/projects" element={<Projects />} />
+                            {PAGES.courses && (
+                                <Route
+                                    path="/courses"
+                                    element={<CourseTaken />}
+                                />
+                            )}
+                            {PAGES.projects && (
+                                <Route
+                                    path="/projects"
+                                    element={<Projects />}
+                                />
+                            )}
+                            <Route
+                                path="*"
+                                element={<Navigate to="/" replace />}
+                            />
                         </Routes>
                     </Suspense>
                 </ErrorBoundary>

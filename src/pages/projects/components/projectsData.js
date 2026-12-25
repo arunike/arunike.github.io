@@ -16,6 +16,12 @@ import CS571 from "../../../assets/images/courses/compsci571.mp4";
 import CS579 from "../../../assets/images/courses/compsci579.gif";
 import CS559 from "../../../assets/images/courses/compsci559.mp4";
 
+import BadgerBakeryDemo from "../../../assets/video/cs571/badger_bakery_ios_demo.mp4";
+import BadgerNewsDemo from "../../../assets/video/cs571/badger_news_ios_demo.mp4";
+import BadgerChatDemo from "../../../assets/video/cs571/badger_chat_ios_demo.mp4";
+import BadgerChatVoiceDemo from "../../../assets/video/cs571/badger_chat_dialogflow_demo.mp4";
+import SongOfTheWindDemo from "../../../assets/video/projects/song_of_the_wind_demo.mp4";
+
 // Featured projects have artwork in ProjectArt.jsx, so they need no image.
 export const projects = [
     {
@@ -160,10 +166,10 @@ export const projects = [
             "https://github.com/arunike/CS571/tree/main/Homework%2004",
             "https://github.com/arunike/CS571/tree/main/Homework%2005",
             "https://github.com/arunike/CS571/tree/main/Homework%2006",
-            "https://github.com/arunike/CS571/tree/main/Homework%2007",
-            "https://github.com/arunike/CS571/tree/main/Homework%2008",
-            "https://github.com/arunike/CS571/tree/main/Homework%2009",
-            "https://github.com/arunike/CS571/tree/main/Homework%2011",
+            BadgerBakeryDemo,
+            BadgerNewsDemo,
+            BadgerChatDemo,
+            BadgerChatVoiceDemo,
             "https://github.com/arunike/CS571/tree/main/Homework%2012",
         ],
         tags: ["React", "React Native", "JavaScript", "Dialogflow"],
@@ -344,6 +350,7 @@ export const projects = [
         description:
             "Java implementation of a piano that plays 'Song of the Wind'. The wind symbolizes freedom in this musical piece.",
         ghLink: "https://github.com/arunike/Song-of-the-Wind-Piano",
+        demoLink: SongOfTheWindDemo,
         tags: ["Java"],
         isFeatured: false,
         dateAdded: "",

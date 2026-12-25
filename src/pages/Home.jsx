@@ -18,6 +18,17 @@ import Timeline from "../components/sections/timeline/Timeline";
 import Contact from "../components/sections/contact/Contact";
 import Footer from "../components/sections/footer/Footer";
 import ErrorBoundary from "../components/ErrorBoundary";
+import { SECTIONS } from "../siteConfig";
+
+// Named one by one, so the build can leave out the hidden ones.
+const sections = [
+    SECTIONS.about && AboutMe,
+    SECTIONS.featuredProjects && FeaturedProjects,
+    SECTIONS.expertise && Expertise,
+    SECTIONS.timeline && Timeline,
+    SECTIONS.skills && Skills,
+    SECTIONS.contact && Contact,
+].filter(Boolean);
 
 const Home = ({ loaded }) => {
     return (
@@ -25,24 +36,11 @@ const Home = ({ loaded }) => {
             <ErrorBoundary>
                 <Landing loaded={loaded} />
             </ErrorBoundary>
-            <ErrorBoundary>
-                <AboutMe />
-            </ErrorBoundary>
-            <ErrorBoundary>
-                <FeaturedProjects />
-            </ErrorBoundary>
-            <ErrorBoundary>
-                <Expertise />
-            </ErrorBoundary>
-            <ErrorBoundary>
-                <Timeline />
-            </ErrorBoundary>
-            <ErrorBoundary>
-                <Skills />
-            </ErrorBoundary>
-            <ErrorBoundary>
-                <Contact />
-            </ErrorBoundary>
+            {sections.map((Section, index) => (
+                <ErrorBoundary key={index}>
+                    <Section />
+                </ErrorBoundary>
+            ))}
             <ErrorBoundary>
                 <Footer />
             </ErrorBoundary>

@@ -1,4 +1,5 @@
 import PreviewMedia from "../../../PreviewMedia";
+import { PAGES } from "../../../../siteConfig";
 import splitChars from "../../../../utils/splitChars";
 import { getStationColor } from "../stationColors";
 import { getProjectArt } from "./ProjectArt";
@@ -171,11 +172,13 @@ const FeaturedStations = ({ projects, projectCount, activeIndex }) => (
                 isActive={index === activeIndex}
             />
         ))}
-        <ArchiveStation
-            index={projects.length}
-            isActive={activeIndex === projects.length}
-            projectCount={projectCount}
-        />
+        {PAGES.projects && (
+            <ArchiveStation
+                index={projects.length}
+                isActive={activeIndex === projects.length}
+                projectCount={projectCount}
+            />
+        )}
     </div>
 );
 

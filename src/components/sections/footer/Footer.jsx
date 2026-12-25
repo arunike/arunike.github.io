@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { useLocation, Link } from "react-router-dom";
 
 import SymbolSix from "../../../assets/images/symbols/s6.png";
+import { pageLinks } from "../../../utils/pageLinks";
 import { GITHUB_URL, LINKEDIN_URL } from "../../../utils/profileLinks";
 import splitChars from "../../../utils/splitChars";
 import { prefersReducedMotion } from "../../../utils/prefersReducedMotion";
@@ -230,15 +231,11 @@ const Footer = () => {
                 <div className="footer-row">
                     <div className="footer-col" style={{ "--i": 0 }}>
                         <p>Explore</p>
-                        <p>
-                            <Link to="/">Home</Link>
-                        </p>
-                        <p>
-                            <Link to="/projects">Projects</Link>
-                        </p>
-                        <p>
-                            <Link to="/courses">Courses</Link>
-                        </p>
+                        {pageLinks.map(({ path, label }) => (
+                            <p key={path}>
+                                <Link to={path}>{label}</Link>
+                            </p>
+                        ))}
                     </div>
                     <div className="footer-col" style={{ "--i": 1 }}>
                         <p>Connect</p>

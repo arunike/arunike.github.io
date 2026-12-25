@@ -71,10 +71,28 @@
 }
 
 /* Subject filter, which is also the key to the chart */
-.subject-filters {
+.course-filters {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+}
+
+.subject-filters,
+.course-selects {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+}
+
+.course-selects .archive-field {
+    width: 9.25rem;
+}
+
+.course-selects .archive-field:nth-child(2) {
+    width: 12.25rem;
 }
 
 .subject-filters button {
@@ -125,9 +143,29 @@
 .program header {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.5rem 1.75rem;
-    padding-bottom: 1.25rem;
+    align-items: center;
+    gap: 1.25rem 2rem;
+    padding-bottom: 0.5rem;
+}
+
+/* White in both themes, because school logos are drawn for white. */
+.program-logo {
+    width: 18rem;
+    aspect-ratio: 5 / 2;
+    padding: 0.75rem;
+    border-radius: 0.6rem;
+    background: #fff;
+}
+
+.program-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.program-logo[data-fills] img {
+    object-fit: cover;
 }
 
 .program h2 {
@@ -135,12 +173,9 @@
     line-height: 1;
 }
 
-.program header p:not(.archive-label) {
+.program-school {
+    margin: 0.5rem 0 0.35rem;
     font-size: 1.25rem;
-}
-
-.program header .archive-label {
-    margin-left: auto;
 }
 
 .score-headings {
@@ -346,10 +381,6 @@
         font-size: 0.7rem;
     }
 
-    .program header .archive-label {
-        margin-left: 0;
-    }
-
     .course button {
         grid-template-columns: max-content minmax(0, 1fr);
         gap: 0.45rem 1.5rem;
@@ -365,6 +396,14 @@
         padding-left: 0;
     }
 
+    .course-filters {
+        flex-basis: 100%;
+    }
+
+    .program header {
+        padding-bottom: 1.25rem;
+    }
+
     .score-headings {
         display: none;
     }
@@ -376,5 +415,22 @@
 
     .score-workload i {
         width: 0.65rem;
+    }
+}
+
+@media (max-width: 700px) {
+    .course-selects {
+        flex-wrap: nowrap;
+        width: 100%;
+    }
+
+    .course-selects .archive-field,
+    .course-selects .archive-field:nth-child(2) {
+        flex: 1;
+        width: auto;
+    }
+
+    .course-selects .archive-field:nth-child(2) {
+        flex-grow: 1.3;
     }
 }

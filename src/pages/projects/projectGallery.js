@@ -1,8 +1,6 @@
 import { getStationColor } from "../../components/sections/featuredProjects/stationColors";
 import { projects } from "./components/projectsData";
 
-export const ALL_TECHNOLOGIES = "All";
-
 const COLORS_PER_CYCLE = 6;
 
 // The strongest work opens the gallery.
@@ -30,7 +28,6 @@ const matchesSearch = ({ title, description, category, tags }, search) =>
 export const findProjects = ({ search, technology }) =>
     gallery.filter(
         (project) =>
-            (technology === ALL_TECHNOLOGIES ||
-                project.tags.includes(technology)) &&
+            (!technology || project.tags.includes(technology)) &&
             matchesSearch(project, search)
     );

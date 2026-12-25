@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { projects } from "../../projects/components/projectsData";
+import { PAGES } from "../../../siteConfig";
 import Score from "./Score";
 
 const CourseRow = ({ course, isOpen, onToggle }) => {
@@ -49,7 +50,7 @@ const CourseRow = ({ course, isOpen, onToggle }) => {
                             </div>
                         ))}
                     </dl>
-                    {project && (
+                    {PAGES.projects && project && (
                         <Link
                             className="pill-link"
                             to={`/projects?project=${project.id}`}

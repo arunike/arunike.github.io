@@ -4,16 +4,18 @@ import "../../css/pages/courses.css";
 import { useEffect, useMemo, useState } from "react";
 import ArchiveHeader from "../../components/ArchiveHeader";
 import Footer from "../../components/sections/footer/Footer";
+import CourseFilters from "./components/CourseFilters";
 import CourseRow from "./components/CourseRow";
+import ProgramHeader from "./components/ProgramHeader";
 import TermChart from "./components/TermChart";
-import { SUBJECTS } from "./components/coursesData";
-import { allCourses, allTerms, findPrograms } from "./transcript";
-
-const FILTERS = [{ id: null, label: "All" }, ...SUBJECTS];
-
-const countCourses = (subject) =>
-    allCourses.filter((course) => !subject || course.subject === subject)
-        .length;
+import {
+    allCourses,
+    allTerms,
+    findCourses,
+    findPrograms,
+    matchesFilters,
+    NO_FILTERS,
+} from "./transcript";
 
 const getYears = (terms) =>
     [...new Set([terms[0], terms.at(-1)].map(({ semester }) => semester))].join(
@@ -21,10 +23,11 @@ const getYears = (terms) =>
     );
 
 const CourseTaken = () => {
-    const [subject, setSubject] = useState(null);
+    const [filters, setFilters] = useState(NO_FILTERS);
     const [openId, setOpenId] = useState(null);
     const [jumpTarget, setJumpTarget] = useState(null);
-    const programs = useMemo(() => findPrograms(subject), [subject]);
+    const programs = useMemo(() => findPrograms(filters), [filters]);
+    const isFiltered = Object.values(filters).some(Boolean);
 
     useEffect(() => {
         if (!jumpTarget) return;
@@ -34,7 +37,7 @@ const CourseTaken = () => {
     }, [jumpTarget]);
 
     const pickFromChart = (course) => {
-        if (subject && subject !== course.subject) setSubject(null);
+        if (!matchesFilters(course, filters)) setFilters(NO_FILTERS);
         setOpenId(course.id);
         setJumpTarget({ id: course.id });
     };
@@ -47,46 +50,45 @@ const CourseTaken = () => {
                     intro={`${allCourses.length} courses over ${allTerms.length} semesters. Ratings are my own.`}
                     aside={
                         <TermChart
-                            subject={subject}
+                            filters={filters}
                             openId={openId}
                             onPick={pickFromChart}
                         />
                     }
                     filters={
-                        <div
-                            className="subject-filters"
-                            role="group"
-                            aria-label="Filter by subject"
-                        >
-                            {FILTERS.map(({ id, label }) => (
-                                <button
-                                    key={label}
-                                    type="button"
-                                    aria-pressed={id === subject}
-                                    data-subject={id ?? undefined}
-                                    onClick={() => setSubject(id)}
-                                >
-                                    {label}
-                                    <span className="archive-label">
-                                        {countCourses(id)}
-                                    </span>
-                                </button>
-                            ))}
-                        </div>
+                        <CourseFilters
+                            filters={filters}
+                            isFiltered={isFiltered}
+                            onChange={(change) =>
+                                setFilters((current) => ({
+                                    ...current,
+                                    ...change,
+                                }))
+                            }
+                            onClear={() => setFilters(NO_FILTERS)}
+                        />
                     }
                     status={
-                        subject &&
-                        `${countCourses(subject)} of ${allCourses.length} courses`
+                        isFiltered &&
+                        `${findCourses(filters).length} of ${allCourses.length}`
                     }
                 />
 
-                {programs.map(({ id, title, school, terms }) => (
-                    <section key={id} className="program" aria-label={title}>
-                        <header>
-                            <h2>{title}</h2>
-                            {school && <p>{school}</p>}
-                            <p className="archive-label">{getYears(terms)}</p>
-                        </header>
+                {programs.length === 0 && (
+                    <p className="archive-empty">
+                        No course matches all of these. Try fewer filters.
+                    </p>
+                )}
+                {programs.map(({ terms, ...program }) => (
+                    <section
+                        key={program.id}
+                        className="program"
+                        aria-label={program.title}
+                    >
+                        <ProgramHeader
+                            program={program}
+                            years={getYears(terms)}
+                        />
                         <div className="score-headings" aria-hidden="true">
                             <span className="archive-label">Rating</span>
                             <span className="archive-label">Workload</span>

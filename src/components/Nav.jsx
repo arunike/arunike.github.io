@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import gsap from "gsap";
 import ReactGA from "react-ga4";
 import { MOTION } from "../utils/motion";
+import { pageLinks } from "../utils/pageLinks";
 import {
     GITHUB_URL,
     LINKEDIN_URL,
@@ -309,64 +310,32 @@ const Nav = ({ isOpen, setIsOpen, scrollTo, start, stop }) => {
                 inert={isOpen ? undefined : ""}
             >
                 <div className="nav-items">
-                    <div
-                        className={`nav-item ${
-                            location.pathname === "/" ? "active" : ""
-                        }`}
-                        ref={setNavItemRef}
-                    >
-                        <p>
-                            <Link
-                                to="/"
-                                onClick={handleLogoClick}
-                                aria-current={
-                                    location.pathname === "/"
-                                        ? "page"
-                                        : undefined
-                                }
+                    {pageLinks.map(({ path, label }) => {
+                        const isCurrent = location.pathname === path;
+                        return (
+                            <div
+                                key={path}
+                                className={`nav-item ${isCurrent ? "active" : ""}`}
+                                ref={setNavItemRef}
                             >
-                                Home
-                            </Link>
-                        </p>
-                    </div>
-                    <div
-                        className={`nav-item ${
-                            location.pathname === "/projects" ? "active" : ""
-                        }`}
-                        ref={setNavItemRef}
-                    >
-                        <p>
-                            <Link
-                                to="/projects"
-                                aria-current={
-                                    location.pathname === "/projects"
-                                        ? "page"
-                                        : undefined
-                                }
-                            >
-                                Projects
-                            </Link>
-                        </p>
-                    </div>
-                    <div
-                        className={`nav-item ${
-                            location.pathname === "/courses" ? "active" : ""
-                        }`}
-                        ref={setNavItemRef}
-                    >
-                        <p>
-                            <Link
-                                to="/courses"
-                                aria-current={
-                                    location.pathname === "/courses"
-                                        ? "page"
-                                        : undefined
-                                }
-                            >
-                                Courses
-                            </Link>
-                        </p>
-                    </div>
+                                <p>
+                                    <Link
+                                        to={path}
+                                        onClick={
+                                            path === "/"
+                                                ? handleLogoClick
+                                                : undefined
+                                        }
+                                        aria-current={
+                                            isCurrent ? "page" : undefined
+                                        }
+                                    >
+                                        {label}
+                                    </Link>
+                                </p>
+                            </div>
+                        );
+                    })}
                 </div>
                 <div className="nav-footer">
                     <div className="nav-footer-item">

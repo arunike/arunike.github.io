@@ -1,9 +1,24 @@
 /* Featured project artwork. Its motion is in featured-projects-art-motion.css. */
 .project-art {
+    --art-ink: #171817;
     --art-paper: #edf1e8;
+    /* What sits straight on the plate, which is white or near black. */
+    --art-contrast: var(--art-ink);
+    --art-on-contrast: var(--art-paper);
+    --art-card-edge: rgba(23, 24, 23, 0.16);
+    --art-panel: var(--art-paper);
+    --art-card-on-panel: #fff;
     width: 100%;
     height: 100%;
     min-height: 0;
+}
+
+[data-theme="dark"] .project-art {
+    --art-contrast: var(--art-paper);
+    --art-on-contrast: var(--art-ink);
+    --art-card-edge: transparent;
+    --art-panel: rgba(237, 241, 232, 0.08);
+    --art-card-on-panel: var(--art-paper);
 }
 
 .art-accent {
@@ -14,17 +29,28 @@
     fill: var(--art-paper);
 }
 
+.art-contrast,
+.art-badge {
+    fill: var(--art-contrast);
+}
+
+/* The edge keeps pale cards apart from the white plate. */
+.art-card {
+    fill: var(--art-paper);
+    stroke: var(--art-card-edge);
+    stroke-width: 1.5;
+}
+
 .art-ink {
-    fill: #171817;
+    fill: var(--art-ink);
 }
 
 .art-panel {
-    fill: var(--art-paper);
-    fill-opacity: 0.07;
+    fill: var(--art-panel);
 }
 
 .art-line {
-    stroke: var(--art-paper);
+    stroke: var(--art-contrast);
     stroke-width: 1.5;
     stroke-opacity: 0.5;
 }
@@ -35,18 +61,22 @@
 }
 
 .art-check-mark {
-    stroke: #171817;
+    stroke: var(--art-on-contrast);
     stroke-width: 4.5;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
 
-.art-badge-accent .art-paper {
+.art-badge-accent .art-badge {
     fill: var(--station-color);
 }
 
+.art-badge-accent .art-check-mark {
+    stroke: var(--art-ink);
+}
+
 .art-text {
-    fill: var(--art-paper);
+    fill: var(--art-contrast);
     font-family: "formula-narrow";
     font-size: 25px;
 }
@@ -62,7 +92,11 @@
 }
 
 .art-text-ink {
-    fill: #171817;
+    fill: var(--art-ink);
+}
+
+.art-text-paper {
+    fill: var(--art-paper);
 }
 
 .art-text-soft {
@@ -73,7 +107,7 @@
 /* The dash waits just before the start of its path, so it is hidden at rest. */
 .art-signal {
     --dash: 7;
-    stroke: var(--art-paper);
+    stroke: var(--art-contrast);
     stroke-width: 6;
     stroke-dasharray: var(--dash) 200;
     stroke-dashoffset: var(--dash);
@@ -81,14 +115,14 @@
 
 /* CareerHub */
 .board-slot {
-    stroke: var(--art-paper);
+    stroke: var(--art-contrast);
     stroke-opacity: 0.28;
     stroke-width: 1.5;
     stroke-dasharray: 6 6;
 }
 
 .job-card {
-    --card-fill: var(--art-paper);
+    --card-fill: var(--art-card-on-panel);
     font-family: "formula-narrow";
     font-size: 21px;
 }
@@ -103,7 +137,7 @@
 
 .job-card text,
 .job-card-line {
-    fill: #171817;
+    fill: var(--art-ink);
 }
 
 .job-card-line {
@@ -111,33 +145,31 @@
 }
 
 .job-card-icon {
-    stroke: #171817;
+    stroke: var(--art-ink);
     stroke-width: 2.5;
     stroke-linejoin: round;
 }
 
 /* Real-Time Fraud Detection */
 .payment-body {
-    fill: var(--art-paper);
-    fill-opacity: 0.09;
+    fill: var(--art-panel);
 }
 
 .payment-card {
-    stroke: var(--art-paper);
+    stroke: var(--art-contrast);
     stroke-width: 2.5;
 }
 
 .payment-blocked .payment-body {
     fill: var(--station-color);
-    fill-opacity: 1;
 }
 
 .payment-blocked .payment-card {
-    stroke: #171817;
+    stroke: var(--art-ink);
 }
 
 .payment-blocked .art-text {
-    fill: #171817;
+    fill: var(--art-ink);
 }
 
 .payment-scan {
@@ -149,13 +181,13 @@
 
 /* Resume Stack */
 .resume-field {
-    stroke: var(--art-paper);
+    stroke: var(--art-contrast);
     stroke-opacity: 0.4;
     stroke-width: 1.5;
 }
 
 .resume-line {
-    fill: #171817;
+    fill: var(--art-ink);
     fill-opacity: 0.4;
 }
 
@@ -171,7 +203,7 @@
 
 .resume-sheet-back {
     fill: var(--plate);
-    stroke: var(--art-paper);
+    stroke: var(--art-contrast);
     stroke-opacity: 0.6;
     stroke-width: 1.5;
     transform: rotate(4deg);
@@ -179,18 +211,14 @@
 
 /* WorkOps */
 .kudos-pill {
-    fill: #171817;
+    fill: var(--art-ink);
     stroke: var(--station-color);
     stroke-width: 2;
 }
 
 /* BlueDrop */
-.phone-body {
-    fill: var(--art-paper);
-}
-
 .phone-slot {
-    stroke: #171817;
+    stroke: var(--art-ink);
     stroke-opacity: 0.35;
     stroke-width: 2;
     stroke-dasharray: 7 7;
@@ -198,7 +226,7 @@
 
 .phone-wave {
     stroke: var(--station-color);
-    stroke-width: 1.5;
+    stroke-width: 2.5;
 }
 
 /* Five Course Bird Feeder */
@@ -207,7 +235,7 @@
     stroke-width: 5;
 }
 
-.art-paper-line {
-    stroke: var(--art-paper);
+.art-contrast-line {
+    stroke: var(--art-contrast);
     stroke-width: 5;
 }

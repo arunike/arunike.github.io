@@ -27,13 +27,12 @@
 
 /* Artwork */
 .project-plate {
-    --plate: #171817;
+    --plate: #fff;
     padding: 8%;
     border-radius: 0.6rem;
     background: var(--station-color);
 }
 
-/* Lifts the plate off the page in the dark theme, where both are near black. */
 [data-theme="dark"] .project-plate {
     --plate: #23272d;
 }

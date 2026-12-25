@@ -66,7 +66,7 @@
 }
 
 .depth-station {
-    --plate: #171817;
+    --plate: #fff;
     display: grid;
     grid-template-columns: minmax(340px, 0.82fr) minmax(0, 1.18fr);
     gap: clamp(3.5rem, 6vw, 7rem);
@@ -127,7 +127,6 @@
         0 32px 64px -24px rgba(20, 20, 20, 0.42);
 }
 
-/* Lifts the plate off the page in the dark theme, where both are near black. */
 [data-theme="dark"] .depth-station {
     --plate: #23272d;
 }

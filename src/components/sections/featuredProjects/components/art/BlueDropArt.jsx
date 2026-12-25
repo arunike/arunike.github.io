@@ -35,7 +35,7 @@ const Photo = ({ x }) => (
 const Phone = ({ x, title, children }) => (
     <g>
         <rect
-            className="phone-body"
+            className="art-card"
             x={x}
             y={PHONE.y}
             width={PHONE.width}
@@ -92,7 +92,7 @@ export const BlueDropArt = () => (
                     rx="26"
                 />
                 <text
-                    className="art-text"
+                    className="art-text art-text-paper"
                     x={SENDER_X + PHONE.width / 2}
                     y="362"
                     textAnchor="middle"

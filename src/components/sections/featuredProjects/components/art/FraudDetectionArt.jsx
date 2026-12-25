@@ -79,7 +79,7 @@ export const FraudDetectionArt = () => {
                     rx="19"
                 />
                 <text
-                    className="art-text"
+                    className="art-text art-text-paper"
                     x={ROW.x + 636}
                     y={suspiciousY + 41}
                     textAnchor="middle"

@@ -46,7 +46,7 @@ const Editor = () => (
                     rx="8"
                 />
                 <WrittenBar
-                    className="art-paper"
+                    className="art-contrast"
                     x={FIELD_X + 16}
                     y={y + 47}
                     width={value}
@@ -78,7 +78,7 @@ const Editor = () => (
 
 const Page = () => (
     <>
-        <rect className="art-paper" {...PAGE} rx="8" />
+        <rect className="art-card" {...PAGE} rx="8" />
         <circle className="art-accent" cx={PAGE.x + 56} cy="102" r="30" />
         <g className="art-ink">
             <circle cx={PAGE.x + 56} cy="94" r="10" />

@@ -27,7 +27,7 @@ const ReportCard = ({ name, role, x, start, isPraised }) => {
     return (
         <g className="art-pop art-pop-soft" style={at(start + TRAVEL_SECONDS)}>
             <rect
-                className={isPraised ? "art-accent" : "art-paper"}
+                className={isPraised ? "art-accent" : "art-card"}
                 x={x}
                 y={REPORT.y}
                 width={REPORT.width}
@@ -81,7 +81,7 @@ export const WorkOpsArt = () => {
                     </g>
                 );
             })}
-            <rect className="art-paper" {...LEAD} rx="12" />
+            <rect className="art-card" {...LEAD} rx="12" />
             <Avatar
                 className="art-accent"
                 x={LEAD.x + 58}
@@ -127,7 +127,11 @@ export const WorkOpsArt = () => {
                     className="art-accent"
                     d={`M${kudosX - 38} ${REPORT.y + 9}l-11-11a6.5 6.5 0 0 1 11-7 6.5 6.5 0 0 1 11 7Z`}
                 />
-                <text className="art-text" x={kudosX - 16} y={REPORT.y + 5}>
+                <text
+                    className="art-text art-text-paper"
+                    x={kudosX - 16}
+                    y={REPORT.y + 5}
+                >
                     Kudos
                 </text>
             </g>

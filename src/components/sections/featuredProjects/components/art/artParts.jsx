@@ -24,18 +24,17 @@ const CheckMark = ({ x, y }) => (
     <path className="art-check-mark" d={`M${x - 9} ${y}l6 7 12-14`} />
 );
 
-// Arrives with the result of the story. The accent version is for light
-// surfaces.
+// Arrives with the result of the story. The accent version is for cards.
 export const CheckBadge = ({ x, y, isAccent }) => (
     <g className={`art-result ${isAccent ? "art-badge-accent" : ""}`}>
-        <circle className="art-paper" cx={x} cy={y} r="21" />
+        <circle className="art-badge" cx={x} cy={y} r="21" />
         <CheckMark x={x} y={y} />
     </g>
 );
 
 export const TickBadge = ({ x, y, start }) => (
     <g className="art-tick" style={at(start)}>
-        <circle className="art-paper" cx={x} cy={y} r="17" />
+        <circle className="art-badge" cx={x} cy={y} r="17" />
         <CheckMark x={x} y={y} />
     </g>
 );

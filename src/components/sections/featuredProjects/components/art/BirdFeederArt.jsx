@@ -8,9 +8,9 @@ const LABEL_SECONDS = 0.6;
 // A bird on a feeder, marked and named the way an object detector reports it.
 export const BirdFeederArt = () => (
     <ArtFrame>
-        <path className="art-paper" d={`M388 ${TRAY_Y + 22}h24V500h-24Z`} />
+        <path className="art-contrast" d={`M388 ${TRAY_Y + 22}h24V500h-24Z`} />
         <rect
-            className="art-paper"
+            className="art-contrast"
             x="230"
             y={TRAY_Y}
             width="340"
@@ -27,16 +27,19 @@ export const BirdFeederArt = () => (
             />
         ))}
         <g className="bird-hop">
-            <path className="art-paper-line" d="M378 340V402M424 340V402" />
-            <path className="art-paper bird-tail" d="M300 222 196 158V222Z" />
+            <path className="art-contrast-line" d="M378 340V402M424 340V402" />
+            <path
+                className="art-contrast bird-tail"
+                d="M300 222 196 158V222Z"
+            />
             <path className="art-accent" d="M270 222A130 130 0 0 0 530 222Z" />
             <g className="bird-head">
                 <circle className="art-accent" cx="476" cy="188" r="58" />
-                <path className="art-paper" d="M530 166 596 190 530 212Z" />
+                <path className="art-contrast" d="M530 166 596 190 530 212Z" />
                 <circle className="art-ink bird-eye" cx="490" cy="176" r="9" />
             </g>
             <path
-                className="art-paper bird-wing"
+                className="art-contrast bird-wing"
                 d="M300 222A100 100 0 0 0 400 322V222Z"
             />
         </g>

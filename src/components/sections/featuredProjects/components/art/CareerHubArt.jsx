@@ -20,7 +20,7 @@ const getCardY = (row) => BOARD.cardTop + row * (CARD.height + CARD.gap);
 const JobCard = ({ x, y, role, className = "" }) => (
     <g className={`job-card ${className}`} transform={`translate(${x} ${y})`}>
         <rect
-            className="job-card-body"
+            className="job-card-body art-card"
             width={CARD.width}
             height={CARD.height}
             rx="8"
